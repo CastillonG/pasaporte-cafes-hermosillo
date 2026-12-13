@@ -2973,7 +2973,7 @@
     const CONFIGURED = !FIREBASE_CONFIG.apiKey.startsWith("TU_") && !window.__FMC_SHELL;
 
     import { initializeApp }                      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut as fbSignOut }
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut as fbSignOut }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, startAt, endAt, limit, deleteDoc }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -2998,6 +2998,7 @@
       auth     = getAuth(app);
       db       = getFirestore(app);
       provider = new GoogleAuthProvider();
+      getRedirectResult(auth).catch(e => { console.error(e); if (e && e.code) showToast('No se pudo iniciar sesión (' + e.code + ').'); });
     } else if (!window.__FMC_SHELL) {
       // Not configured — show notice and fallback to localStorage
       document.getElementById('config-notice').classList.add('show');
@@ -3017,13 +3018,29 @@
       if (!CONFIGURED) { document.getElementById('auth-screen').classList.add('hidden'); return; }
       document.getElementById('google-login-btn').style.display = 'none';
       document.getElementById('auth-loading').classList.add('show');
+      const resetLoginBtn = () => {
+        document.getElementById('google-login-btn').style.display = 'flex';
+        document.getElementById('auth-loading').classList.remove('show');
+      };
       try {
         await signInWithPopup(auth, provider);
       } catch (e) {
         console.error(e);
-        document.getElementById('google-login-btn').style.display = 'flex';
-        document.getElementById('auth-loading').classList.remove('show');
-        showToast('Error al iniciar sesión. Intenta de nuevo.');
+        const code = (e && e.code) || '';
+        // Navegador bloqueó la ventana emergente → intentar con redirección
+        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-environment') {
+          try { await signInWithRedirect(auth, provider); return; } catch (e2) { console.error(e2); }
+        }
+        resetLoginBtn();
+        if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+          showToast('Se cerró la ventana de Google antes de terminar. Intenta de nuevo.');
+        } else if (code === 'auth/unauthorized-domain') {
+          showToast('Este dominio no está autorizado en Firebase (Authentication → Settings → Authorized domains).');
+        } else if (code === 'auth/network-request-failed') {
+          showToast('Sin conexión con Google. Revisa tu internet e intenta de nuevo.');
+        } else {
+          showToast('No se pudo iniciar sesión (' + (code || 'error desconocido') + '). Intenta de nuevo.');
+        }
       }
     };
 

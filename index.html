@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script>try{if(localStorage.getItem("fmcTheme")==="p3")document.documentElement.classList.add("theme-p3")}catch(e){}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <script>
@@ -55,12 +56,12 @@
     .cp-sub { font-size:12px; color:rgba(245,234,216,.8); margin-top:4px; }
     .cp-btn { border:0; border-radius:12px; padding:9px 12px; background:var(--cream); color:var(--espresso); font:800 12px 'DM Sans',sans-serif; cursor:pointer; flex-shrink:0; }
     .store-balance { display:inline-flex; align-items:center; gap:8px; margin-top:12px; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.14); font-weight:800; font-size:13px; }
-    .store-buy.points-short { background:rgba(122,63,37,.12); color:var(--espresso); }
+    .store-buy.points-short { background:rgba(var(--esp-rgb),.12); color:var(--espresso); }
     .store-price-pts { display:inline-flex; align-items:center; gap:4px; }
     .pack-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-    .pack-card { position:relative; border-radius:20px; padding:18px; background:#fff; border:1.5px solid rgba(122,63,37,.16); overflow:hidden; }
+    .pack-card { position:relative; border-radius:20px; padding:18px; background:var(--card); border:1.5px solid rgba(var(--esp-rgb),.16); overflow:hidden; }
     .pack-card.premium { background:linear-gradient(160deg,#2a140a,#5c2e18 60%,#7a3f25); color:var(--cream); border-color:#c9a227; }
-    .pack-tag { display:inline-block; padding:4px 9px; border-radius:999px; font:800 10px 'DM Sans',sans-serif; letter-spacing:1px; text-transform:uppercase; background:rgba(122,63,37,.1); color:var(--espresso); }
+    .pack-tag { display:inline-block; padding:4px 9px; border-radius:999px; font:800 10px 'DM Sans',sans-serif; letter-spacing:1px; text-transform:uppercase; background:rgba(var(--esp-rgb),.1); color:var(--espresso); }
     .pack-card.premium .pack-tag { background:#c9a227; color:#2a140a; }
     .pack-title { font:700 21px 'Playfair Display',serif; margin:10px 0 4px; }
     .pack-price { font:800 15px 'DM Sans',sans-serif; color:var(--green); }
@@ -84,6 +85,128 @@
     .pc-limit .big { font-size:44px; }
     .pc-limit h3 { font:700 20px 'Playfair Display',serif; color:var(--dark); margin:8px 0 6px; }
     .pc-limit p { font-size:13px; line-height:1.5; opacity:.85; }
+  
+    /* ══ PASAPORTE 3 ══════════════════════════════════════════ */
+    :root { --card:#ffffff; --esp-rgb:122,63,37; --accent:#7a3f25; }
+    html.theme-p3 {
+      --cream:#160c07; --warm:#22130b; --sand:#3a2416; --espresso:#ff8a1f; --dark:#f6e6d4;
+      --latte:#ffa94d; --foam:#1d100a; --green:#6cc287; --stamp-gold:#ffb52e;
+      --card:#24140c; --esp-rgb:255,138,31; --accent:#ff8a1f;
+      color-scheme: dark;
+    }
+    html.theme-p3 body { background:#120904; color:var(--dark); }
+    html.theme-p3 input, html.theme-p3 textarea, html.theme-p3 select { background:#1b0f08; color:var(--dark); border-color:rgba(255,138,31,.35); }
+    html.theme-p3 .leaflet-container { filter:saturate(.75) brightness(.82) contrast(1.05); }
+    html.theme-p3 .leaflet-popup-content-wrapper, html.theme-p3 .leaflet-popup-tip { background:var(--card); color:var(--dark); }
+
+    html.theme-p3 .topbar { background:#0e0703; border-bottom:2px solid #ff8a1f; }
+    html.theme-p3 .topbar, html.theme-p3 .topbar h1, html.theme-p3 .topbar-home { color:#f6e6d4; }
+    html.theme-p3 .nav-tab { color:#f6e6d4; border-color:rgba(255,138,31,.45); background:transparent; }
+    html.theme-p3 .nav-tab.active { background:#ff8a1f; color:#140a05; border-color:#ff8a1f; }
+    html.theme-p3 .passport-cover { background:linear-gradient(145deg,#26140a,#120904); border:1.5px solid rgba(255,138,31,.45); }
+    html.theme-p3 .passport-cover h2, html.theme-p3 .passport-cover .stat-num { color:#ff8a1f; }
+    html.theme-p3 .passport-cover .subtitle, html.theme-p3 .passport-cover .stat-label, html.theme-p3 .passport-cover .progress-label { color:#d9b897; }
+    html.theme-p3 .passport-cover .stat-box { background:rgba(255,138,31,.07); border-color:rgba(255,138,31,.22); }
+    html.theme-p3 .menu-toggle span { background:#ff8a1f; }
+    html.theme-p3 .menu-toggle { border-color:rgba(255,138,31,.45); }
+    html.theme-p3 .coffeepoints-card { background:linear-gradient(135deg,#24130a,#120904); border:1.5px solid rgba(255,138,31,.35); color:#f6e6d4; }
+    html.theme-p3 .cp-label { color:#ff8a1f; }
+    html.theme-p3 .cp-sub { color:#d9b897; }
+    html.theme-p3 .cp-btn { background:#ff8a1f; color:#140a05; }
+    html.theme-p3 .loyalty-card { background:linear-gradient(145deg,#1f2a1f,#152015); border-color:rgba(108,194,135,.35); }
+    html.theme-p3 .main-menu-item { color:#f6e6d4 !important; }
+    /* La postal abierta va encima del álbum y del pasaporte (antes quedaba detrás) */
+    #postcard-view-overlay, #photo-prompt-overlay, #photo-view-overlay { z-index:2600; }
+    html.theme-p3 .pc-mini { background:linear-gradient(135deg,#2a170d,#1d100a); }
+    html.theme-p3 .postcard { --dark:#3e1f0e; --espresso:#7a3f25; --esp-rgb:122,63,37; --cream:#f5ead8; --card:#fff; }
+    /* Tema: selector en Configuraciones */
+    .theme-choice { display:flex; gap:8px; margin-top:10px; }
+    .theme-option { flex:1; display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; border:2px solid rgba(var(--esp-rgb),.18); background:var(--card); color:var(--dark); font:inherit; font-weight:700; cursor:pointer; }
+    .theme-option.selected { border-color:var(--espresso); box-shadow:0 0 0 3px rgba(var(--esp-rgb),.15); }
+    .theme-swatch { width:22px; height:22px; border-radius:50%; flex-shrink:0; border:1px solid rgba(0,0,0,.15); }
+    .theme-swatch.classic { background:linear-gradient(135deg,#f5ead8 50%,#7a3f25 50%); }
+    .theme-swatch.p3 { background:linear-gradient(135deg,#160c07 50%,#ff8a1f 50%); }
+
+    /* Datos de Google en la ficha */
+    .sheet-google { margin:4px 0 6px; font-size:13px; min-height:0; }
+    .g-row { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; color:var(--dark); text-decoration:none; }
+    .g-rating { font-weight:800; color:#e8a317; }
+    .g-muted { color:var(--espresso); opacity:.75; font-size:12px; }
+    .g-price { font-weight:700; }
+    .g-warn { color:#c0392b; font-weight:700; }
+    .g-dot { opacity:.4; }
+    .g-attr { font-size:10px; opacity:.6; letter-spacing:.02em; margin-left:4px; }
+
+    /* Foto de recuerdo */
+    .sheet-memory { margin:12px 0 4px; }
+    .sheet-memory:empty { display:none; }
+    .memory-add { width:100%; padding:11px; border-radius:12px; border:1.5px dashed rgba(var(--esp-rgb),.45); background:transparent; color:var(--espresso); font:inherit; font-weight:700; cursor:pointer; }
+    .memory-photo { display:flex; align-items:center; gap:12px; }
+    .memory-photo img { width:78px; height:78px; object-fit:cover; border-radius:6px; border:4px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,.18); transform:rotate(-3deg); cursor:zoom-in; }
+    .memory-label { font-weight:800; color:var(--dark); font-size:14px; }
+    .memory-change { margin-top:4px; background:none; border:0; padding:0; color:var(--espresso); font:inherit; font-size:13px; text-decoration:underline; cursor:pointer; }
+    .photo-prompt-text { color:var(--espresso); font-size:14px; line-height:1.5; margin:4px 0 14px; }
+    .photo-prompt-actions { display:flex; gap:10px; }
+    .photo-btn { flex:1; text-align:center; padding:13px 10px; border-radius:14px; border:2px solid var(--espresso); color:var(--espresso); font-weight:800; cursor:pointer; position:relative; overflow:hidden; }
+    .photo-btn.primary { background:var(--espresso); color:var(--cream); }
+    .photo-btn input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+    .photo-skip { display:block; margin:12px auto 0; background:none; border:0; color:var(--espresso); font:inherit; opacity:.8; cursor:pointer; }
+    .photo-view-overlay { align-items:center; justify-content:center; background:rgba(0,0,0,.85); }
+    .photo-view-overlay img { max-width:94vw; max-height:88vh; border-radius:8px; border:6px solid #fff; }
+
+    /* Pasaportes cerrados */
+    .closed-passports-btn { display:block; width:calc(100% - 32px); max-width:668px; margin:12px auto 0; padding:13px 16px; border-radius:14px; border:0; background:linear-gradient(135deg,#3e1f0e,#6b3519); color:#fff4e6; font:inherit; font-weight:800; font-size:15px; cursor:pointer; box-shadow:0 6px 16px rgba(62,31,14,.25); }
+    html.theme-p3 .closed-passports-btn { background:linear-gradient(135deg,#ff8a1f,#ff6a00); color:#1a0d05; }
+    .closed-list { display:grid; gap:10px; }
+    .closed-cover { display:flex; align-items:center; gap:14px; padding:14px; border-radius:14px; border:1px solid rgba(var(--esp-rgb),.2); background:var(--card); color:var(--dark); font:inherit; text-align:left; cursor:pointer; }
+    .closed-cover img { width:44px; height:52px; object-fit:contain; }
+    .closed-name { font-weight:800; font-size:16px; }
+    .closed-meta { font-size:12px; color:var(--espresso); margin-top:2px; }
+
+    .book-overlay { position:fixed; inset:0; z-index:5000; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:radial-gradient(circle at 50% 30%,#3a2112,#0d0603 75%); padding:56px 12px 20px; }
+    .book-overlay.open { display:flex; }
+    .book-stage { width:100%; max-width:940px; display:flex; justify-content:center; }
+    #passport-book { width:100%; }
+    .book-close { position:absolute; top:14px; right:14px; width:42px; height:42px; border-radius:50%; border:0; background:rgba(255,255,255,.14); color:#fff; font-size:18px; cursor:pointer; }
+    .book-nav { display:flex; align-items:center; gap:18px; color:#f3e2cf; font-weight:700; }
+    .book-nav button { width:44px; height:44px; border-radius:50%; border:0; background:#ff8a1f; color:#1a0d05; font-size:26px; line-height:1; cursor:pointer; }
+    .bk-page { background:#f6ecd9; color:#3e1f0e; overflow:hidden; box-shadow:inset 0 0 40px rgba(122,63,37,.18); background-image:repeating-linear-gradient(0deg,rgba(122,63,37,.04) 0 1px,transparent 1px 26px); }
+    .bk-cover { background:linear-gradient(145deg,#4a1f0d,#2a1006); color:#f3d9a4; box-shadow:inset 0 0 0 10px rgba(0,0,0,.12); }
+    .bk-cover-inner { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; padding:24px; border:2px solid rgba(243,217,164,.35); margin:14px; height:calc(100% - 28px); box-sizing:border-box; border-radius:6px; }
+    .bk-crest img { width:64px; height:78px; object-fit:contain; filter:sepia(1) saturate(2.5) brightness(1.15); }
+    .bk-cover-kicker { font-size:11px; letter-spacing:.22em; opacity:.85; }
+    .bk-cover-title { font-family:Georgia,serif; font-size:34px; letter-spacing:.18em; font-weight:700; }
+    .bk-cover-sub { font-size:15px; letter-spacing:.06em; }
+    .bk-id { padding:22px 20px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; gap:8px; }
+    .bk-id-head { font-size:11px; letter-spacing:.2em; font-weight:800; color:#7a3f25; border-bottom:1px solid rgba(122,63,37,.3); padding-bottom:6px; }
+    .bk-id-photo { width:96px; height:116px; object-fit:contain; background:#d9d1c2; border-radius:6px; align-self:center; margin:6px 0; }
+    .bk-id-row { display:flex; justify-content:space-between; gap:10px; font-size:13px; border-bottom:1px dotted rgba(122,63,37,.3); padding:4px 0; }
+    .bk-id-row span { color:#7a3f25; }
+    .bk-mrz { margin-top:auto; font-family:monospace; font-size:10px; letter-spacing:.08em; color:#7a3f25; word-break:break-all; }
+    .bk-visa { position:relative; height:100%; padding:18px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; }
+    .bk-visa-num { position:absolute; top:10px; right:14px; font-family:monospace; font-size:12px; color:rgba(122,63,37,.6); }
+    .bk-stamp { display:flex; flex-direction:column; align-items:center; text-align:center; }
+    .bk-stamp img { width:104px; height:104px; object-fit:contain; opacity:.92; }
+    .bk-stamp-name { margin-top:6px; font-family:Georgia,serif; font-weight:700; font-size:17px; color:#7a3f25; text-transform:uppercase; letter-spacing:.04em; }
+    .bk-stamp-date { font-family:monospace; font-size:12px; color:#a0522d; border:1.5px solid #a0522d; padding:1px 8px; border-radius:4px; margin-top:4px; }
+    .bk-polaroid { background:#fff; padding:7px 7px 22px; box-shadow:0 6px 14px rgba(0,0,0,.22); }
+    .bk-polaroid img { display:block; width:150px; height:150px; object-fit:cover; }
+    .bk-nophoto { font-size:12px; color:rgba(122,63,37,.6); font-style:italic; }
+    .bk-end { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#7a3f25; font-family:Georgia,serif; font-size:18px; text-align:center; }
+    .bk-end img { width:54px; opacity:.7; }
+    .bk-fallback { display:grid; gap:12px; max-height:70vh; overflow:auto; }
+    .bk-fallback .bk-page { min-height:420px; border-radius:6px; }
+
+    /* Postales enviadas: modo fantasma */
+    .pc-ghost { position:relative; opacity:.62; filter:grayscale(.35); transition:opacity .2s; }
+    .pc-ghost:hover { opacity:.9; }
+    .pc-ghost .pc-mini, .pc-ghost .postcard { border-style:dashed !important; }
+    .pc-ghost-status { position:absolute; top:6px; right:6px; font-size:10px; font-weight:800; padding:2px 7px; border-radius:20px; background:rgba(var(--esp-rgb),.15); color:var(--espresso); }
+    .pc-ghost-status.accepted { background:rgba(74,124,89,.18); color:#2f6b43; }
+    .pc-ghost-status.rejected { background:rgba(192,57,43,.14); color:#a93226; }
+    .pc-ghost-full { opacity:.8; }
+    .pc-ghost-note { text-align:center; margin-top:10px; font-size:13px; color:var(--espresso); }
+
   </style>
   <title>Find My Coffee — Hermosillo</title>
 
@@ -380,7 +503,7 @@
       top: 58px;
       right: 16px;
       background: var(--foam);
-      border: 1.5px solid rgba(122,63,37,.15);
+      border: 1.5px solid rgba(var(--esp-rgb),.15);
       border-radius: 16px;
       padding: 8px;
       z-index: 1100;
@@ -400,7 +523,7 @@
 
     .dropdown-header {
       padding: 10px 12px 12px;
-      border-bottom: 1px solid rgba(122,63,37,.1);
+      border-bottom: 1px solid rgba(var(--esp-rgb),.1);
       margin-bottom: 6px;
     }
 
@@ -453,7 +576,7 @@
       flex: 1;
       padding: 12px 16px;
       border-radius: 12px;
-      border: 2px solid rgba(122,63,37,.25);
+      border: 2px solid rgba(var(--esp-rgb),.25);
       outline: none;
       font-size: 14px;
       font-family: 'DM Sans', sans-serif;
@@ -484,7 +607,7 @@
       left: 0;
       right: 80px;
       background: var(--foam);
-      border: 1.5px solid rgba(122,63,37,.2);
+      border: 1.5px solid rgba(var(--esp-rgb),.2);
       border-radius: 12px;
       overflow: hidden;
       display: none;
@@ -497,7 +620,7 @@
       cursor: pointer;
       font-size: 14px;
       color: var(--espresso);
-      border-bottom: 1px solid rgba(122,63,37,.08);
+      border-bottom: 1px solid rgba(var(--esp-rgb),.08);
       transition: background .15s;
     }
 
@@ -508,18 +631,18 @@
       width: 100%;
       height: 70vh;
       border-radius: 16px;
-      border: 2px solid rgba(122,63,37,.25);
+      border: 2px solid rgba(var(--esp-rgb),.25);
       touch-action: none;
     }
 
     .ad-spaces { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:16px; }
-    .ad-space { min-width:0; min-height:180px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; padding:22px; border:1.5px solid rgba(122,63,37,.15); border-radius:20px; background:linear-gradient(145deg,var(--foam),var(--warm)); box-shadow:0 6px 18px rgba(62,31,14,.08); overflow:hidden; }
+    .ad-space { min-width:0; min-height:180px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; padding:22px; border:1.5px solid rgba(var(--esp-rgb),.15); border-radius:20px; background:linear-gradient(145deg,var(--foam),var(--warm)); box-shadow:0 6px 18px rgba(62,31,14,.08); overflow:hidden; }
     .ad-space:nth-child(2) { background:linear-gradient(145deg,#edf5ef,#dcebdc); }
     .ad-space-kicker { color:var(--green); font-size:10px; font-weight:900; letter-spacing:1px; text-transform:uppercase; }
     .ad-space h3 { margin-top:6px; color:var(--dark); font:700 22px 'Playfair Display',serif; }
     .ad-space p { margin-top:7px; color:var(--espresso); opacity:.76; font-size:13px; line-height:1.5; }
-    .ad-contact-email { display:inline-flex; align-items:center; gap:7px; max-width:100%; margin-top:12px; padding:9px 11px; border-radius:11px; background:rgba(122,63,37,.1); color:var(--espresso); font-size:12px; font-weight:900; overflow-wrap:anywhere; cursor:pointer; user-select:none; }
-    .ad-contact-email:hover { background:rgba(122,63,37,.16); }
+    .ad-contact-email { display:inline-flex; align-items:center; gap:7px; max-width:100%; margin-top:12px; padding:9px 11px; border-radius:11px; background:rgba(var(--esp-rgb),.1); color:var(--espresso); font-size:12px; font-weight:900; overflow-wrap:anywhere; cursor:pointer; user-select:none; }
+    .ad-contact-email:hover { background:rgba(var(--esp-rgb),.16); }
     .ad-space button { min-height:44px; align-self:flex-start; border:0; border-radius:12px; padding:0 15px; background:var(--espresso); color:var(--cream); font:800 12px 'DM Sans',sans-serif; cursor:pointer; }
     .ad-space-sponsored { min-height:0; padding:0; background:#f4e6cf; }
     .ad-space-sponsored img { display:block; width:100%; height:100%; min-height:180px; object-fit:contain; object-position:center; }
@@ -539,7 +662,7 @@
     .ad-form-field { min-width:0; }
     .ad-form-field.full { grid-column:1/-1; }
     .ad-form-field label { display:block; margin-bottom:5px; color:var(--espresso); font-size:11px; font-weight:800; }
-    .ad-form-field input,.ad-form-field select,.ad-form-field textarea { width:100%; min-width:0; min-height:44px; border:1.5px solid rgba(122,63,37,.2); border-radius:12px; padding:10px 12px; background:white; color:var(--dark); font:13px 'DM Sans',sans-serif; }
+    .ad-form-field input,.ad-form-field select,.ad-form-field textarea { width:100%; min-width:0; min-height:44px; border:1.5px solid rgba(var(--esp-rgb),.2); border-radius:12px; padding:10px 12px; background:var(--card); color:var(--dark); font:13px 'DM Sans',sans-serif; }
     .ad-form-field textarea { min-height:84px; resize:vertical; }
     .ad-consent { display:flex; align-items:flex-start; gap:9px; margin-top:10px; color:var(--espresso); font-size:11px; line-height:1.4; }
     .ad-consent input { width:18px; height:18px; flex-shrink:0; }
@@ -663,7 +786,7 @@
     .stamp-item {
       position: relative;
       background: var(--foam);
-      border: 2px dashed rgba(122,63,37,.2);
+      border: 2px dashed rgba(var(--esp-rgb),.2);
       border-radius: 14px;
       padding: 12px 6px;
       text-align: center;
@@ -677,7 +800,7 @@
     .stamp-item.stamped {
       background: var(--espresso);
       border: 2px solid var(--stamp-gold);
-      box-shadow: 0 4px 12px rgba(122,63,37,.3);
+      box-shadow: 0 4px 12px rgba(var(--esp-rgb),.3);
     }
 
     .stamp-item.stamped::after {
@@ -742,19 +865,19 @@
       margin-top: 6px;
     }
     .effects-tabs { display:flex; gap:8px; margin-bottom:16px; }
-    .effects-tab { flex:1; border:1.5px solid rgba(122,63,37,.18); background:white; color:var(--espresso); border-radius:999px; padding:9px 12px; font:800 12px 'DM Sans',sans-serif; cursor:pointer; }
+    .effects-tab { flex:1; border:1.5px solid rgba(var(--esp-rgb),.18); background:var(--card); color:var(--espresso); border-radius:999px; padding:9px 12px; font:800 12px 'DM Sans',sans-serif; cursor:pointer; }
     .effects-tab.active { background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
     .effects-panel { display:none; }
     .effects-panel.active { display:block; }
     .stamp-style-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .stamp-style-option { border:2px solid rgba(122,63,37,.16); background:white; border-radius:17px; padding:13px; text-align:center; cursor:pointer; color:var(--espresso); font:800 12px 'DM Sans',sans-serif; }
+    .stamp-style-option { border:2px solid rgba(var(--esp-rgb),.16); background:var(--card); border-radius:17px; padding:13px; text-align:center; cursor:pointer; color:var(--espresso); font:800 12px 'DM Sans',sans-serif; }
     .stamp-style-option.selected { border-color:var(--stamp-gold); background:#fff9df; }
     .stamp-style-option.locked { opacity:.55; }
     .stamp-style-preview { height:78px; display:flex; align-items:center; justify-content:center; font-size:48px; }
 
     .animation-option {
-      border: 2px solid rgba(122,63,37,.16);
-      background: white;
+      border: 2px solid rgba(var(--esp-rgb),.16);
+      background: var(--card);
       border-radius: 18px;
       padding: 14px;
       cursor: pointer;
@@ -771,7 +894,7 @@
       height: 64px;
       border-radius: 16px;
       background: linear-gradient(145deg, var(--foam), var(--warm));
-      border: 1.5px solid rgba(122,63,37,.14);
+      border: 1.5px solid rgba(var(--esp-rgb),.14);
       display:flex;
       align-items:center;
       justify-content:center;
@@ -789,7 +912,7 @@
       font-size:10px;
       font-weight:800;
       letter-spacing:.4px;
-      background: rgba(122,63,37,.08);
+      background: rgba(var(--esp-rgb),.08);
       color: var(--espresso);
     }
 
@@ -891,7 +1014,7 @@
       border-radius: 0 0 40px 40px;
       background: rgba(255,255,255,.94);
       overflow: hidden;
-      box-shadow: inset 0 -3px 0 rgba(122,63,37,.08);
+      box-shadow: inset 0 -3px 0 rgba(var(--esp-rgb),.08);
     }
     .cup-fill-cup::before {
       content:'';
@@ -938,15 +1061,15 @@
       margin-left:-123px;
       border-radius: 999px;
       background: rgba(232,216,198,.96);
-      border: 3px solid rgba(122,63,37,.18);
+      border: 3px solid rgba(var(--esp-rgb),.18);
     }
     .cup-fill-steam {
       position:absolute;
       bottom: 205px;
       width: 28px;
       height: 76px;
-      border: 5px solid rgba(122,63,37,.35);
-      border-color: rgba(122,63,37,.35) transparent transparent transparent;
+      border: 5px solid rgba(var(--esp-rgb),.35);
+      border-color: rgba(var(--esp-rgb),.35) transparent transparent transparent;
       border-radius: 50%;
       opacity: 0;
     }
@@ -1018,7 +1141,7 @@
 
     .medal-card {
       background: linear-gradient(145deg, var(--foam), var(--warm));
-      border: 1.5px solid rgba(122,63,37,.18);
+      border: 1.5px solid rgba(var(--esp-rgb),.18);
       border-radius: 18px;
       padding: 18px 12px;
       text-align: center;
@@ -1056,8 +1179,8 @@
     }
 
     .avatar-option {
-      border: 2px solid rgba(122,63,37,.16);
-      background: white;
+      border: 2px solid rgba(var(--esp-rgb),.16);
+      background: var(--card);
       border-radius: 16px;
       padding: 12px 8px 10px;
       cursor: pointer;
@@ -1114,7 +1237,7 @@
 
     .sheet-handle {
       width: 40px; height: 4px;
-      background: rgba(122,63,37,.2);
+      background: rgba(var(--esp-rgb),.2);
       border-radius: 2px;
       margin: 0 auto 18px;
     }
@@ -1137,7 +1260,7 @@
     .sheet-close {
       width: 32px; height: 32px;
       border-radius: 50%;
-      background: rgba(122,63,37,.1);
+      background: rgba(var(--esp-rgb),.1);
       border: none;
       font-size: 16px;
       cursor: pointer;
@@ -1149,7 +1272,7 @@
       transition: background .2s;
     }
 
-    .sheet-close:hover { background: rgba(122,63,37,.2); }
+    .sheet-close:hover { background: rgba(var(--esp-rgb),.2); }
 
     .sheet-address {
       font-size: 13px;
@@ -1170,7 +1293,7 @@
       padding: 8px 14px;
       border-radius: 20px;
       background: var(--warm);
-      border: 1.5px solid rgba(122,63,37,.15);
+      border: 1.5px solid rgba(var(--esp-rgb),.15);
       transition: background .2s;
     }
 
@@ -1190,7 +1313,7 @@
 
     .menu-tag {
       background: var(--warm);
-      border: 1.5px solid rgba(122,63,37,.15);
+      border: 1.5px solid rgba(var(--esp-rgb),.15);
       border-radius: 20px;
       padding: 6px 12px;
       font-size: 13px;
@@ -1202,7 +1325,7 @@
       display: flex;
       justify-content: space-between;
       padding: 8px 0;
-      border-bottom: 1px solid rgba(122,63,37,.08);
+      border-bottom: 1px solid rgba(var(--esp-rgb),.08);
       font-size: 13px;
       color: var(--dark);
     }
@@ -1227,8 +1350,8 @@
     .checkin-btn.unstamped { background: var(--espresso); color: var(--cream); }
     .checkin-btn.unstamped:hover { background: var(--dark); transform: translateY(-1px); }
     .checkin-btn.stamped { background: var(--stamp-gold); color: white; }
-    .checkin-btn.visited { background: rgba(122,63,37,.1); color: var(--espresso); cursor: pointer; }
-    .checkin-btn.visited:hover { background:rgba(122,63,37,.18); transform:translateY(-1px); }
+    .checkin-btn.visited { background: rgba(var(--esp-rgb),.1); color: var(--espresso); cursor: pointer; }
+    .checkin-btn.visited:hover { background:rgba(var(--esp-rgb),.18); transform:translateY(-1px); }
 
     /* ── TOAST ── */
     .toast {
@@ -1323,11 +1446,11 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 2px solid rgba(122,63,37,.2);
+      border: 2px solid rgba(var(--esp-rgb),.2);
       font-family: 'DM Sans', sans-serif;
       font-size: 14px;
       color: var(--dark);
-      background: white;
+      background: var(--card);
       outline: none;
       transition: border-color .2s;
     }
@@ -1404,7 +1527,7 @@
       right: 12px;
       bottom: 12px;
       z-index: 3;
-      border: 1.5px solid rgba(122,63,37,.24);
+      border: 1.5px solid rgba(var(--esp-rgb),.24);
       background: rgba(253,246,237,.9);
       color: var(--espresso);
       border-radius: 999px;
@@ -1419,14 +1542,14 @@
       backdrop-filter: blur(4px);
       box-shadow: 0 3px 9px rgba(62,31,14,.1);
     }
-    .passport-effects-btn:hover { background: white; transform: translateY(-1px); }
+    .passport-effects-btn:hover { background: var(--card); transform: translateY(-1px); }
 
     .passport-bg-btn {
       position: absolute;
       top: 12px;
       right: 12px;
       z-index: 2;
-      border: 1.5px solid rgba(122,63,37,.22);
+      border: 1.5px solid rgba(var(--esp-rgb),.22);
       background: rgba(253,246,237,.86);
       color: var(--espresso);
       border-radius: 999px;
@@ -1445,9 +1568,9 @@
     }
 
     .background-option {
-      border: 2px solid rgba(122,63,37,.16);
+      border: 2px solid rgba(var(--esp-rgb),.16);
       border-radius: 14px;
-      background: white;
+      background: var(--card);
       padding: 10px;
       cursor: pointer;
       font-family: 'DM Sans', sans-serif;
@@ -1463,7 +1586,7 @@
       height: 88px;
       border-radius: 10px;
       margin-bottom: 8px;
-      border: 1px solid rgba(122,63,37,.12);
+      border: 1px solid rgba(var(--esp-rgb),.12);
       background: linear-gradient(135deg, var(--foam), var(--warm));
       position: relative;
       overflow: hidden;
@@ -1500,7 +1623,7 @@
       align-items: center;
       padding-bottom: 10px;
       margin-bottom: 14px;
-      border-bottom: 1.5px dashed rgba(122,63,37,.3);
+      border-bottom: 1.5px dashed rgba(var(--esp-rgb),.3);
       position: relative;
     }
 
@@ -1517,7 +1640,7 @@
       font-weight: 700;
       color: var(--espresso);
       letter-spacing: 1px;
-      background: rgba(122,63,37,.1);
+      background: rgba(var(--esp-rgb),.1);
       padding: 4px 8px;
       border-radius: 6px;
     }
@@ -1533,7 +1656,7 @@
       width: 76px;
       height: 92px;
       background: #d9d1c2;
-      border: 2px solid rgba(122,63,37,.3);
+      border: 2px solid rgba(var(--esp-rgb),.3);
       border-radius: 8px;
       display: flex;
       align-items: flex-end;
@@ -1573,11 +1696,11 @@
     .id-card-mrz {
       margin-top: 14px;
       padding-top: 10px;
-      border-top: 1.5px dashed rgba(122,63,37,.3);
+      border-top: 1.5px dashed rgba(var(--esp-rgb),.3);
       font-family: monospace;
       font-size: 11px;
       letter-spacing: 1px;
-      color: rgba(122,63,37,.4);
+      color: rgba(var(--esp-rgb),.4);
       white-space: nowrap;
       overflow: hidden;
       position: relative;
@@ -1594,7 +1717,7 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      border: 2px solid rgba(122,63,37,.18);
+      border: 2px solid rgba(var(--esp-rgb),.18);
       background: var(--foam);
       color: var(--espresso);
       font-size: 22px;
@@ -1622,8 +1745,8 @@
     .owner-inbox-count.show { display: flex; }
     .request-list { display: grid; gap: 12px; }
     .request-card {
-      border: 1.5px solid rgba(122,63,37,.16);
-      background: white;
+      border: 1.5px solid rgba(var(--esp-rgb),.16);
+      background: var(--card);
       border-radius: 16px;
       padding: 15px;
     }
@@ -1703,14 +1826,14 @@
     .switch { position:relative; width:46px; height:26px; flex-shrink:0; }
     .switch input { opacity:0; width:0; height:0; }
     .switch-slider { position:absolute; inset:0; border-radius:999px; background:#c8c1ba; cursor:pointer; transition:.2s; }
-    .switch-slider::before { content:''; position:absolute; width:20px; height:20px; left:3px; top:3px; border-radius:50%; background:white; transition:.2s; box-shadow:0 2px 5px rgba(0,0,0,.2); }
+    .switch-slider::before { content:''; position:absolute; width:20px; height:20px; left:3px; top:3px; border-radius:50%; background:var(--card); transition:.2s; box-shadow:0 2px 5px rgba(0,0,0,.2); }
     .switch input:checked + .switch-slider { background:var(--stamp-gold); }
     .switch input:checked + .switch-slider::before { transform:translateX(20px); }
     .owner-badge {
       display:none;
       margin-top: 11px;
       padding-top: 9px;
-      border-top: 1px dashed rgba(122,63,37,.25);
+      border-top: 1px dashed rgba(var(--esp-rgb),.25);
       text-align: right;
       font-size: 10px;
       font-weight: 700;
@@ -1733,30 +1856,30 @@
     .owner-hero h2 { font-family:'Playfair Display',serif; font-size:26px; margin-bottom:5px; }
     .owner-hero p { color:var(--sand); font-size:13px; }
     .owner-hero-icon { font-size:48px; }
-    .owner-subtabs { width:100%; min-width:0; display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; background:rgba(122,63,37,.08); padding:6px; border-radius:14px; }
+    .owner-subtabs { width:100%; min-width:0; display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; background:rgba(var(--esp-rgb),.08); padding:6px; border-radius:14px; }
     .owner-subtab { flex:1; border:0; border-radius:10px; padding:11px; background:transparent; color:var(--espresso); font:600 14px 'DM Sans',sans-serif; cursor:pointer; }
     .owner-subtab.active { background:var(--foam); box-shadow:0 3px 10px rgba(62,31,14,.1); }
     .owner-panel { display:none; }
     .owner-panel.active { display:block; }
     .dashboard-grid { width:100%; min-width:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
-    .metric-card { min-width:0; overflow:hidden; overflow-wrap:anywhere; background:var(--foam); border:1.5px solid rgba(122,63,37,.12); border-radius:18px; padding:17px; }
+    .metric-card { min-width:0; overflow:hidden; overflow-wrap:anywhere; background:var(--foam); border:1.5px solid rgba(var(--esp-rgb),.12); border-radius:18px; padding:17px; }
     .metric-icon { font-size:22px; margin-bottom:9px; }
     .metric-number { font:700 28px 'Playfair Display',serif; color:var(--dark); }
     .metric-label { font-size:12px; color:var(--espresso); opacity:.68; margin-top:3px; }
     .dashboard-columns { display:grid; grid-template-columns:1.1fr .9fr; gap:14px; }
-    .dashboard-card { background:var(--foam); border:1.5px solid rgba(122,63,37,.12); border-radius:18px; padding:18px; margin-bottom:14px; }
+    .dashboard-card { background:var(--foam); border:1.5px solid rgba(var(--esp-rgb),.12); border-radius:18px; padding:18px; margin-bottom:14px; }
     .dashboard-card h3 { font:700 17px 'Playfair Display',serif; color:var(--dark); margin-bottom:14px; }
     .age-row { display:grid; grid-template-columns:70px 1fr 38px; gap:9px; align-items:center; margin:10px 0; font-size:12px; color:var(--espresso); }
-    .age-track { height:9px; border-radius:20px; background:rgba(122,63,37,.1); overflow:hidden; }
+    .age-track { height:9px; border-radius:20px; background:rgba(var(--esp-rgb),.1); overflow:hidden; }
     .age-fill { height:100%; border-radius:20px; background:var(--espresso); min-width:0; }
-    .recent-item { padding:11px 0; border-bottom:1px solid rgba(122,63,37,.09); }
+    .recent-item { padding:11px 0; border-bottom:1px solid rgba(var(--esp-rgb),.09); }
     .recent-item:last-child { border-bottom:0; }
     .recent-name { font-size:13px; font-weight:700; color:var(--dark); }
     .recent-meta { font-size:11px; color:var(--espresso); opacity:.62; margin-top:3px; }
-    .owner-form { background:var(--foam); border:1.5px solid rgba(122,63,37,.12); border-radius:20px; padding:20px; }
+    .owner-form { background:var(--foam); border:1.5px solid rgba(var(--esp-rgb),.12); border-radius:20px; padding:20px; }
     .owner-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .owner-form .profile-field { margin-bottom:0; }
-    .owner-form textarea { width:100%; min-height:90px; resize:vertical; padding:12px 14px; border-radius:12px; border:2px solid rgba(122,63,37,.2); font:14px 'DM Sans',sans-serif; color:var(--dark); outline:none; }
+    .owner-form textarea { width:100%; min-height:90px; resize:vertical; padding:12px 14px; border-radius:12px; border:2px solid rgba(var(--esp-rgb),.2); font:14px 'DM Sans',sans-serif; color:var(--dark); outline:none; }
     .owner-form textarea:focus { border-color:var(--espresso); }
     .owner-hours-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; }
     .owner-save-btn { width:100%; margin-top:18px; padding:14px; border:0; border-radius:14px; background:var(--espresso); color:var(--cream); font:700 15px 'DM Sans',sans-serif; cursor:pointer; transition:all .2s; }
@@ -1769,13 +1892,13 @@
     .owner-empty-dashboard { text-align:center; color:var(--espresso); opacity:.62; padding:18px; font-size:13px; }
     .owner-recommendations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .owner-recommendation { display:grid; grid-template-columns:42px minmax(0,1fr); gap:12px; align-items:start; padding:15px; border:1.5px solid rgba(49,95,56,.15); border-radius:15px; background:linear-gradient(145deg,#f7fff7,#e8f3e9); }
-    .owner-recommendation-icon { width:42px; height:42px; display:flex; align-items:center; justify-content:center; border-radius:13px; background:white; box-shadow:0 4px 12px rgba(49,95,56,.1); font-size:21px; }
+    .owner-recommendation-icon { width:42px; height:42px; display:flex; align-items:center; justify-content:center; border-radius:13px; background:var(--card); box-shadow:0 4px 12px rgba(49,95,56,.1); font-size:21px; }
     .owner-recommendation strong { display:block; margin-bottom:4px; color:var(--dark); font-size:13px; }
     .owner-recommendation p { color:var(--espresso); opacity:.78; font-size:12px; line-height:1.5; }
-    .owner-dashboard-toolbar { width:100%; min-width:0; display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:18px; padding:16px; border-radius:18px; background:var(--foam); border:1.5px solid rgba(122,63,37,.12); }
+    .owner-dashboard-toolbar { width:100%; min-width:0; display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:18px; padding:16px; border-radius:18px; background:var(--foam); border:1.5px solid rgba(var(--esp-rgb),.12); }
     .owner-period-wrap { min-width:0; display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; }
     .owner-period-field label { display:block; margin-bottom:5px; color:var(--espresso); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.7px; }
-    .owner-period-field select,.owner-period-field input { min-height:44px; border:1.5px solid rgba(122,63,37,.22); border-radius:12px; padding:0 12px; background:white; color:var(--dark); font:700 13px 'DM Sans',sans-serif; }
+    .owner-period-field select,.owner-period-field input { min-height:44px; border:1.5px solid rgba(var(--esp-rgb),.22); border-radius:12px; padding:0 12px; background:var(--card); color:var(--dark); font:700 13px 'DM Sans',sans-serif; }
     .owner-custom-dates { display:none; gap:8px; }
     .owner-custom-dates.show { display:flex; }
     .owner-report-btn { min-height:44px; border:0; border-radius:12px; padding:0 16px; background:var(--espresso); color:var(--cream); font:800 13px 'DM Sans',sans-serif; cursor:pointer; }
@@ -1788,22 +1911,22 @@
     .owner-chart-label { width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; color:var(--espresso); opacity:.7; font-size:8px; }
     .owner-comparison { margin-top:12px; padding:11px 13px; border-radius:12px; background:rgba(74,124,89,.1); color:#315d3d; font-size:12px; font-weight:800; }
     .owner-moments-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    .owner-moment { padding:13px; border-radius:13px; background:white; border:1px solid rgba(122,63,37,.12); }
+    .owner-moment { padding:13px; border-radius:13px; background:var(--card); border:1px solid rgba(var(--esp-rgb),.12); }
     .owner-moment-label { color:var(--espresso); opacity:.62; font-size:10px; }
     .owner-moment-value { margin-top:4px; color:var(--dark); font-weight:800; font-size:14px; }
     .survey-result-row { display:grid; grid-template-columns:105px 1fr 42px; align-items:center; gap:9px; margin:10px 0; color:var(--dark); font-size:11px; font-weight:700; }
-    .survey-result-track { height:12px; border-radius:999px; overflow:hidden; background:rgba(122,63,37,.1); }
+    .survey-result-track { height:12px; border-radius:999px; overflow:hidden; background:rgba(var(--esp-rgb),.1); }
     .survey-result-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--green),#86aa6c); }
     .dashboard-columns,.dashboard-card,.owner-panel { width:100%; min-width:0; }
     @media(max-width:760px){ .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-columns{grid-template-columns:minmax(0,1fr)}.owner-recommendations{grid-template-columns:minmax(0,1fr)}.owner-form-grid{grid-template-columns:minmax(0,1fr)} }
     @media(max-width:600px){ .owner-page{padding:14px 10px calc(90px + env(safe-area-inset-bottom))}.owner-hero{padding:18px;min-width:0}.owner-hero h2{font-size:22px;overflow-wrap:anywhere}.owner-hero-icon{font-size:36px}.owner-dashboard-toolbar{align-items:stretch;flex-direction:column;padding:12px}.owner-period-wrap{display:grid;grid-template-columns:minmax(0,1fr)}.owner-period-field{min-width:0}.owner-period-field select,.owner-period-field input,.owner-report-btn{width:100%;max-width:100%}.owner-custom-dates.show{display:grid;grid-template-columns:minmax(0,1fr)}.dashboard-grid{grid-template-columns:minmax(0,1fr)}.metric-card{padding:14px}.owner-chart{width:100%;max-width:100%;gap:2px;padding-left:0;padding-right:0}.owner-chart-col{min-width:0}.owner-chart-bar{max-width:18px}.owner-chart-label{font-size:7px;writing-mode:vertical-rl;transform:rotate(180deg);height:42px}.owner-moments-grid{grid-template-columns:minmax(0,1fr)}.survey-result-row{grid-template-columns:78px minmax(0,1fr) 34px}.owner-subtab{min-width:0;font-size:12px;padding:10px 6px} }
     .owner-branches-list { display:grid; gap:10px; margin-top:12px; }
-    .owner-branch-item { display:flex; align-items:center; justify-content:space-between; gap:12px; background:white; border:1.5px solid rgba(122,63,37,.13); border-radius:14px; padding:12px 14px; }
+    .owner-branch-item { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--card); border:1.5px solid rgba(var(--esp-rgb),.13); border-radius:14px; padding:12px 14px; }
     .owner-branch-item-main { min-width:0; }
     .owner-branch-item-title { font-weight:800; color:var(--dark); font-size:13px; }
     .owner-branch-item-meta { color:var(--espresso); opacity:.68; font-size:11px; margin-top:3px; word-break:break-word; }
-    .owner-branch-add-btn { margin-top:12px; border:0; border-radius:12px; padding:12px 14px; background:rgba(122,63,37,.1); color:var(--espresso); font:800 13px 'DM Sans',sans-serif; cursor:pointer; width:100%; }
-    .owner-branch-add-btn:hover { background:rgba(122,63,37,.16); }
+    .owner-branch-add-btn { margin-top:12px; border:0; border-radius:12px; padding:12px 14px; background:rgba(var(--esp-rgb),.1); color:var(--espresso); font:800 13px 'DM Sans',sans-serif; cursor:pointer; width:100%; }
+    .owner-branch-add-btn:hover { background:rgba(var(--esp-rgb),.16); }
     .branch-helper-note { color:var(--espresso); opacity:.72; font-size:12px; margin-top:6px; line-height:1.45; }
     .pending-note { margin-top:10px; text-align:center; color:var(--espresso); opacity:.66; font-size:12px; }
 
@@ -1825,7 +1948,7 @@
     .menu-toggle span { width:18px; height:2px; border-radius:2px; background:var(--cream); }
     .main-menu {
       position:fixed; top:0; right:0; bottom:0; z-index:1450; width:min(82vw,320px);
-      background:var(--foam); border-left:1.5px solid rgba(122,63,37,.15);
+      background:var(--foam); border-left:1.5px solid rgba(var(--esp-rgb),.15);
       padding:82px 16px 18px; box-shadow:-18px 0 40px rgba(62,31,14,.2); opacity:1;
       pointer-events:none; transform:translateX(105%); transition:transform .28s cubic-bezier(.4,0,.2,1);
     }
@@ -1836,10 +1959,10 @@
       color:var(--dark); text-align:left;
     }
     .main-menu-item:hover { background:var(--warm); }
-    .main-menu-separator { height:1px; background:rgba(122,63,37,.12); margin:7px 8px; }
+    .main-menu-separator { height:1px; background:rgba(var(--esp-rgb),.12); margin:7px 8px; }
 
     .settings-card {
-      background:white; border:1.5px solid rgba(122,63,37,.14); border-radius:18px;
+      background:var(--card); border:1.5px solid rgba(var(--esp-rgb),.14); border-radius:18px;
       padding:16px; display:flex; align-items:center; justify-content:space-between; gap:16px;
     }
     .settings-title { font-weight:800; color:var(--dark); font-size:14px; }
@@ -1847,7 +1970,7 @@
     .settings-switch { position:relative; width:50px; height:29px; flex-shrink:0; }
     .settings-switch input { opacity:0; width:0; height:0; }
     .settings-slider { position:absolute; inset:0; border-radius:999px; background:#c9c1ba; cursor:pointer; transition:.2s; }
-    .settings-slider::before { content:''; position:absolute; width:23px; height:23px; left:3px; top:3px; border-radius:50%; background:white; box-shadow:0 2px 6px rgba(0,0,0,.2); transition:.2s; }
+    .settings-slider::before { content:''; position:absolute; width:23px; height:23px; left:3px; top:3px; border-radius:50%; background:var(--card); box-shadow:0 2px 6px rgba(0,0,0,.2); transition:.2s; }
     .settings-switch input:checked + .settings-slider { background:var(--green); }
     .settings-switch input:checked + .settings-slider::before { transform:translateX(21px); }
 
@@ -1877,21 +2000,21 @@
     .store-tabs { display:none; }
     .editor-tabs { display:flex; gap:7px; overflow-x:auto; padding-bottom:3px; margin-bottom:16px; }
     .store-section { margin:8px auto 34px; max-width:900px; }
-    .store-section-title { font-family:'Playfair Display',serif; color:var(--dark); font-size:22px; margin-bottom:12px; padding-bottom:8px; border-bottom:1.5px dashed rgba(122,63,37,.22); }
+    .store-section-title { font-family:'Playfair Display',serif; color:var(--dark); font-size:22px; margin-bottom:12px; padding-bottom:8px; border-bottom:1.5px dashed rgba(var(--esp-rgb),.22); }
     .store-tab, .editor-tab {
-      border:1.5px solid rgba(122,63,37,.17); background:white; color:var(--espresso);
+      border:1.5px solid rgba(var(--esp-rgb),.17); background:var(--card); color:var(--espresso);
       border-radius:999px; padding:8px 13px; font:700 12px 'DM Sans',sans-serif; cursor:pointer; white-space:nowrap;
     }
     .store-tab.active, .editor-tab.active { background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
     .store-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .store-card { background:white; border:1.5px solid rgba(122,63,37,.15); border-radius:18px; padding:14px; }
+    .store-card { background:var(--card); border:1.5px solid rgba(var(--esp-rgb),.15); border-radius:18px; padding:14px; }
     .store-preview { height:118px; border-radius:14px; background:linear-gradient(145deg,var(--foam),var(--warm)); display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:12px; }
     .store-preview svg { width:108px; height:118px; }
     .store-title { font-weight:800; color:var(--dark); font-size:15px; }
     .store-desc { color:var(--espresso); opacity:.7; font-size:12px; line-height:1.45; margin:5px 0 12px; min-height:35px; }
     .store-buy { width:100%; border:0; border-radius:11px; padding:11px; background:var(--espresso); color:var(--cream); font:800 13px 'DM Sans',sans-serif; cursor:pointer; }
     .store-buy.owned { background:var(--green); }
-    .store-buy.equipped { background:rgba(122,63,37,.12); color:var(--espresso); }
+    .store-buy.equipped { background:rgba(var(--esp-rgb),.12); color:var(--espresso); }
     .store-note { margin-top:14px; text-align:center; font-size:11px; color:var(--espresso); opacity:.58; }
 
 
@@ -1957,7 +2080,7 @@
     .loyalty-note { margin-top:8px; font-size:10px; color:var(--espresso); opacity:.62; text-align:center; }
 
     .cosmetic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .cosmetic-option { border:2px solid rgba(122,63,37,.15); background:white; border-radius:16px; padding:12px; text-align:center; cursor:pointer; font:700 12px 'DM Sans',sans-serif; color:var(--espresso); }
+    .cosmetic-option { border:2px solid rgba(var(--esp-rgb),.15); background:var(--card); border-radius:16px; padding:12px; text-align:center; cursor:pointer; font:700 12px 'DM Sans',sans-serif; color:var(--espresso); }
     .cosmetic-option.selected { border-color:var(--stamp-gold); background:#fff9df; }
     .cosmetic-option.locked { opacity:.58; cursor:default; }
     .cosmetic-preview { height:105px; display:flex; align-items:center; justify-content:center; margin-bottom:7px; }
@@ -1992,8 +2115,8 @@
 
     /* En Efectos, solo la opción elegida tiene brillo amarillo. */
     .animation-option.reward-unlocked:not(.selected) {
-      background:#fff!important;
-      border-color:rgba(122,63,37,.16)!important;
+      background:var(--card)!important;
+      border-color:rgba(var(--esp-rgb),.16)!important;
       box-shadow:none!important;
     }
     .animation-option.reward-unlocked.selected {
@@ -2007,21 +2130,21 @@
     #discounts-overlay .cafe-sheet { border-radius:0; max-width:none; width:100%; height:100vh; height:100dvh; max-height:none; transform:translateX(100%); padding:calc(24px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom)); }
     #discounts-overlay.open .cafe-sheet { transform:translateX(0); }
     .discounts-grid { display:grid; gap:14px; max-width:760px; margin:8px auto; }
-    .discount-card { background:white; border:1.5px solid rgba(122,63,37,.15); border-radius:19px; padding:16px; box-shadow:0 5px 15px rgba(62,31,14,.06); }
+    .discount-card { background:var(--card); border:1.5px solid rgba(var(--esp-rgb),.15); border-radius:19px; padding:16px; box-shadow:0 5px 15px rgba(62,31,14,.06); }
     .discount-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
     .discount-cafe { font:700 12px 'DM Sans',sans-serif; color:var(--green); text-transform:uppercase; letter-spacing:.7px; }
     .discount-title { font-family:'Playfair Display',serif; color:var(--dark); font-size:20px; margin-top:3px; }
     .discount-desc { color:var(--espresso); opacity:.72; font-size:12px; line-height:1.5; margin:8px 0 13px; }
     .discount-status { font-size:10px; font-weight:800; border-radius:999px; padding:5px 8px; background:#edf5ef; color:var(--green); white-space:nowrap; }
     .discount-claim { width:100%; border:0; border-radius:12px; padding:12px; background:var(--espresso); color:var(--cream); font:800 13px 'DM Sans',sans-serif; cursor:pointer; }
-    .discount-claim:disabled { background:rgba(122,63,37,.12); color:var(--espresso); cursor:default; }
+    .discount-claim:disabled { background:rgba(var(--esp-rgb),.12); color:var(--espresso); cursor:default; }
     .discount-empty { text-align:center; padding:45px 20px; color:var(--espresso); opacity:.68; }
 
     .reward-popup { position:fixed; inset:0; z-index:100003; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(62,31,14,.42); backdrop-filter:blur(6px); opacity:0; pointer-events:none; transition:.22s; }
     .reward-popup.show { opacity:1; pointer-events:all; }
     .reward-popup-card { position:relative; width:min(92vw,390px); background:var(--foam); border-radius:26px; padding:28px 24px 23px; text-align:center; box-shadow:0 22px 60px rgba(62,31,14,.3); transform:scale(.95) translateY(8px); transition:.22s; }
     .reward-popup.show .reward-popup-card { transform:scale(1) translateY(0); }
-    .reward-popup-close { position:absolute; right:13px; top:13px; width:32px; height:32px; border-radius:50%; border:0; background:rgba(122,63,37,.1); color:var(--espresso); cursor:pointer; }
+    .reward-popup-close { position:absolute; right:13px; top:13px; width:32px; height:32px; border-radius:50%; border:0; background:rgba(var(--esp-rgb),.1); color:var(--espresso); cursor:pointer; }
     .reward-popup-icon { font-size:58px; margin-bottom:7px; }
     .reward-popup-kicker { color:var(--green); font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:1px; }
     .reward-popup-card h2 { font-family:'Playfair Display',serif; color:var(--dark); font-size:25px; margin-top:5px; }
@@ -2035,9 +2158,9 @@
     .survey-popup h2 { font:700 24px 'Playfair Display',serif; color:var(--dark); line-height:1.2; }
     .survey-popup p { margin:8px 0 16px; color:var(--espresso); font-size:13px; line-height:1.45; }
     .survey-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
-    .survey-option { min-height:44px; border:1.5px solid rgba(122,63,37,.18); border-radius:12px; padding:10px; background:white; color:var(--espresso); font:700 12px 'DM Sans',sans-serif; cursor:pointer; }
+    .survey-option { min-height:44px; border:1.5px solid rgba(var(--esp-rgb),.18); border-radius:12px; padding:10px; background:var(--card); color:var(--espresso); font:700 12px 'DM Sans',sans-serif; cursor:pointer; }
     .survey-option.selected { border-color:var(--green); background:#e9f3eb; color:#315d3d; box-shadow:0 0 0 2px rgba(74,124,89,.15); }
-    .survey-other { display:none; width:100%; min-height:72px; margin-top:10px; padding:11px; border:1.5px solid rgba(122,63,37,.2); border-radius:12px; resize:vertical; font:13px 'DM Sans',sans-serif; }
+    .survey-other { display:none; width:100%; min-height:72px; margin-top:10px; padding:11px; border:1.5px solid rgba(var(--esp-rgb),.2); border-radius:12px; resize:vertical; font:13px 'DM Sans',sans-serif; }
     .survey-other.show { display:block; }
     .survey-submit { width:100%; min-height:46px; margin-top:14px; border:0; border-radius:13px; background:var(--green); color:white; font:800 13px 'DM Sans',sans-serif; cursor:pointer; }
     .survey-submit:disabled { opacity:.55; cursor:not-allowed; }
@@ -2081,7 +2204,7 @@
     .stamp-star-preview { width:72px; height:72px; border-radius:50%; background:#c9a227; border:5px double #fff0a8; display:flex; align-items:center; justify-content:center; font-size:38px; color:white; transform:rotate(-8deg); }
 
     .pet-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .pet-option { border:2px solid rgba(122,63,37,.16); background:white; border-radius:16px; padding:12px; cursor:pointer; font:700 12px 'DM Sans',sans-serif; color:var(--espresso); }
+    .pet-option { border:2px solid rgba(var(--esp-rgb),.16); background:var(--card); border-radius:16px; padding:12px; cursor:pointer; font:700 12px 'DM Sans',sans-serif; color:var(--espresso); }
     .pet-option.selected { border-color:var(--stamp-gold); background:#fff9df; }
     .pet-option.locked { opacity:.58; cursor:not-allowed; }
     .pet-preview { height:100px; display:flex; align-items:center; justify-content:center; }
@@ -2154,7 +2277,7 @@
     /* Friends floating button and drawer */
     .friends-fab {
       position:fixed; left:16px; top:70px; z-index:1340; width:48px; height:48px;
-      border-radius:50%; border:2px solid rgba(122,63,37,.16); background:var(--foam);
+      border-radius:50%; border:2px solid rgba(var(--esp-rgb),.16); background:var(--foam);
       color:#8f8984; font-size:22px; display:flex; align-items:center; justify-content:center;
       cursor:pointer; box-shadow:0 8px 24px rgba(62,31,14,.18);
     }
@@ -2168,13 +2291,13 @@
     .friends-header h2 { font-family:'Playfair Display',serif; color:var(--dark); }
     .friends-grid { display:grid; grid-template-columns:1fr; gap:14px; }
     .friend-slot { min-height:154px; border:2px dashed #b1aaa4; border-radius:18px; background:rgba(190,186,181,.1); display:flex; align-items:center; justify-content:center; text-align:center; color:#8f8984; padding:12px; cursor:pointer; }
-    .friend-slot.filled { border-style:solid; border-color:rgba(122,63,37,.18); background:white; color:var(--dark); }
+    .friend-slot.filled { border-style:solid; border-color:rgba(var(--esp-rgb),.18); background:var(--card); color:var(--dark); }
     .friend-slot.add { font-size:34px; }
     .friend-mini-passport { width:100%; position:relative; overflow:hidden; border:1.5px solid var(--espresso); border-radius:16px; padding:12px; background:linear-gradient(135deg,var(--foam),var(--warm)); text-align:left; isolation:isolate; }
     .friend-mini-passport::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0; background-repeat:repeat; }
-    .friend-mini-header { display:flex; justify-content:space-between; gap:8px; align-items:center; padding-bottom:7px; margin-bottom:9px; border-bottom:1px dashed rgba(122,63,37,.28); font:800 8px 'DM Sans',sans-serif; letter-spacing:.8px; color:var(--espresso); }
+    .friend-mini-header { display:flex; justify-content:space-between; gap:8px; align-items:center; padding-bottom:7px; margin-bottom:9px; border-bottom:1px dashed rgba(var(--esp-rgb),.28); font:800 8px 'DM Sans',sans-serif; letter-spacing:.8px; color:var(--espresso); }
     .friend-mini-body { display:flex; gap:10px; align-items:center; }
-    .friend-mini-avatar { width:72px; height:78px; overflow:hidden; border-radius:10px; background:#ddd4c7; flex-shrink:0; border:1px solid rgba(122,63,37,.22); }
+    .friend-mini-avatar { width:72px; height:78px; overflow:hidden; border-radius:10px; background:#ddd4c7; flex-shrink:0; border:1px solid rgba(var(--esp-rgb),.22); }
     .friend-mini-avatar svg { width:100%; height:100%; }
     .friend-mini-data { flex:1; min-width:0; }
     .friend-name { font-weight:800; font-size:14px; line-height:1.25; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -2185,15 +2308,15 @@
     .friend-progress-fill, .friend-passport-progress-fill { min-width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#2f6d42,#69a35f 72%,#c9a227); box-shadow:inset 0 1px 0 rgba(255,255,255,.35); transition:width .45s ease; }
     .friend-view-more { margin-top:9px; text-align:right; color:var(--espresso); font-size:10px; font-weight:800; }
     .friend-search { display:flex; gap:8px; margin:14px 0; }
-    .friend-search input { flex:1; padding:12px 13px; border:2px solid rgba(122,63,37,.2); border-radius:12px; font:14px 'DM Sans',sans-serif; }
+    .friend-search input { flex:1; padding:12px 13px; border:2px solid rgba(var(--esp-rgb),.2); border-radius:12px; font:14px 'DM Sans',sans-serif; }
     .friend-search button { border:0; border-radius:12px; background:var(--espresso); color:var(--cream); padding:0 15px; font-weight:800; }
     .friend-results { display:grid; gap:9px; }
-    .friend-result { display:flex; align-items:center; gap:10px; background:white; border:1.5px solid rgba(122,63,37,.13); border-radius:14px; padding:10px; }
+    .friend-result { display:flex; align-items:center; gap:10px; background:var(--card); border:1.5px solid rgba(var(--esp-rgb),.13); border-radius:14px; padding:10px; }
     .friend-result-avatar { width:46px; height:50px; overflow:hidden; border-radius:10px; background:#ddd4c7; flex-shrink:0; }
     .friend-result-avatar svg{width:100%;height:100%;}
     .friend-result-info{flex:1;min-width:0}.friend-result-name{font-weight:800;color:var(--dark);font-size:13px}.friend-result-email{font-size:10px;color:var(--espresso);opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .friend-action-btn { border:0; border-radius:10px; background:var(--green); color:white; padding:9px 10px; font-size:11px; font-weight:800; cursor:pointer; }
-    .friend-request-card { background:white; border:1.5px solid rgba(122,63,37,.14); border-radius:14px; padding:12px; margin-bottom:9px; }
+    .friend-request-card { background:var(--card); border:1.5px solid rgba(var(--esp-rgb),.14); border-radius:14px; padding:12px; margin-bottom:9px; }
     .friend-request-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.friend-request-actions button{border:0;border-radius:10px;padding:9px;font-weight:800;cursor:pointer}.friend-request-actions .accept{background:var(--green);color:white}.friend-request-actions .reject{background:#f3dfdc;color:#9b3028}
 
     /* Friend passport viewer */
@@ -2205,9 +2328,9 @@
     .friend-passport-card { position:relative; border:2px solid var(--espresso); border-radius:22px; padding:22px 22px 70px; background:linear-gradient(135deg,var(--foam),var(--warm)); overflow:hidden; isolation:isolate; }
     .friend-passport-card::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0; background-repeat:repeat; }
     .friend-passport-body { display:flex; gap:15px; align-items:center; }
-    .friend-passport-avatar { width:118px; height:142px; border-radius:12px; overflow:hidden; flex-shrink:0; background:#d9d1c2; border:2px solid rgba(122,63,37,.25); }
+    .friend-passport-avatar { width:118px; height:142px; border-radius:12px; overflow:hidden; flex-shrink:0; background:#d9d1c2; border:2px solid rgba(var(--esp-rgb),.25); }
     .friend-passport-avatar svg{width:100%;height:100%}.friend-passport-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;flex:1}.friend-passport-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--espresso);opacity:.55}.friend-passport-value{font-weight:800;color:var(--dark)}
-    .friend-passport-progress-section { margin-top:20px; padding-top:15px; border-top:1.5px dashed rgba(122,63,37,.3); }
+    .friend-passport-progress-section { margin-top:20px; padding-top:15px; border-top:1.5px dashed rgba(var(--esp-rgb),.3); }
     .friend-passport-progress-label { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--dark); font-size:14px; font-weight:900; }
     .friend-passport-progress-label strong { display:inline-flex; padding:5px 10px; border-radius:999px; background:#315d3d; color:white; font-size:16px; }
     .friend-passport-progress-track { height:19px; margin-top:10px; }
@@ -2230,7 +2353,7 @@
     .store-hero p { color:var(--sand); margin-top:6px; }
     .store-section { padding:20px; border-radius:24px; background:rgba(253,246,237,.72); box-shadow:0 8px 24px rgba(62,31,14,.08); }
     .store-section-title { display:flex; align-items:center; gap:10px; font-size:24px!important; border:0!important; }
-    .store-section-title::after { content:''; height:2px; flex:1; background:linear-gradient(90deg,rgba(122,63,37,.28),transparent); }
+    .store-section-title::after { content:''; height:2px; flex:1; background:linear-gradient(90deg,rgba(var(--esp-rgb),.28),transparent); }
     .store-card { transition:.2s; box-shadow:0 5px 15px rgba(62,31,14,.07); }
     .store-card:hover { transform:translateY(-3px); box-shadow:0 11px 24px rgba(62,31,14,.13); }
 
@@ -2246,22 +2369,22 @@
     }
 
     /* ── POSTALES ── */
-    .postcard-open-btn { display:inline-flex; align-items:center; gap:8px; margin:0 0 20px 8px; padding:6px 14px 6px 10px; border-radius:20px; border:1.5px solid rgba(122,63,37,.22); background:var(--foam); color:var(--espresso); font:700 13px 'DM Sans',sans-serif; cursor:pointer; transition:.2s; vertical-align:top; }
+    .postcard-open-btn { display:inline-flex; align-items:center; gap:8px; margin:0 0 20px 8px; padding:6px 14px 6px 10px; border-radius:20px; border:1.5px solid rgba(var(--esp-rgb),.22); background:var(--foam); color:var(--espresso); font:700 13px 'DM Sans',sans-serif; cursor:pointer; transition:.2s; vertical-align:top; }
     .postcard-open-btn:hover { background:#fff9df; border-color:var(--stamp-gold); transform:translateY(-1px); }
     .postcard-open-btn svg, .postcard-open-btn img { width:34px; height:27px; object-fit:contain; flex-shrink:0; }
     #postcard-overlay, #postcard-view-overlay { align-items:center; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); backdrop-filter:blur(6px); }
     #postcard-overlay .cafe-sheet, #postcard-view-overlay .cafe-sheet { max-width:520px; border-radius:24px; transform:translateY(16px) scale(.97); }
     #postcard-overlay.open .cafe-sheet, #postcard-view-overlay.open .cafe-sheet { transform:none; }
     .postcard { position:relative; background:linear-gradient(135deg,#fffaf1,#f6e7cf); border:2px solid var(--espresso); border-radius:18px; padding:18px; box-shadow:0 10px 26px rgba(62,31,14,.14); overflow:hidden; }
-    .postcard::before { content:''; position:absolute; inset:6px; border:1.5px dashed rgba(122,63,37,.22); border-radius:13px; pointer-events:none; }
+    .postcard::before { content:''; position:absolute; inset:6px; border:1.5px dashed rgba(var(--esp-rgb),.22); border-radius:13px; pointer-events:none; }
     .postcard.flying { animation:postcardFly .9s cubic-bezier(.5,0,.8,.4) forwards; }
     @keyframes postcardFly { 0%{transform:none;opacity:1} 30%{transform:translate(-8px,6px) rotate(-3deg)} 100%{transform:translate(120%,-140%) rotate(18deg) scale(.4);opacity:0} }
     .postcard-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px; position:relative; }
     .postcard-brand { font:800 10px 'DM Sans',sans-serif; letter-spacing:1.4px; color:var(--espresso); opacity:.7; }
     .postcard-cafe { font:700 22px 'Playfair Display',serif; color:var(--dark); line-height:1.2; margin-top:4px; }
     .postcard-from { font-size:12px; color:var(--espresso); margin-top:4px; opacity:.8; }
-    .postcard-stamp { width:54px; height:62px; flex-shrink:0; border:2px dashed var(--stamp-gold); border-radius:6px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; transform:rotate(4deg); }
-    .pc-row { position:relative; padding:11px 0; border-top:1px solid rgba(122,63,37,.12); }
+    .postcard-stamp { width:54px; height:62px; flex-shrink:0; border:2px dashed var(--stamp-gold); border-radius:6px; background:var(--card); display:flex; align-items:center; justify-content:center; font-size:28px; transform:rotate(4deg); }
+    .pc-row { position:relative; padding:11px 0; border-top:1px solid rgba(var(--esp-rgb),.12); }
     .pc-row-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:5px; }
     .pc-label { font:800 11px 'DM Sans',sans-serif; letter-spacing:1px; text-transform:uppercase; color:var(--espresso); }
     .pc-caption { font-size:12px; font-weight:700; color:var(--green); }
@@ -2276,21 +2399,21 @@
     .pc-icon.star .pc-base { filter:none; opacity:1; color:#ddd3c4; }
     .pc-icon.star .pc-fill { color:#e2ad1f; }
     .pc-hint { font-size:10px; color:var(--espresso); opacity:.55; margin-top:4px; }
-    .pc-step { display:none; padding-top:12px; border-top:1px solid rgba(122,63,37,.12); position:relative; animation:pcFade .25s ease; }
+    .pc-step { display:none; padding-top:12px; border-top:1px solid rgba(var(--esp-rgb),.12); position:relative; animation:pcFade .25s ease; }
     .pc-step.show { display:block; }
     @keyframes pcFade { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
     .pc-levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-    .pc-level { min-height:48px; border:1.5px solid rgba(122,63,37,.2); border-radius:12px; background:#fff; color:var(--espresso); font:800 12px 'DM Sans',sans-serif; cursor:pointer; padding:6px; }
+    .pc-level { min-height:48px; border:1.5px solid rgba(var(--esp-rgb),.2); border-radius:12px; background:var(--card); color:var(--espresso); font:800 12px 'DM Sans',sans-serif; cursor:pointer; padding:6px; }
     .pc-level.selected { background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
     .pc-level-badge { display:inline-block; margin-top:10px; padding:6px 12px; border-radius:999px; background:var(--espresso); color:var(--cream); font:800 12px 'DM Sans',sans-serif; position:relative; }
     .pc-friends { display:grid; gap:7px; max-height:210px; overflow-y:auto; }
-    .pc-friend { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:12px; border:1.5px solid rgba(122,63,37,.15); background:#fff; cursor:pointer; text-align:left; font:700 13px 'DM Sans',sans-serif; color:var(--dark); }
+    .pc-friend { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:12px; border:1.5px solid rgba(var(--esp-rgb),.15); background:var(--card); cursor:pointer; text-align:left; font:700 13px 'DM Sans',sans-serif; color:var(--dark); }
     .pc-friend.selected { border-color:var(--stamp-gold); background:#fff9df; box-shadow:0 0 0 3px rgba(201,162,39,.15); }
     .pc-friend-avatar { width:36px; height:40px; border-radius:8px; overflow:hidden; background:#ddd4c7; flex-shrink:0; }
     .pc-friend-avatar svg { width:100%; height:100%; }
     .pc-send { width:100%; margin-top:14px; min-height:48px; border:0; border-radius:14px; background:var(--espresso); color:var(--cream); font:800 15px 'DM Sans',sans-serif; cursor:pointer; }
     .pc-send:disabled { opacity:.45; cursor:not-allowed; }
-    .pc-mini { display:block; width:100%; text-align:left; cursor:pointer; background:linear-gradient(135deg,#fffaf1,#f6e7cf); border:1.5px solid rgba(122,63,37,.3); border-radius:14px; padding:12px; margin-bottom:9px; font-family:'DM Sans',sans-serif; }
+    .pc-mini { display:block; width:100%; text-align:left; cursor:pointer; background:linear-gradient(135deg,#fffaf1,#f6e7cf); border:1.5px solid rgba(var(--esp-rgb),.3); border-radius:14px; padding:12px; margin-bottom:9px; font-family:'DM Sans',sans-serif; }
     .pc-mini-title { font:700 15px 'Playfair Display',serif; color:var(--dark); }
     .pc-mini-meta { font-size:11px; color:var(--espresso); opacity:.72; margin:2px 0 6px; }
     .pc-mini-line { display:flex; align-items:center; gap:6px; font-size:10px; color:var(--espresso); font-weight:700; margin:2px 0; }
@@ -2305,10 +2428,10 @@
     .album-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
     .album-grid .pc-mini { margin:0; }
     .pc-album-row { display:flex; gap:8px; margin-top:14px; }
-    .pc-album-row select { flex:1; min-height:44px; border:1.5px solid rgba(122,63,37,.22); border-radius:12px; padding:0 10px; font:600 13px 'DM Sans',sans-serif; background:#fff; color:var(--dark); }
+    .pc-album-row select { flex:1; min-height:44px; border:1.5px solid rgba(var(--esp-rgb),.22); border-radius:12px; padding:0 10px; font:600 13px 'DM Sans',sans-serif; background:var(--card); color:var(--dark); }
     .pc-album-row button { border:0; border-radius:12px; padding:0 16px; background:var(--green); color:#fff; font:800 13px 'DM Sans',sans-serif; cursor:pointer; }
     .owner-pc-avgs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:14px; }
-    .owner-pc-avg { background:#fff; border:1px solid rgba(122,63,37,.12); border-radius:13px; padding:12px; }
+    .owner-pc-avg { background:var(--card); border:1px solid rgba(var(--esp-rgb),.12); border-radius:13px; padding:12px; }
     .owner-pc-avg .pc-label { font-size:10px; }
     .owner-pc-avg strong { display:block; font:700 20px 'Playfair Display',serif; color:var(--dark); margin:3px 0; }
     @media(max-width:520px){ .pc-levels{grid-template-columns:1fr} .owner-pc-avgs{grid-template-columns:1fr} .pc-icon{font-size:27px} .postcard-open-btn{margin-left:0} }
@@ -2516,6 +2639,7 @@
         <div class="progress-label" id="progress-label">0 de 32 sellos</div>
       </div>
     </div>
+    <button class="closed-passports-btn" id="closed-passports-btn" onclick="openClosedPassports()" style="display:none">📕 Pasaportes cerrados <span id="closed-passports-count"></span></button>
     <div class="passport-actions">
       <button class="medals-btn" onclick="openMedalsModal()">
         <span class="medals-btn-icon">🏅</span>
@@ -2599,6 +2723,7 @@
       </div>
       <div class="sheet-address" id="sheet-address">📍 —</div>
       <a class="sheet-gmaps-link" id="sheet-gmaps-link" href="#" target="_blank" rel="noopener">🔎 Buscar en Google</a>
+      <div class="sheet-google" id="sheet-google"></div>
       <button class="postcard-open-btn" id="postcard-open-btn" onclick="openPostcardComposer()" title="Mandar postal a un amigo"><img src="assets/iconos/postal.webp" alt="" width="34" height="27"> Mandar postal</button>
       <div class="sheet-section-title">Especialidades</div>
       <div class="menu-tags" id="sheet-menu"></div>
@@ -2608,6 +2733,7 @@
         <div class="loyalty-mini-label">Beneficio exclusivo</div>
         <div id="loyalty-card-content"></div>
       </div>
+      <div class="sheet-memory" id="sheet-memory"></div>
       <button class="checkin-btn" id="checkin-btn" onclick="doCheckin()">Registrar Visita ☕</button>
     </div>
   </div>
@@ -2626,7 +2752,7 @@
         Se enviará una solicitud al owner de este café. Tu sello aparecerá cuando la acepte.
       </p>
       <button class="checkin-btn unstamped" onclick="sendCheckinRequest()">Enviar solicitud ☕</button>
-      <button class="checkin-btn" style="margin-top:9px;background:rgba(122,63,37,.1);color:var(--espresso);" onclick="closeRequestModal()">Cancelar</button>
+      <button class="checkin-btn" style="margin-top:9px;background:rgba(var(--esp-rgb),.1);color:var(--espresso);" onclick="closeRequestModal()">Cancelar</button>
     </div>
   </div>
 
@@ -2655,6 +2781,39 @@
         <div class="album-tabs" id="album-tabs"></div>
         <div class="album-grid" id="album-grid"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- FOTO DE RECUERDO -->
+  <div class="overlay" id="photo-prompt-overlay" onclick="closePhotoPrompt(event)">
+    <div class="cafe-sheet modal-sheet photo-prompt">
+      <div class="sheet-header"><div><h2>Foto de recuerdo</h2><div class="sheet-address" id="photo-prompt-cafe" style="margin:5px 0 0;">—</div></div><button class="sheet-close" onclick="closePhotoPrompt()">✕</button></div>
+      <p class="photo-prompt-text">Guárdala en este café. Aparecerá en tu pasaporte cuando se cierre la temporada.</p>
+      <div class="photo-prompt-actions">
+        <label class="photo-btn primary">📷 Tomar foto<input type="file" accept="image/*" capture="environment" onchange="handleMemoryPhoto(this)"></label>
+        <label class="photo-btn">🖼️ Subir foto<input type="file" accept="image/*" onchange="handleMemoryPhoto(this)"></label>
+      </div>
+      <button class="photo-skip" onclick="closePhotoPrompt()">Ahora no</button>
+    </div>
+  </div>
+  <div class="overlay photo-view-overlay" id="photo-view-overlay" onclick="closePhotoView(event)">
+    <img id="photo-view-img" alt="Foto de recuerdo">
+  </div>
+
+  <!-- PASAPORTES CERRADOS -->
+  <div class="overlay" id="closed-overlay" onclick="closeClosedPassports(event)">
+    <div class="cafe-sheet modal-sheet">
+      <div class="sheet-header"><div><h2>Pasaportes cerrados</h2><div class="sheet-address" style="margin:5px 0 0;">Tus temporadas anteriores, sello por sello.</div></div><button class="sheet-close" onclick="closeClosedPassports()">✕</button></div>
+      <div class="closed-list" id="closed-list"></div>
+    </div>
+  </div>
+  <div class="book-overlay" id="book-overlay">
+    <button class="book-close" onclick="closePassportBook()" aria-label="Cerrar pasaporte">✕</button>
+    <div class="book-stage"><div id="passport-book"></div></div>
+    <div class="book-nav">
+      <button onclick="bookFlip(-1)" aria-label="Página anterior">‹</button>
+      <span id="book-page-label"></span>
+      <button onclick="bookFlip(1)" aria-label="Página siguiente">›</button>
     </div>
   </div>
 
@@ -2816,6 +2975,14 @@
           <span class="settings-slider"></span>
         </label>
       </div>
+      <div class="settings-card" id="settings-theme-card" style="margin-top:10px;display:block;">
+        <div class="settings-title">Tema</div>
+        <div class="settings-desc">Elige cómo se ve la app.</div>
+        <div class="theme-choice">
+          <button type="button" class="theme-option" data-theme="classic" onclick="applyAppTheme('classic', true)"><span class="theme-swatch classic"></span>Clásico</button>
+          <button type="button" class="theme-option" data-theme="p3" onclick="applyAppTheme('p3', true)"><span class="theme-swatch p3"></span>Pasaporte 3</button>
+        </div>
+      </div>
       <div class="owner-empty-dashboard" id="settings-owner-empty" style="display:none;">No hay configuraciones disponibles para cuentas de cafetería por ahora.</div>
     </div>
   </div>
@@ -2971,10 +3138,12 @@
     import { initializeApp }                      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut as fbSignOut }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, startAt, endAt, limit, deleteDoc }
+    import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, startAt, endAt, limit, deleteDoc, runTransaction }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL }
+                                                  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
-    let app, auth, db, provider, currentUser = null, unsubscribeSnapshot = null, unsubscribeOwnerRequests = null, unsubscribeCafeProfiles = null, unsubscribeFriendRequests = null, unsubscribeFriendships = null;
+    let app, auth, db, storage, provider, currentUser = null, unsubscribeSnapshot = null, unsubscribeOwnerRequests = null, unsubscribeCafeProfiles = null, unsubscribeFriendRequests = null, unsubscribeFriendships = null;
     const activeUnsubscribers = new Set();
     function trackUnsubscribe(fn) {
       if (typeof fn === 'function') activeUnsubscribers.add(fn);
@@ -2993,6 +3162,7 @@
       app      = initializeApp(FIREBASE_CONFIG);
       auth     = getAuth(app);
       db       = getFirestore(app);
+      storage  = getStorage(app);
       provider = new GoogleAuthProvider();
       getRedirectResult(auth).catch(e => { console.error(e); if (e && e.code) showToast('No se pudo iniciar sesión (' + e.code + ').'); });
     } else if (!window.__FMC_SHELL) {
@@ -3129,10 +3299,11 @@
           profile = null;
               selectedAvatar = 'classic';
           selectedPassportBackground = 'empty';
-          await setDoc(ref, { visited: {}, profile: null, selectedAvatar: 'classic', selectedPassportBackground: 'empty', selectedFounderCrown: false, selectedStampAnimation: 'cup_fill', ownedStoreItems: {}, equippedCosmetic: '', selectedPet: '', selectedStampStyle: 'coffee', nearestCafeEnabled: true, email: currentUser.email, name: currentUser.displayName });
+          await setDoc(ref, { visited: {}, profile: null, selectedAvatar: 'classic', selectedPassportBackground: 'empty', selectedFounderCrown: false, selectedStampAnimation: 'cup_fill', ownedStoreItems: {}, equippedCosmetic: '', selectedPet: '', selectedStampStyle: 'coffee', nearestCafeEnabled: true, currentSeason: window.currentSeasonNumber ? window.currentSeasonNumber() : 2, email: currentUser.email, name: currentUser.displayName });
         }
         if (window.setSyncDot) window.setSyncDot('synced');
         if (window.handleVisitedUpdateForAnimation) window.handleVisitedUpdateForAnimation({}, visited, true);
+        if (window.p3Api) window.p3Api.closeSeasonIfNeeded().catch(e => console.error('Cierre de temporada:', e));
         if (window.updateStampAnimationSummary) window.updateStampAnimationSummary();
         refreshMarkers();
         if (window.checkProfileScreen) window.checkProfileScreen();
@@ -3430,6 +3601,7 @@
             const nextLifetime = previousLifetime + 1;
             const nextVisit = {
               ...previous,
+              ...(previous.stampCleared ? { stampCleared:false, timestamp:new Date().toISOString(), label:new Date().toLocaleDateString('es-MX', { day:'2-digit', month:'short', year:'numeric' }) } : {}),
               loyaltyPending: false,
               loyaltyUpdatedAt: new Date().toISOString(),
               loyaltyLifetimeVisits: nextLifetime
@@ -3500,8 +3672,14 @@
           }
         } else if (accepted) {
           const now = new Date();
-          const visitData = { timestamp: now.toISOString(), label: now.toLocaleDateString('es-MX', { day:'2-digit', month:'short', year:'numeric' }), loyaltyCount:0, loyaltyPending:false };
-          await updateDoc(userRef, { [`visited.${safeCafe}`]: visitData });
+          const label = now.toLocaleDateString('es-MX', { day:'2-digit', month:'short', year:'numeric' });
+          // Campo por campo: si el café ya tenía datos de lealtad (temporada anterior), se conservan.
+          await updateDoc(userRef, {
+            [`visited.${safeCafe}.timestamp`]: now.toISOString(),
+            [`visited.${safeCafe}.label`]: label,
+            [`visited.${safeCafe}.stampCleared`]: false,
+            [`visited.${safeCafe}.loyaltyPending`]: false
+          });
         }
         await updateDoc(doc(db, 'checkinRequests', requestId), {
           status: accepted ? 'approved' : 'rejected', resolvedAt: new Date().toISOString(), resolvedBy: ownerEmail
@@ -3605,7 +3783,7 @@
         selectedFounderCrown: !!selectedFounderCrown,
         equippedCosmetic,
         selectedPet,
-        visitedCount: Object.keys(visited || {}).length,
+        visitedCount: window.stampedCount ? window.stampedCount() : Object.keys(visited || {}).length,
         medals: {},
         updatedAt: new Date().toISOString()
       });
@@ -3864,6 +4042,51 @@
       },err=>console.error('Postales:',err)));
     }
     window.setupPostcardsSync=setupPostcardsSync;
+    // ══════════════════════════════════════════════════
+    // PASAPORTE 3 — cierre de temporada, fotos de recuerdo y postales enviadas
+    // ══════════════════════════════════════════════════
+    window.p3Api = {
+      // Archiva los sellos en closedPassports.<id> y reinicia el mapa. Idempotente (transacción).
+      closeSeasonIfNeeded: async () => {
+        if (!CONFIGURED || !currentUser || !window.P3_SEASON) return;
+        const S = window.P3_SEASON;
+        if (Date.now() < S.closeAt.getTime() || window.p3SeasonCheckedFor === currentUser.uid) return;
+        window.p3SeasonCheckedFor = currentUser.uid;
+        const ref = doc(db, 'users', currentUser.uid);
+        let result;
+        try { result = await runTransaction(db, async tx => {
+          const snap = await tx.get(ref);
+          if (!snap.exists()) return null;
+          const data = snap.data();
+          if ((Number(data.currentSeason) || 2) >= S.newSeason) return null;
+          const { archive, nextVisited } = window.buildSeasonArchive(data.visited || {}, data, S);
+          const update = { visited: nextVisited, currentSeason: S.newSeason };
+          if (archive.count > 0) update[`closedPassports.${S.closedId}`] = archive;
+          tx.update(ref, update);
+          return archive;
+        }); } catch (e) { window.p3SeasonCheckedFor = null; throw e; }
+        if (result && result.count > 0 && window.announceClosedPassport) window.announceClosedPassport(result);
+      },
+      // Comprime y sube la foto; guarda la URL en visited.<café>.photo
+      uploadVisitPhoto: async (cafeName, file) => {
+        if (!CONFIGURED || !currentUser) throw new Error('Necesitas iniciar sesión.');
+        const blob = await window.compressImageFile(file, 1600, 0.82);
+        const safe = safeFbKey(cafeName);
+        const path = `users/${currentUser.uid}/recuerdos/temporada-${window.currentSeasonNumber()}/${safe}_${Date.now()}.jpg`;
+        const r = storageRef(storage, path);
+        await uploadBytes(r, blob, { contentType: 'image/jpeg' });
+        const url = await getDownloadURL(r);
+        const photo = { url, path, takenAt: new Date().toISOString() };
+        await updateDoc(doc(db, 'users', currentUser.uid), { [`visited.${safe}.photo`]: photo });
+        return photo;
+      },
+      loadSentPostcards: async () => {
+        if (!CONFIGURED || !currentUser) return [];
+        const snap = await getDocs(query(collection(db, 'postcards'), where('fromUid', '==', currentUser.uid)));
+        return snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      }
+    };
+
     window.postcardApi = {
       send: async ({toUid,cafe,flavor,ambience,price,level}) => {
         if(!CONFIGURED||!currentUser) throw new Error('Necesitas iniciar sesión.');
@@ -4032,6 +4255,9 @@
       postcardDay = d.postcardDay || '';
       postcardsToday = Number(d.postcardsToday) || 0;
       passportModeEnabled = d.passportModeEnabled === true;
+      window.closedPassports = d.closedPassports && typeof d.closedPassports === 'object' ? d.closedPassports : {};
+      if (d.appTheme && window.applyAppTheme) window.applyAppTheme(d.appTheme, false);
+      if (window.renderClosedPassportsButton) window.renderClosedPassportsButton();
     }
     window.isPassportCafe = isPassportCafe;
     // En cada carga nueva de la página puede mostrarse una sola vez,
@@ -4084,7 +4310,26 @@
     let stampAnimationTimer = null;
     let stampAnimationBaselineReady = false;
 
-    function visitedCount() { return Object.keys(visited).length; }
+    // Un registro está "sellado" salvo que se haya limpiado al cerrar temporada (conserva datos de lealtad).
+    function isStamped(v) { return !!v && !(typeof v === 'object' && v.stampCleared === true); }
+    function stampOf(v) { return isStamped(v) ? v : null; }
+    function stampedKeys(obj) { return Object.keys(obj || {}).filter(k => isStamped(obj[k])); }
+    function visitedCount() { return stampedKeys(visited).length; }
+    const LOYALTY_KEYS = ['loyaltyCount','loyaltyCycles','loyaltyLifetimeVisits','loyaltyDiscounts','loyaltyRedeemedCycles','loyaltyPending','loyaltyUpdatedAt','agapeCapUnlocked','greenBeanAnimationUnlocked','lastLoyaltyCompletedAt','lastEarnedDiscountId'];
+    function hasLoyaltyData(v) { return !!v && typeof v === 'object' && LOYALTY_KEYS.some(k => v[k] !== undefined); }
+    // Quitar un sello: si el café guarda lealtad, se conserva y solo se marca como no sellado.
+    function unstampVisit(name) {
+      const v = visited[name];
+      if (hasLoyaltyData(v)) { const { timestamp, label, photo, ...rest } = v; visited[name] = { ...rest, stampCleared: true }; }
+      else delete visited[name];
+    }
+    function stampVisit(name) {
+      const now = new Date(), prev = visited[name];
+      const base = prev && typeof prev === 'object' ? prev : {};
+      visited[name] = { ...base, stampCleared: false, timestamp: now.toISOString(), label: now.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'}) };
+    }
+    window.isStamped = isStamped; window.stampOf = stampOf;
+    window.stampedCount = () => stampedKeys(visited).length;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -4232,8 +4477,8 @@
         stampAnimationBaselineReady = true;
         return;
       }
-      const prevKeys = new Set(Object.keys(previousVisited || {}));
-      const newlyAdded = Object.keys(nextVisited || {}).filter(key => !prevKeys.has(key));
+      const prevKeys = new Set(stampedKeys(previousVisited));
+      const newlyAdded = stampedKeys(nextVisited).filter(key => !prevKeys.has(key));
       if (newlyAdded.length) playSelectedStampAnimation(newlyAdded[0]);
     }
     function resetVisitedAnimationState() {
@@ -5402,12 +5647,12 @@
             let entry = cafeMarkerEntries.find(item => item.key === key);
             if (entry) {
               entry.marker.setLatLng(location.coords);
-              entry.marker.setIcon(visited[c.name] ? visitedIcon : cafeIcon);
+              entry.marker.setIcon(stampOf(visited[c.name]) ? visitedIcon : cafeIcon);
               entry.marker.setPopupContent(popupContent);
               entry.cafe = c;
               entry.location = location;
             } else {
-              const marker = L.marker(location.coords, { icon: visited[c.name] ? visitedIcon : cafeIcon })
+              const marker = L.marker(location.coords, { icon: stampOf(visited[c.name]) ? visitedIcon : cafeIcon })
                 .addTo(map)
                 .bindPopup(popupContent);
               entry = { key, cafe:c, location, marker, cafeIcon, visitedIcon };
@@ -5463,7 +5708,7 @@
         list.slice(0,10).forEach(entry => {
           const d = document.createElement('div');
           d.className = 'suggestion';
-          d.innerHTML = `<strong>${entry.displayLabel}</strong><br><small>${entry.address}</small>${visited[entry.cafe.name] ? ' ✓' : ''}`;
+          d.innerHTML = `<strong>${entry.displayLabel}</strong><br><small>${entry.address}</small>${stampOf(visited[entry.cafe.name]) ? ' ✓' : ''}`;
           d.onclick = () => {
             input.value = entry.displayLabel;
             suggestions.style.display='none';
@@ -5513,7 +5758,7 @@
     // ──────────────────────────────────────────────
     function refreshMarkers() {
       cafeMarkerEntries.forEach(({ cafe, marker, cafeIcon, visitedIcon }) => {
-        marker.setIcon(visited[cafe.name] ? visitedIcon : cafeIcon);
+        marker.setIcon(stampOf(visited[cafe.name]) ? visitedIcon : cafeIcon);
       });
     }
 
@@ -5735,7 +5980,7 @@
         ).join('');
 
       const btn = document.getElementById('checkin-btn');
-      const v = visited[cafe.name];
+      const v = stampOf(visited[cafe.name]);
       if (v) {
         btn.textContent = 'Quitar sello · ' + getVisitLabel(v);
         btn.className = 'checkin-btn visited';
@@ -5745,6 +5990,9 @@
       }
       document.getElementById('overlay').classList.add('open');
       requestAnimationFrame(() => renderAgapeLoyaltyCard());
+      window.lastSheetOptions = options;
+      if (window.renderSheetMemory) window.renderSheetMemory(cafe);
+      if (window.loadGoogleLive) window.loadGoogleLive(cafe);
     };
 
     function closeOverlay() {
@@ -5823,7 +6071,7 @@ window.doCheckin = async function() {
       updateStampAnimationSummary();
 
       const routeCafes = visibleCafes();
-      const count = routeCafes.filter(c => visited[c.name]).length;
+      const count = routeCafes.filter(c => stampOf(visited[c.name])).length;
       const total = routeCafes.length || 1;
       const pct   = Math.round(count / total * 100);
 
@@ -5837,7 +6085,7 @@ window.doCheckin = async function() {
 
       renderCoffeePointsCard();
       document.getElementById('stamps-grid').innerHTML = routeCafes.map(c => {
-        const v = visited[c.name];
+        const v = stampOf(visited[c.name]);
         return `
           <div class="stamp-item ${v ? 'stamped' : ''}" onclick="openCafeSheet('${encodeURIComponent(c.name)}')">
             ${isPassportCafe(c) && !passportModeEnabled ? '<span style="position:absolute;top:4px;right:5px;width:13px;height:16px;">'+PASSPORT_MINI+'</span>' : ''}<span class="stamp-emoji">${v ? stampImg(selectedStampStyle, 40) : '○'}</span>
@@ -5974,10 +6222,11 @@ window.doCheckin = async function() {
       if(!tabs) return;
       const accepted=(window.postcardsState||[]).filter(p=>p.status==='accepted');
       const albums=postcardAlbumsList();
-      if(activeAlbum!=='__all'&&activeAlbum!=='__none'&&!albums.includes(activeAlbum)) activeAlbum='__all';
+      if(activeAlbum!=='__all'&&activeAlbum!=='__none'&&activeAlbum!=='__sent'&&!albums.includes(activeAlbum)) activeAlbum='__all';
       pend.innerHTML=pendingPostcardsHtml();
-      const tabList=[['__all',`Todas (${accepted.length})`],...albums.map(a=>[a,`${a} (${accepted.filter(p=>p.album===a).length})`]),['__none','Sin álbum']];
+      const tabList=[['__all',`Todas (${accepted.length})`],...albums.map(a=>[a,`${a} (${accepted.filter(p=>p.album===a).length})`]),['__none','Sin álbum'],['__sent','👻 Enviadas']];
       tabs.innerHTML=tabList.map(([id,label])=>`<button class="editor-tab ${activeAlbum===id?'active':''}" onclick="setActiveAlbum('${String(id).replace(/'/g,"\\'")}')">${escHtml(label)}</button>`).join('');
+      if(activeAlbum==='__sent'){ if(window.renderSentPostcards) window.renderSentPostcards(grid); return; }
       const shown=accepted.filter(p=>activeAlbum==='__all'||(activeAlbum==='__none'?!p.album:p.album===activeAlbum));
       grid.innerHTML=shown.length?shown.map(p=>postcardMiniHtml(p,`openPostcardView('${p.id}')`)).join(''):`<div class="owner-empty" style="grid-column:1/-1;">${accepted.length?'No hay postales en este álbum.':'Aún no tienes postales. Cuando un amigo te recomiende un café, aparecerá aquí.'}</div>`;
     }
@@ -6143,7 +6392,7 @@ window.doCheckin = async function() {
   .suggestion.empty .sg-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
   .suggestion.empty button{border:0;border-radius:9px;padding:7px 11px;background:var(--espresso);color:var(--cream);
     font:700 12px 'DM Sans',sans-serif;cursor:pointer;}
-  .suggestion.empty button.ghost{background:rgba(122,63,37,.1);color:var(--espresso);}
+  .suggestion.empty button.ghost{background:rgba(var(--esp-rgb),.1);color:var(--espresso);}
 
   /* Tienda: paso de confirmación antes de gastar CoffeePoints */
   .store-buy.confirming{background:var(--stamp-gold)!important;color:#2a140a!important;}
@@ -6214,7 +6463,7 @@ function fmcMejoras(){
   function syncCheckinButton(name){
     const btn = document.getElementById('checkin-btn');
     if (!btn || !currentCafe || currentCafe.name !== name) return;
-    const v = visited[name];
+    const v = stampOf(visited[name]);
     btn.textContent = v ? 'Quitar sello · ' + getVisitLabel(v) : 'Registrar Visita ☕';
     btn.className = 'checkin-btn ' + (v ? 'visited' : 'unstamped');
   }
@@ -6238,23 +6487,22 @@ function fmcMejoras(){
   window.doCheckin = async function(){
     if (!currentCafe) return;
     const cafe = currentCafe, name = cafe.name, prev = { ...visited };
-    const removing = !!visited[name];
+    const removing = isStamped(visited[name]);
     const btn = document.getElementById('checkin-btn');
     if (btn) { btn.disabled = true; btn.textContent = removing ? 'Quitando sello…' : 'Guardando sello…'; }
     try {
-      if (removing) delete visited[name];
-      else {
-        const now = new Date();
-        visited[name] = { timestamp:now.toISOString(), label:now.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'}) };
-      }
+      if (removing) unstampVisit(name);
+      else stampVisit(name);
       await window.saveVisitedState();
       if (!removing && window.handleVisitedUpdateForAnimation) window.handleVisitedUpdateForAnimation(prev, visited);
       syncCheckinButton(name); afterVisitedChange();
+      if (window.renderSheetMemory) window.renderSheetMemory(cafe);
+      if (!removing && window.openPhotoPrompt) setTimeout(() => window.openPhotoPrompt(name), 900);
 
       if (removing) {
         showToast(`Quitaste el sello de ${name}.`, { action:'Deshacer', onAction:()=>restoreStamp(name, prev[name]) });
       } else {
-        const route = visibleCafes(), n = route.filter(c => visited[c.name]).length;
+        const route = visibleCafes(), n = route.filter(c => stampOf(visited[c.name])).length;
         const canSend = !isOwnerAccount() && postcardsLeftToday() > 0 && (window.friendsState || []).length > 0;
         showToast(`Sello ${n} de ${route.length} ✓ ${name}`,
           canSend ? { action:'Recomendar', onAction:()=>{ currentCafe = cafe; openPostcardComposer(); } } : {});
@@ -6489,7 +6737,7 @@ else window.addEventListener('load', fmcMejoras);
 <style>
   /* Estado de horario en la ficha del café */
   .open-status{display:inline-flex;align-items:center;gap:7px;margin:-10px 0 16px;padding:6px 11px;border-radius:999px;
-    font:800 12px 'DM Sans',sans-serif;background:rgba(122,63,37,.08);color:var(--espresso);}
+    font:800 12px 'DM Sans',sans-serif;background:rgba(var(--esp-rgb),.08);color:var(--espresso);}
   .open-status::before{content:'';width:8px;height:8px;border-radius:50%;background:#9b8f86;}
   .open-status.open{background:#e7f5eb;color:#28643a;} .open-status.open::before{background:#2f8a4a;}
   .open-status.soon{background:#fff3cd;color:#7a5a07;} .open-status.soon::before{background:#d4a017;}
@@ -6508,7 +6756,7 @@ else window.addEventListener('load', fmcMejoras);
   .locate-btn.busy{animation:pulse 1s ease infinite;}
 
   /* Primer sello: siguiente paso */
-  .first-stamp-hint{margin:0 0 14px;padding:14px 16px;border-radius:16px;border:1.5px dashed rgba(122,63,37,.3);
+  .first-stamp-hint{margin:0 0 14px;padding:14px 16px;border-radius:16px;border:1.5px dashed rgba(var(--esp-rgb),.3);
     background:var(--foam);color:var(--espresso);font-size:13px;line-height:1.5;display:flex;gap:12px;align-items:center;}
   .first-stamp-hint button{margin-left:auto;flex-shrink:0;border:0;border-radius:11px;padding:10px 13px;background:var(--espresso);
     color:var(--cream);font:800 12px 'DM Sans',sans-serif;cursor:pointer;}
@@ -6517,7 +6765,7 @@ else window.addEventListener('load', fmcMejoras);
   .dropdown-item.confirming{background:#fdecea!important;font-weight:800;}
 
   /* Progreso hacia recompensas bloqueadas */
-  .reward-progress{display:block;height:6px;margin:7px auto 0;max-width:120px;border-radius:999px;background:rgba(122,63,37,.12);overflow:hidden;}
+  .reward-progress{display:block;height:6px;margin:7px auto 0;max-width:120px;border-radius:999px;background:rgba(var(--esp-rgb),.12);overflow:hidden;}
   .reward-progress span{display:block;height:100%;background:linear-gradient(90deg,#4a7c59,#c9a227);}
 </style>
 
@@ -6663,7 +6911,7 @@ function fmcMejoras2(){
   window.renderPassport = function(){
     origRenderPassport();
     document.getElementById('first-stamp-hint')?.remove();
-    if (isOwnerAccount() || visibleCafes().some(c => visited[c.name])) return;
+    if (isOwnerAccount() || visibleCafes().some(c => stampOf(visited[c.name]))) return;
     const hint = document.createElement('div');
     hint.id = 'first-stamp-hint'; hint.className = 'first-stamp-hint';
     hint.innerHTML = `<span style="font-size:26px;">☕</span><span><strong>Aún no tienes sellos.</strong><br>
@@ -6780,6 +7028,315 @@ function fmcMejoras2(){
 }
 if (document.readyState === 'complete') fmcMejoras2();
 else window.addEventListener('load', fmcMejoras2);
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   PASAPORTE 3
+   · Cierre de temporada (18 dic 2026) → "Pasaporte 2 · 2026"
+   · Pasaportes cerrados en formato libro (StPageFlip)
+   · Foto de recuerdo al sellar
+   · Datos de Google (calificación, precio, horario) al abrir un café
+   · Tema "Pasaporte 3"
+   · Postales enviadas (modo fantasma)
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  // ── Temporada ──────────────────────────────────────────────
+  window.P3_SEASON = {
+    closeAt: new Date('2026-12-18T00:00:00-07:00'),   // medianoche en Hermosillo
+    closedId: 'p2_2026',
+    closedName: 'Pasaporte 2 · 2026',
+    newSeason: 3
+  };
+  window.currentSeasonNumber = () => Date.now() >= window.P3_SEASON.closeAt.getTime() ? window.P3_SEASON.newSeason : window.P3_SEASON.newSeason - 1;
+
+  // Separa los sellos (van al pasaporte cerrado) de los datos de lealtad (se quedan).
+  window.buildSeasonArchive = function(visitedRaw, userData, S){
+    const stamps = {}, nextVisited = {};
+    Object.entries(visitedRaw || {}).forEach(([name, v]) => {
+      if (window.isStamped(v)) {
+        const o = v && typeof v === 'object' ? v : {};
+        stamps[name] = {
+          timestamp: o.timestamp || '',
+          label: o.label || (typeof v === 'string' ? v : ''),
+          photo: o.photo && o.photo.url ? { url: o.photo.url, takenAt: o.photo.takenAt || '' } : null
+        };
+      }
+      if (hasLoyaltyData(v)) {
+        const { timestamp, label, photo, ...rest } = v;
+        nextVisited[name] = { ...rest, stampCleared: true };
+      }
+    });
+    const profileName = (userData.profile && (userData.profile.username || userData.profile.name)) || userData.name || '';
+    return {
+      nextVisited,
+      archive: {
+        id: S.closedId, name: S.closedName, season: S.newSeason - 1,
+        closedAt: new Date().toISOString(),
+        holder: profileName, avatar: userData.selectedAvatar || 'classic',
+        stampStyle: userData.selectedStampStyle || 'coffee',
+        count: Object.keys(stamps).length, stamps
+      }
+    };
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && window.p3Api) window.p3Api.closeSeasonIfNeeded().catch(e => console.error('Cierre de temporada:', e));
+  });
+  window.announceClosedPassport = function(a){
+    const msg = `Guardamos tus ${a.count} sellos en “Pasaportes cerrados”. Ya empezó el Pasaporte 3: el mapa vuelve a cero.`;
+    if (typeof showRewardPopup === 'function') showRewardPopup('📕', `${a.name} cerrado`, msg); else showToast(msg);
+  };
+
+  // ── Utilidades ─────────────────────────────────────────────
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const jsArg = v => encodeURIComponent(String(v ?? '')).replace(/'/g, '%27');
+  function loadScript(src){
+    return new Promise((ok, fail) => {
+      if (document.querySelector(`script[src="${src}"]`)) return ok();
+      const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+    });
+  }
+  window.compressImageFile = async function(file, max = 1600, quality = 0.82){
+    let src = null, w, h;
+    try { src = await createImageBitmap(file, { imageOrientation: 'from-image' }); w = src.width; h = src.height; }
+    catch (e) {
+      src = await new Promise((ok, fail) => { const img = new Image(); img.onload = () => ok(img); img.onerror = fail; img.src = URL.createObjectURL(file); });
+      w = src.naturalWidth; h = src.naturalHeight;
+    }
+    const k = Math.min(1, max / Math.max(w, h));
+    const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    return await new Promise((ok, fail) => c.toBlob(b => b ? ok(b) : fail(new Error('No se pudo procesar la imagen')), 'image/jpeg', quality));
+  };
+
+  // ── Tema ───────────────────────────────────────────────────
+  window.applyAppTheme = function(theme, save){
+    theme = theme === 'p3' ? 'p3' : 'classic';
+    document.documentElement.classList.toggle('theme-p3', theme === 'p3');
+    try { localStorage.setItem('fmcTheme', theme); } catch (e) {}
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', theme === 'p3' ? '#140a05' : '#7a3f25');
+    document.querySelectorAll('.theme-option').forEach(b => b.classList.toggle('selected', b.dataset.theme === theme));
+    if (save) {
+      Promise.resolve(window.saveUserPrefs && window.saveUserPrefs({ appTheme: theme }))
+        .then(() => showToast(theme === 'p3' ? 'Tema Pasaporte 3 activado' : 'Tema Clásico activado'))
+        .catch(e => { console.error(e); showToast('No se pudo guardar el tema'); });
+    }
+  };
+  try { window.applyAppTheme(localStorage.getItem('fmcTheme') || 'classic', false); } catch (e) {}
+
+  // ── Foto de recuerdo ───────────────────────────────────────
+  let photoCafe = '';
+  window.openPhotoPrompt = function(name){
+    if (!window.currentUserEmail || (typeof isOwnerAccount === 'function' && isOwnerAccount())) return;
+    name = decodeURIComponent(name);
+    if (!window.isStamped(visited[name])) return;
+    photoCafe = name;
+    document.getElementById('photo-prompt-cafe').textContent = name;
+    document.getElementById('photo-prompt-overlay').classList.add('open');
+  };
+  window.closePhotoPrompt = function(e){
+    if (e && e.target !== document.getElementById('photo-prompt-overlay')) return;
+    document.getElementById('photo-prompt-overlay').classList.remove('open');
+  };
+  window.handleMemoryPhoto = async function(input){
+    const file = input.files && input.files[0]; input.value = '';
+    if (!file || !photoCafe) return;
+    const name = photoCafe;
+    window.closePhotoPrompt();
+    showToast('Guardando foto…');
+    try {
+      const photo = await window.p3Api.uploadVisitPhoto(name, file);
+      if (visited[name] && typeof visited[name] === 'object') visited[name].photo = photo;
+      if (currentCafe && currentCafe.name === name) window.renderSheetMemory(currentCafe);
+      showToast(`Foto guardada en ${name} 📸`);
+    } catch (e) {
+      console.error(e);
+      showToast('No se pudo guardar la foto. Intenta de nuevo.', { error: true });
+    }
+  };
+  window.renderSheetMemory = function(cafe){
+    const el = document.getElementById('sheet-memory'); if (!el || !cafe) return;
+    const v = window.stampOf(visited[cafe.name]);
+    if (!v || !window.currentUserEmail || (typeof isOwnerAccount === 'function' && isOwnerAccount())) { el.innerHTML = ''; return; }
+    const arg = jsArg(cafe.name);
+    el.innerHTML = v.photo && v.photo.url
+      ? `<div class="memory-photo"><img src="${esc(v.photo.url)}" alt="Foto de recuerdo en ${esc(cafe.name)}" loading="lazy" onclick="openPhotoView('${jsArg(v.photo.url)}')"><div><div class="memory-label">Tu recuerdo</div><button class="memory-change" onclick="openPhotoPrompt('${arg}')">Cambiar foto</button></div></div>`
+      : `<button class="memory-add" onclick="openPhotoPrompt('${arg}')">📷 Agregar foto de recuerdo</button>`;
+  };
+  window.openPhotoView = function(url){
+    document.getElementById('photo-view-img').src = decodeURIComponent(url);
+    document.getElementById('photo-view-overlay').classList.add('open');
+  };
+  window.closePhotoView = function(){ document.getElementById('photo-view-overlay').classList.remove('open'); };
+
+  // ── Datos de Google (Places API New) ───────────────────────
+  // Pega aquí la clave de Google Maps Platform (restringida al dominio castillong.github.io
+  // y solo a "Places API (New)"). Vacía = se usan los datos escritos en la app.
+  const GOOGLE_PLACES_API_KEY = '';
+  const G_TTL = 10 * 60 * 1000;             // 10 min por sesión: evita cobros repetidos
+  const gCache = new Map();
+  const PRICE = { PRICE_LEVEL_FREE:'Gratis', PRICE_LEVEL_INEXPENSIVE:'$', PRICE_LEVEL_MODERATE:'$$', PRICE_LEVEL_EXPENSIVE:'$$$', PRICE_LEVEL_VERY_EXPENSIVE:'$$$$' };
+  const DAY = ['dom','lun','mar','mie','jue','vie','sab'];
+  async function gPlaceId(cafe){
+    if (cafe.googlePlaceId) return cafe.googlePlaceId;
+    const k = 'gpid:' + cafe.name;
+    try { const c = localStorage.getItem(k); if (c) return c; } catch (e) {}
+    const body = { textQuery: `${cafe.name}, ${cafe.address || ''}, Hermosillo, Sonora`, languageCode: 'es', maxResultCount: 1 };
+    if (Array.isArray(cafe.coords) && Number.isFinite(cafe.coords[0])) body.locationBias = { circle: { center: { latitude: cafe.coords[0], longitude: cafe.coords[1] }, radius: 800 } };
+    const r = await fetch('https://places.googleapis.com/v1/places:searchText', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': GOOGLE_PLACES_API_KEY, 'X-Goog-FieldMask': 'places.id' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error('Google búsqueda ' + r.status);
+    const id = ((await r.json()).places || [])[0]?.id;
+    if (id) try { localStorage.setItem(k, id); } catch (e) {}
+    return id;
+  }
+  async function gDetails(id){
+    const r = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(id)}?languageCode=es&regionCode=MX`, {
+      headers: { 'X-Goog-Api-Key': GOOGLE_PLACES_API_KEY, 'X-Goog-FieldMask': 'rating,userRatingCount,priceLevel,priceRange,regularOpeningHours,googleMapsUri,businessStatus' }
+    });
+    if (!r.ok) throw new Error('Google detalles ' + r.status);
+    return r.json();
+  }
+  // periods de Google → { lun:"9–21", ... } (formato de la app)
+  function hoursFromPeriods(oh){
+    if (!oh || !Array.isArray(oh.periods) || !oh.periods.length) return null;
+    const t = (h, m) => m ? `${h}:${String(m).padStart(2,'0')}` : String(h);
+    const out = {}; DAY.forEach(d => out[d] = []);
+    oh.periods.forEach(p => {
+      if (!p.open) return;
+      const d = DAY[p.open.day];
+      if (!p.close) { out[d].push('0–24'); return; }
+      out[d].push(`${t(p.open.hour, p.open.minute)}–${t(p.close.hour, p.close.minute)}`);
+    });
+    if (oh.periods.length === 1 && !oh.periods[0].close) DAY.forEach(d => out[d] = ['0–24']);
+    const res = {}; ['lun','mar','mie','jue','vie','sab','dom'].forEach(d => res[d] = out[d].length ? out[d].join(', ') : 'Cerrado');
+    return res;
+  }
+  function renderGoogle(cafe, g){
+    const el = document.getElementById('sheet-google'); if (!el) return;
+    if (!g) { el.innerHTML = ''; return; }
+    const parts = [];
+    if (g.rating) parts.push(`<span class="g-rating">★ ${g.rating.toFixed(1)}</span>${g.userRatingCount ? `<span class="g-muted">(${g.userRatingCount.toLocaleString('es-MX')})</span>` : ''}`);
+    const pr = g.priceRange && g.priceRange.startPrice ? `$${Number(g.priceRange.startPrice.units||0)}${g.priceRange.endPrice ? '–' + Number(g.priceRange.endPrice.units||0) : '+'} por persona` : PRICE[g.priceLevel];
+    if (pr) parts.push(`<span class="g-price">${esc(pr)}</span>`);
+    if (g.businessStatus && g.businessStatus !== 'OPERATIONAL') parts.push(`<span class="g-warn">${g.businessStatus === 'CLOSED_PERMANENTLY' ? 'Cerrado permanentemente' : 'Cerrado temporalmente'}</span>`);
+    el.innerHTML = parts.length ? `<a class="g-row" href="${esc(g.googleMapsUri || '#')}" target="_blank" rel="noopener">${parts.join('<span class="g-dot">·</span>')}<span class="g-attr">Google Maps</span></a>` : '';
+  }
+  window.loadGoogleLive = async function(cafe){
+    if (!GOOGLE_PLACES_API_KEY) { renderGoogle(cafe, null); return; }
+    const hit = gCache.get(cafe.name);
+    if (hit && Date.now() - hit.at < G_TTL) { renderGoogle(cafe, hit.data); return; }
+    if (hit && hit.loading) return;
+    gCache.set(cafe.name, { loading: true, at: 0 });
+    const el = document.getElementById('sheet-google'); if (el) el.innerHTML = '<span class="g-muted">Cargando datos de Google…</span>';
+    try {
+      const id = await gPlaceId(cafe);
+      const g = id ? await gDetails(id) : null;
+      gCache.set(cafe.name, { data: g, at: Date.now() });
+      const hours = g && hoursFromPeriods(g.regularOpeningHours);
+      if (hours) { cafe._manualHours = cafe._manualHours || cafe.hours; cafe.hours = hours; }
+      if (currentCafe && currentCafe.name === cafe.name && document.getElementById('overlay').classList.contains('open')) {
+        if (hours) window.openCafeSheet(encodeURIComponent(cafe.name), window.lastSheetOptions || {});
+        else renderGoogle(cafe, g);
+      }
+    } catch (e) {
+      console.warn('Datos de Google no disponibles:', e);
+      gCache.delete(cafe.name);
+      if (currentCafe && currentCafe.name === cafe.name) renderGoogle(cafe, null);
+    }
+  };
+
+  // ── Pasaportes cerrados ────────────────────────────────────
+  const PAGEFLIP_SRC = 'https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js';
+  const closedList = () => Object.values(window.closedPassports || {}).sort((a, b) => (b.season || 0) - (a.season || 0));
+  window.renderClosedPassportsButton = function(){
+    const btn = document.getElementById('closed-passports-btn'); if (!btn) return;
+    const n = closedList().length;
+    btn.style.display = n ? '' : 'none';
+    const c = document.getElementById('closed-passports-count'); if (c) c.textContent = n > 1 ? `(${n})` : '';
+  };
+  window.openClosedPassports = function(){
+    const list = closedList();
+    if (list.length === 1) return window.openPassportBook(list[0].id);
+    document.getElementById('closed-list').innerHTML = list.map(p => `
+      <button class="closed-cover" onclick="openPassportBook('${jsArg(p.id)}')">
+        <img src="assets/iconos/pasaporte.webp" alt="">
+        <div><div class="closed-name">${esc(p.name)}</div><div class="closed-meta">${p.count} sellos · cerrado el ${new Date(p.closedAt).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}</div></div>
+      </button>`).join('') || '<div class="owner-empty">Aún no tienes pasaportes cerrados.</div>';
+    document.getElementById('closed-overlay').classList.add('open');
+  };
+  window.closeClosedPassports = function(e){ if (!e || e.target === document.getElementById('closed-overlay')) document.getElementById('closed-overlay').classList.remove('open'); };
+
+  let book = null;
+  function bookPages(p){
+    const stamps = Object.entries(p.stamps || {}).sort((a, b) => String(a[1].timestamp).localeCompare(String(b[1].timestamp)));
+    const stampSrc = `assets/sellos/${['gold_star_stamp','coffee_bean_stamp','lightning_stamp'].includes(p.stampStyle) ? p.stampStyle : 'coffee'}.webp`;
+    const date = iso => iso ? new Date(iso).toLocaleDateString('es-MX', { day:'numeric', month:'long', year:'numeric' }) : '';
+    const pages = [];
+    pages.push(`<div class="bk-page bk-cover" data-density="hard"><div class="bk-cover-inner"><div class="bk-crest"><img src="assets/iconos/pasaporte.webp" alt=""></div><div class="bk-cover-kicker">FIND MY COFFEE · HERMOSILLO</div><div class="bk-cover-title">PASAPORTE</div><div class="bk-cover-sub">${esc(p.name)}</div></div></div>`);
+    pages.push(`<div class="bk-page"><div class="bk-id"><div class="bk-id-head">DATOS DEL TITULAR</div><img class="bk-id-photo" src="assets/avatar/${esc(p.avatar || 'classic')}.webp" alt=""><div class="bk-id-row"><span>Nombre</span><b>${esc(p.holder || '—')}</b></div><div class="bk-id-row"><span>Temporada</span><b>${esc(p.season || '')}</b></div><div class="bk-id-row"><span>Sellos</span><b>${p.count}</b></div><div class="bk-id-row"><span>Cerrado</span><b>${esc(date(p.closedAt))}</b></div><div class="bk-mrz">P&lt;HMO&lt;FINDMYCOFFEE&lt;&lt;${esc(String(p.id).toUpperCase())}&lt;&lt;&lt;</div></div></div>`);
+    stamps.forEach(([name, st], i) => {
+      const rot = ((i * 37) % 17) - 8;
+      pages.push(`<div class="bk-page"><div class="bk-visa"><div class="bk-visa-num">${String(i + 1).padStart(2,'0')}</div>
+        <div class="bk-stamp" style="transform:rotate(${rot}deg)"><img src="${stampSrc}" alt=""><div class="bk-stamp-name">${esc(name)}</div><div class="bk-stamp-date">${esc(st.label || date(st.timestamp))}</div></div>
+        ${st.photo && st.photo.url ? `<div class="bk-polaroid" style="transform:rotate(${-rot / 2}deg)"><img src="${esc(st.photo.url)}" alt="Recuerdo en ${esc(name)}" loading="lazy"></div>` : '<div class="bk-nophoto">Sin foto de este día</div>'}
+      </div></div>`);
+    });
+    pages.push(`<div class="bk-page"><div class="bk-end"><img src="assets/iconos/pasaporte.webp" alt=""><div>Fin del ${esc(p.name)}</div><small>${p.count} cafés sellados</small></div></div>`);
+    if (pages.length % 2) pages.push('<div class="bk-page"><div class="bk-blank"></div></div>');
+    pages.push('<div class="bk-page bk-cover bk-back" data-density="hard"><div class="bk-cover-inner"><div class="bk-cover-kicker">FIND MY COFFEE</div></div></div>');
+    return pages;
+  }
+  window.openPassportBook = async function(id){
+    id = decodeURIComponent(id);
+    const p = (window.closedPassports || {})[id]; if (!p) return;
+    window.closeClosedPassports();
+    const ov = document.getElementById('book-overlay'); ov.classList.add('open');
+    const host = document.getElementById('passport-book');
+    if (book) { try { book.destroy(); } catch (e) {} book = null; }
+    host.innerHTML = '';
+    const el = document.createElement('div'); el.className = 'bk-root'; el.innerHTML = bookPages(p).join(''); host.appendChild(el);
+    try {
+      await loadScript(PAGEFLIP_SRC);
+      book = new St.PageFlip(el, { width: 320, height: 460, size: 'stretch', minWidth: 240, maxWidth: 460, minHeight: 340, maxHeight: 660, showCover: true, usePortrait: true, mobileScrollSupport: false, maxShadowOpacity: 0.45, flippingTime: 700 });
+      book.loadFromHTML(el.querySelectorAll('.bk-page'));
+      const label = () => { document.getElementById('book-page-label').textContent = `${book.getCurrentPageIndex() + 1} / ${book.getPageCount()}`; };
+      book.on('flip', label); label();
+    } catch (e) {
+      console.error(e); el.classList.add('bk-fallback');   // sin librería: páginas en scroll
+    }
+  };
+  window.bookFlip = d => { if (book) d > 0 ? book.flipNext() : book.flipPrev(); };
+  window.closePassportBook = function(){
+    document.getElementById('book-overlay').classList.remove('open');
+    if (book) { try { book.destroy(); } catch (e) {} book = null; }
+    document.getElementById('passport-book').innerHTML = '';
+  };
+
+  // ── Postales enviadas (modo fantasma) ──────────────────────
+  let sentCache = null, sentAt = 0;
+  const STATUS = { pending: 'Pendiente', accepted: 'Aceptada', rejected: 'Rechazada' };
+  const friendName = uid => { const f = (window.friendsState || []).find(x => x.uid === uid); return f ? (f.username || f.displayName || 'tu amigo') : 'un amigo'; };
+  window.renderSentPostcards = async function(grid){
+    grid.innerHTML = '<div class="owner-empty" style="grid-column:1/-1;">Cargando postales enviadas…</div>';
+    try {
+      if (!sentCache || Date.now() - sentAt > 60000) { sentCache = await window.p3Api.loadSentPostcards(); sentAt = Date.now(); }
+      if (activeAlbum !== '__sent') return;
+      grid.innerHTML = sentCache.length ? sentCache.map(p => {
+        const html = postcardMiniHtml({ ...p, fromName: friendName(p.toUid) }, `openSentPostcard('${p.id}')`).replace('<div class="pc-mini-meta">De ', '<div class="pc-mini-meta">Para ');
+        return `<div class="pc-ghost">${html}<span class="pc-ghost-status ${esc(p.status)}">${STATUS[p.status] || ''}</span></div>`;
+      }).join('') : '<div class="owner-empty" style="grid-column:1/-1;">Aún no has mandado postales.</div>';
+    } catch (e) {
+      console.error(e);
+      grid.innerHTML = '<div class="owner-empty" style="grid-column:1/-1;">No se pudieron cargar tus postales enviadas.</div>';
+    }
+  };
+  window.openSentPostcard = function(id){
+    const pc = (sentCache || []).find(p => p.id === id); if (!pc) return;
+    const content = document.getElementById('postcard-view-content');
+    content.innerHTML = `<div class="pc-ghost pc-ghost-full">${postcardCardHtml({ ...pc, fromName: friendName(pc.toUid) }).replace('De: <strong>', 'Para: <strong>')}</div><div class="pc-ghost-note">👻 Postal que mandaste a ${esc(friendName(pc.toUid))} · ${STATUS[pc.status] || ''}</div>`;
+    document.getElementById('postcard-view-overlay').classList.add('open');
+  };
+})();
 </script>
 
 </body>

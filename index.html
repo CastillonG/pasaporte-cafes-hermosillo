@@ -3443,6 +3443,22 @@
       } catch (e) { console.error(e); setSyncDot(''); }
     };
 
+    // Corrección: la cuenta de Ágape guardó como sucursal suya un local que en realidad es
+    // Zanati (sucursal Casa Grande, cerca de Blvd. Colosio y Las Quintas). Se muestra como Zanati.
+    function moveMisplacedZanatiBranches(agape) {
+      const zanati = cafes.find(c => /zanati/i.test(c.name));
+      if (!zanati || !Array.isArray(agape.coords)) return;
+      const far = (a, b) => Math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 97.3) > 0.4;   // > 400 m
+      const inQuintas = c => c[0] > 29.065 && c[0] < 29.10 && c[1] > -111.04 && c[1] < -110.975;
+      const keep = [], moved = [];
+      agape.branches.forEach(b => (Array.isArray(b.coords) && b.coords.length === 2 && far(b.coords, agape.coords) && inQuintas(b.coords) ? moved : keep).push(b));
+      if (!moved.length) return;
+      agape.branches = keep;
+      const existing = Array.isArray(zanati.branches) ? zanati.branches : [];
+      zanati.branches = existing.filter(b => !moved.some(m => m.id && m.id === b.id))
+        .concat(moved.map((b, i) => ({ ...b, id: 'zanati_casa_grande' + (i ? '_' + i : ''), address: 'Zanati · Sucursal Casa Grande (Blvd. Colosio y Las Quintas)' })));
+    }
+
     // ── Public cafe profiles: official Firestore data for every signed-in account ──
     function applyCafeProfile(profileData) {
       if (!profileData || !profileData.cafeName) return;
@@ -3455,6 +3471,7 @@
       cafe.googleLocation = profileData.googleLocation || '';
       cafe.officialProfileUpdatedAt = profileData.updatedAt || '';
       cafe.branches = Array.isArray(profileData.branches) ? profileData.branches.map(b => ({...b})) : [];
+      if (cafe.name === 'Ágape Café') moveMisplacedZanatiBranches(cafe);
 
       if (currentCafe && currentCafe.name === cafe.name && document.getElementById('overlay').classList.contains('open')) {
         openCafeSheet(encodeURIComponent(cafe.name));

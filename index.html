@@ -179,7 +179,8 @@
     .bk-cover-sub { font-size:15px; letter-spacing:.06em; }
     .bk-id { padding:22px 20px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; gap:8px; }
     .bk-id-head { font-size:11px; letter-spacing:.2em; font-weight:800; color:#7a3f25; border-bottom:1px solid rgba(122,63,37,.3); padding-bottom:6px; }
-    .bk-id-photo { width:96px; height:116px; object-fit:contain; background:#d9d1c2; border-radius:6px; align-self:center; margin:6px 0; }
+    .bk-id-photo { width:96px; height:116px; overflow:hidden; background:#d9d1c2; border-radius:6px; align-self:center; margin:6px 0; }
+    .bk-id-photo svg { width:100%; height:100%; display:block; }
     .bk-id-row { display:flex; justify-content:space-between; gap:10px; font-size:13px; border-bottom:1px dotted rgba(122,63,37,.3); padding:4px 0; }
     .bk-id-row span { color:#7a3f25; }
     .bk-mrz { margin-top:auto; font-family:monospace; font-size:10px; letter-spacing:.08em; color:#7a3f25; word-break:break-all; }
@@ -644,7 +645,7 @@
     .ad-contact-email { display:inline-flex; align-items:center; gap:7px; max-width:100%; margin-top:12px; padding:9px 11px; border-radius:11px; background:rgba(var(--esp-rgb),.1); color:var(--espresso); font-size:12px; font-weight:900; overflow-wrap:anywhere; cursor:pointer; user-select:none; }
     .ad-contact-email:hover { background:rgba(var(--esp-rgb),.16); }
     .ad-space button { min-height:44px; align-self:flex-start; border:0; border-radius:12px; padding:0 15px; background:var(--espresso); color:var(--cream); font:800 12px 'DM Sans',sans-serif; cursor:pointer; }
-    .ad-space-sponsored { min-height:0; padding:0; background:#f4e6cf; }
+    .ad-space-sponsored { min-height:0; padding:0; background:#461511; }
     .ad-space-sponsored img { display:block; width:100%; height:100%; min-height:180px; object-fit:contain; object-position:center; }
     .map-ad-popup-overlay { z-index:3100; align-items:center; justify-content:center; padding:calc(18px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom)); background:rgba(20,12,8,.78); }
     .map-ad-popup-card { position:relative; width:min(98vw,1200px); max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin:auto; padding:14px; border-radius:24px; background:var(--foam); box-shadow:0 24px 70px rgba(0,0,0,.42); overflow:auto; transform:scale(.92); transition:transform .22s ease; }
@@ -653,7 +654,7 @@
     .map-ad-popup-body { clear:both; width:100%; display:flex; align-items:center; justify-content:center; }
     .map-ad-popup-body .ad-space { width:100%; min-height:380px; margin:auto; justify-content:center; align-items:center; text-align:center; }
     .map-ad-popup-body .ad-space button { align-self:center; }
-    .map-ad-popup-body .ad-space-sponsored { min-height:0; padding:0; aspect-ratio:595/170; }
+    .map-ad-popup-body .ad-space-sponsored { min-height:0; padding:0; aspect-ratio:939/222; }
     .map-ad-popup-body .ad-space-sponsored img { width:100%; height:100%; min-height:0; object-fit:contain; }
     #advertise-overlay { align-items:center; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); }
     #advertise-overlay .cafe-sheet { max-width:760px; border-radius:24px; transform:translateY(15px) scale(.98); }
@@ -1504,26 +1505,26 @@
     .passport-id-card.bg-coffee::before,
     .friend-passport-card.bg-coffee::before,
     .friend-mini-passport.bg-coffee::before {
-      opacity: .22;
-      background-size: 96px 96px;
-      background-image: url("assets/fondos/coffee.webp");
+      opacity: .07;
+      background-size: 68px 68px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cg fill='none' stroke='%237a3f25' stroke-width='2'%3E%3Cellipse cx='18' cy='18' rx='8' ry='12' transform='rotate(35 18 18)'/%3E%3Cpath d='M14 9c6 5 7 11 5 18'/%3E%3Cellipse cx='50' cy='49' rx='8' ry='12' transform='rotate(-35 50 49)'/%3E%3Cpath d='M54 40c-6 5-7 11-5 18'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     .passport-id-card.bg-cactus::before,
     .friend-passport-card.bg-cactus::before,
     .friend-mini-passport.bg-cactus::before {
-      opacity: .22;
-      background-size: 96px 96px;
-      background-image: url("assets/fondos/cactus.webp");
+      opacity: .065;
+      background-size: 76px 76px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%234a7c59' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M38 62V25c0-8 12-8 12 0v8c0 5 8 5 8 0v-5'/%3E%3Cpath d='M38 45h-7c-6 0-6-9-6-14v-4'/%3E%3Cpath d='M31 62h14'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     .passport-id-card.bg-cups::before,
     .friend-passport-card.bg-cups::before,
     .friend-mini-passport.bg-cups::before {
-      opacity: .22;
-      background-size: 96px 96px;
-      background-image: url("assets/fondos/cups.webp");
-    }
+  opacity: .065;
+  background-size: 72px 72px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%237a3f25' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 24h26v17c0 7-5 12-12 12h-2c-7 0-12-5-12-12z'/%3E%3Cpath d='M41 29h5c7 0 7 11 0 11h-5'/%3E%3Cpath d='M20 18c-3-4 3-6 0-10M28 18c-3-4 3-6 0-10M36 18c-3-4 3-6 0-10'/%3E%3Cpath d='M12 54h35'/%3E%3C/g%3E%3C/svg%3E");
+}
 
     .passport-effects-btn {
       position: absolute;
@@ -1603,22 +1604,22 @@
     }
 
     .background-preview.coffee::after {
-      opacity: 1;
-      background-size: 64px 64px;
-      background-image: url("assets/fondos/coffee.webp");
+      opacity: .1;
+      background-size: 46px 46px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cg fill='none' stroke='%237a3f25' stroke-width='2'%3E%3Cellipse cx='13' cy='13' rx='6' ry='9' transform='rotate(35 13 13)'/%3E%3Cpath d='M10 6c5 4 5 8 4 14'/%3E%3Cellipse cx='34' cy='34' rx='6' ry='9' transform='rotate(-35 34 34)'/%3E%3Cpath d='M37 27c-5 4-5 8-4 14'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     .background-preview.cactus::after {
-      opacity: 1;
-      background-size: 64px 64px;
-      background-image: url("assets/fondos/cactus.webp");
+      opacity: .09;
+      background-size: 50px 50px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cg fill='none' stroke='%234a7c59' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 42V17c0-5 8-5 8 0v5c0 4 6 4 6 0v-3'/%3E%3Cpath d='M25 31h-5c-4 0-4-6-4-9v-3'/%3E%3Cpath d='M20 42h10'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     .background-preview.cups::after {
-      opacity: 1;
-      background-size: 64px 64px;
-      background-image: url("assets/fondos/cups.webp");
-    }
+  opacity: .09;
+  background-size: 50px 50px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cg fill='none' stroke='%237a3f25' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 17h20v13c0 5-4 9-9 9h-2c-5 0-9-4-9-9z'/%3E%3Cpath d='M30 21h4c5 0 5 8 0 8h-4'/%3E%3Cpath d='M14 13c-2-3 2-4 0-7M20 13c-2-3 2-4 0-7M26 13c-2-3 2-4 0-7'/%3E%3Cpath d='M8 40h28'/%3E%3C/g%3E%3C/svg%3E");
+}
 
     .id-card-header {
       display: flex;
@@ -2202,7 +2203,10 @@
       height:100%;
       position:relative;
       overflow:hidden;
-      background:#17152f url("assets/fondos/desert_night.webp") center/72px 72px repeat;
+      background-color:#17152f;
+      background-size:cover;
+      background-position:center;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 220'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23141138'/%3E%3Cstop offset='.58' stop-color='%23422a70'/%3E%3Cstop offset='1' stop-color='%23d06b65'/%3E%3C/linearGradient%3E%3ClinearGradient id='sand' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d58a62'/%3E%3Cstop offset='1' stop-color='%238f4a42'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='360' height='220' fill='url(%23sky)'/%3E%3Ccircle cx='287' cy='47' r='22' fill='%23fff1bf'/%3E%3Cg fill='%23fff7d6'%3E%3Ccircle cx='42' cy='34' r='2'/%3E%3Ccircle cx='87' cy='59' r='1.7'/%3E%3Ccircle cx='130' cy='28' r='2.2'/%3E%3Ccircle cx='179' cy='53' r='1.6'/%3E%3Ccircle cx='224' cy='24' r='1.8'/%3E%3Ccircle cx='328' cy='78' r='2'/%3E%3Ccircle cx='251' cy='88' r='1.4'/%3E%3C/g%3E%3Cpath d='M0 145L66 91l49 45 53-70 75 79 47-45 70 48v72H0z' fill='%23211d46'/%3E%3Cpath d='M0 164l72-36 63 28 77-37 62 32 86-26v95H0z' fill='%23412b54'/%3E%3Cpath d='M0 181c58-22 113-12 166 0 66 15 122-10 194-5v44H0z' fill='url(%23sand)'/%3E%3Cg fill='%2324543c'%3E%3Cpath d='M63 183v-52c0-12 16-12 16 0v14h9v-18c0-8 11-8 11 0v27c0 8-8 13-20 12v17z'/%3E%3Cpath d='M278 186v-72c0-14 18-14 18 0v20h11v-23c0-9 12-9 12 0v34c0 9-9 14-23 13v28z'/%3E%3Cpath d='M222 187v-38c0-9 12-9 12 0v8h8v-11c0-7 9-7 9 0v20c0 7-7 11-17 10v11z'/%3E%3C/g%3E%3C/svg%3E");
     }
     .stamp-star-preview { width:72px; height:72px; border-radius:50%; background:#c9a227; border:5px double #fff0a8; display:flex; align-items:center; justify-content:center; font-size:38px; color:white; transform:rotate(-8deg); }
 
@@ -2226,10 +2230,11 @@
     .passport-id-card.bg-desert-night::before,
     .friend-passport-card.bg-desert-night::before,
     .friend-mini-passport.bg-desert-night::before {
-      opacity:.9;
-      background-size:110px 110px;
-      background-repeat:repeat;
-      background-image:url("assets/fondos/desert_night.webp");
+      opacity:1;
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 320'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23141138'/%3E%3Cstop offset='.58' stop-color='%23422a70'/%3E%3Cstop offset='1' stop-color='%23d06b65'/%3E%3C/linearGradient%3E%3ClinearGradient id='sand' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d58a62'/%3E%3Cstop offset='1' stop-color='%238f4a42'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='700' height='320' fill='url(%23sky)'/%3E%3Ccircle cx='588' cy='62' r='34' fill='%23fff1bf'/%3E%3Cg fill='%23fff7d6'%3E%3Ccircle cx='62' cy='38' r='3'/%3E%3Ccircle cx='142' cy='78' r='2.5'/%3E%3Ccircle cx='224' cy='35' r='3'/%3E%3Ccircle cx='318' cy='72' r='2.4'/%3E%3Ccircle cx='427' cy='31' r='2.8'/%3E%3Ccircle cx='655' cy='102' r='3'/%3E%3Ccircle cx='504' cy='118' r='2.3'/%3E%3C/g%3E%3Cpath d='M0 215L113 113l91 83 101-129 142 147 88-82 165 91v97H0z' fill='%23211d46'/%3E%3Cpath d='M0 250l142-70 119 52 151-73 116 58 172-50v153H0z' fill='%23412b54'/%3E%3Cpath d='M0 276c118-39 224-21 329 1 133 28 243-14 371-6v49H0z' fill='url(%23sand)'/%3E%3Cg fill='%2324543c'%3E%3Cpath d='M86 282v-93c0-21 27-21 27 0v26h16v-34c0-15 20-15 20 0v49c0 15-15 23-36 21v31z'/%3E%3Cpath d='M552 288v-126c0-25 32-25 32 0v35h20v-41c0-17 22-17 22 0v59c0 17-17 26-42 23v50z'/%3E%3Cpath d='M438 288v-69c0-17 22-17 22 0v15h14v-20c0-13 17-13 17 0v36c0 13-12 20-31 18v20z'/%3E%3C/g%3E%3C/svg%3E");
     }
     .passport-id-card.bg-desert-night .id-card-header,
     .passport-id-card.bg-desert-night .id-card-mrz { border-color:rgba(255,255,255,.34); }
@@ -2248,9 +2253,10 @@
     }
     .background-preview.desert-night::after {
       opacity:1;
-      background-size:64px 64px;
-      background-repeat:repeat;
-      background-image:url("assets/fondos/desert_night.webp");
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 220'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23141138'/%3E%3Cstop offset='.58' stop-color='%23422a70'/%3E%3Cstop offset='1' stop-color='%23d06b65'/%3E%3C/linearGradient%3E%3ClinearGradient id='sand' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d58a62'/%3E%3Cstop offset='1' stop-color='%238f4a42'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='360' height='220' fill='url(%23sky)'/%3E%3Ccircle cx='287' cy='47' r='22' fill='%23fff1bf'/%3E%3Cg fill='%23fff7d6'%3E%3Ccircle cx='42' cy='34' r='2'/%3E%3Ccircle cx='87' cy='59' r='1.7'/%3E%3Ccircle cx='130' cy='28' r='2.2'/%3E%3Ccircle cx='179' cy='53' r='1.6'/%3E%3Ccircle cx='224' cy='24' r='1.8'/%3E%3Ccircle cx='328' cy='78' r='2'/%3E%3C/g%3E%3Cpath d='M0 145L66 91l49 45 53-70 75 79 47-45 70 48v72H0z' fill='%23211d46'/%3E%3Cpath d='M0 164l72-36 63 28 77-37 62 32 86-26v95H0z' fill='%23412b54'/%3E%3Cpath d='M0 181c58-22 113-12 166 0 66 15 122-10 194-5v44H0z' fill='url(%23sand)'/%3E%3Cg fill='%2324543c'%3E%3Cpath d='M63 183v-52c0-12 16-12 16 0v14h9v-18c0-8 11-8 11 0v27c0 8-8 13-20 12v17z'/%3E%3Cpath d='M278 186v-72c0-14 18-14 18 0v20h11v-23c0-9 12-9 12 0v34c0 9-9 14-23 13v28z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     @media (max-width: 600px) {
@@ -2575,7 +2581,7 @@
     </div>
     <div id="map"></div>
     <section class="ad-spaces" aria-label="Publicidad">
-      <article class="ad-space ad-space-sponsored"><img src="assets/publicidad-dcasa.webp" width="595" height="170" loading="lazy" decoding="async" alt="Publicidad de D’Casa angel’s bakery"></article>
+      <article class="ad-space ad-space-sponsored"><img src="assets/publicidad-dcasa.webp" width="938" height="222" loading="lazy" decoding="async" alt="Publicidad de D’Casa angel’s bakery"></article>
       <article class="ad-space"><div><div class="ad-space-kicker">Crece con nosotros</div><h3>Haz crecer tu negocio</h3><p>Envíanos por correo la información de tu apertura, producto, descuento o experiencia.</p><div class="ad-contact-email" onclick="copyAdvertisingEmail()" onkeydown="if(event.key==='Enter'||event.key===' ')copyAdvertisingEmail()" role="button" tabindex="0">📋 angelcastillongg@gmail.com</div></div><button onclick="copyAdvertisingEmail()">Copiar correo</button></article>
     </section>
   </div>
@@ -4509,7 +4515,17 @@
     window.resetVisitedAnimationState = resetVisitedAnimationState;
 
     function coffeeBeanDogSvg() {
-      return `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><image href="assets/mascotas/coffee_bean_dog.webp" x="0" y="0" width="90" height="90" preserveAspectRatio="xMidYMid meet"/></svg>`;
+      return `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="45" cy="50" rx="25" ry="31" fill="#7a3f25" transform="rotate(-13 45 50)"/>
+        <path d="M38 22 Q48 43 43 76" fill="none" stroke="#d8a47f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M25 31 Q12 21 13 43 Q20 41 28 45" fill="#5c2b19"/>
+        <path d="M62 29 Q76 18 76 41 Q68 39 62 44" fill="#5c2b19"/>
+        <circle cx="35" cy="45" r="3" fill="#1f120d"/><circle cx="55" cy="43" r="3" fill="#1f120d"/>
+        <ellipse cx="46" cy="54" rx="5" ry="4" fill="#1f120d"/>
+        <path d="M44 59 Q46 64 51 59" fill="none" stroke="#1f120d" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24 70 Q14 78 22 83" fill="none" stroke="#7a3f25" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="31" cy="78" rx="7" ry="4" fill="#5c2b19"/><ellipse cx="58" cy="77" rx="7" ry="4" fill="#5c2b19"/>
+      </svg>`;
     }
 
 
@@ -4520,7 +4536,17 @@
     }
 
     function heartHeadFriendSvg() {
-      return `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><image href="assets/mascotas/heart_head_friend.webp" x="0" y="0" width="90" height="90" preserveAspectRatio="xMidYMid meet"/></svg>`;
+      return `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M45 34 C18 18 10 42 45 62 C80 42 72 18 45 34 Z" fill="#e23a3a" stroke="#9e2020" stroke-width="2.4"/>
+        <circle cx="34" cy="42" r="3.5" fill="#111"/>
+        <circle cx="56" cy="42" r="3.5" fill="#111"/>
+        <ellipse cx="45" cy="52" rx="8" ry="4.8" fill="#ffd447"/>
+        <path d="M32 61 Q45 55 58 61 L57 77 Q45 84 33 77 Z" fill="#3d78d8" stroke="#2453a1" stroke-width="2.2"/>
+        <path d="M34 65 Q24 68 23 76" fill="none" stroke="#3d78d8" stroke-width="7" stroke-linecap="round"/>
+        <path d="M56 65 Q66 68 67 76" fill="none" stroke="#3d78d8" stroke-width="7" stroke-linecap="round"/>
+        <path d="M38 77 L37 85" fill="none" stroke="#3d78d8" stroke-width="8" stroke-linecap="round"/>
+        <path d="M52 77 L53 85" fill="none" stroke="#3d78d8" stroke-width="8" stroke-linecap="round"/>
+      </svg>`;
     }
 
     function storePreview(item) {
@@ -4725,12 +4751,14 @@
     window.openStore=openStore; window.closeStore=closeStore; window.setStoreCategory=setStoreCategory; window.buyOrEquipStoreItem=buyOrEquipStoreItem;
 
     function avatarSvg(id, compact = false, allowFounderCrown = false, overrides = null) {
-      // Ilustraciones en assets/avatar/<id>.webp (lienzo 90×110); cosméticos y mascota van encima.
-      const safeId = AVATARS.some(a => a.id === id) ? id : 'classic';
+      const glasses = id.includes('glasses');
+      const pinkGlasses = id.includes('pink_glasses');
+      const cap = id.includes('cap');
+      const coffee = id.includes('coffee');
       const cosmetic = overrides ? overrides.cosmetic : equippedCosmetic;
       const pet = overrides ? overrides.pet : selectedPet;
       const showCrown = allowFounderCrown && window.currentUserEmail === FOUNDER_EMAIL && selectedFounderCrown;
-      const img = (src, x, y, w, h) => `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
+      const scarfLayer = cosmetic === 'scarf_red' ? '<g transform="translate(24 61)"><path d="M3 6 Q19 17 38 5 L34 18 Q19 25 7 18 Z" fill="#b94335" stroke="#7a261f" stroke-width="1.5"/><path d="M29 15 L40 32 L28 28 Z" fill="#a33429"/></g>' : '';
       const petLayer = pet === 'coffee_bean_dog'
         ? `<g transform="translate(-11 52) scale(.66)">${coffeeBeanDogSvg().replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`
         : pet === 'heart_head_friend'
@@ -4738,21 +4766,36 @@
           : pet === 'nova_dog'
             ? `<g transform="translate(-13 43) scale(.78)">${novaDogSvg().replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`
             : '';
-      const capLayer = cosmetic === 'agape_cap' ? img('assets/cosmeticos/agape_cap.webp', AV_POS.cap[0], AV_POS.cap[1], AV_POS.cap[2], AV_POS.cap[3]) : '';
-      const crownLayer = showCrown ? img('assets/cosmeticos/founder_crown.webp', AV_POS.crown[0], AV_POS.crown[1], AV_POS.crown[2], AV_POS.crown[3]) : '';
-      const scarfLayer = cosmetic === 'scarf_red' ? img('assets/cosmeticos/scarf_red.webp', AV_POS.scarf[0], AV_POS.scarf[1], AV_POS.scarf[2], AV_POS.scarf[3]) : '';
+      const agapeCapLayer = cosmetic === 'agape_cap' ? `<g>
+        <path d="M23 29 Q45 6 68 29 L65 37 H27 Z" fill="#f3efe4" stroke="#315f38" stroke-width="1.7"/>
+        <path d="M59 31 Q77 29 82 36 Q69 42 58 37 Z" fill="#f3efe4" stroke="#315f38" stroke-width="1.7"/>
+        <g transform="translate(40 18) scale(.34)">
+          <ellipse cx="-8" cy="5" rx="10" ry="16" fill="#65a94f" transform="rotate(-38 -8 5)"/>
+          <ellipse cx="8" cy="5" rx="10" ry="16" fill="#65a94f" transform="rotate(38 8 5)"/>
+          <path d="M-13 -6 Q-5 5 -3 17 M13 -6 Q5 5 3 17" fill="none" stroke="#dcecc2" stroke-width="2"/>
+        </g>
+      </g>` : '';
+      const capLayer = cosmetic === 'agape_cap' ? agapeCapLayer : (cap ? '<g><path d="M24 29 Q45 7 67 29 L64 36 H27 Z" fill="#71695e" stroke="#4b443c" stroke-width="1.5"/><path d="M59 31 Q76 29 81 36 Q69 41 58 37 Z" fill="#71695e" stroke="#4b443c" stroke-width="1.5"/></g>' : '');
+      const crownLayer = showCrown ? `
+        <g transform="translate(20 -1)">
+          <path d="M4 27 L1 9 L14 18 L25 3 L36 18 L49 9 L46 27 Z" fill="#d6a928" stroke="#7a3f25" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="4" y="24" width="42" height="8" rx="3" fill="#c9a227" stroke="#7a3f25" stroke-width="2"/>
+          <ellipse cx="25" cy="19" rx="6" ry="8" fill="#7a3f25" transform="rotate(18 25 19)"/>
+          <path d="M22 13 Q28 19 24 26" fill="none" stroke="#f5ead8" stroke-width="1.5" stroke-linecap="round"/>
+        </g>` : '';
       return `
         <svg viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="90" height="110" rx="8" fill="#d9d1c2"/>
-          ${img('assets/avatar/' + safeId + '.webp', 2, 6, 86, 104)}
-          ${scarfLayer}
+          <path d="M8 110 C8 78 24 65 43 65 C62 65 78 78 78 110 Z" fill="#9b8a72"/>
+          <circle cx="43" cy="43" r="19" fill="#9b8a72"/>
+          ${glasses ? `<g fill="none" stroke="${pinkGlasses ? '#e978a8' : '#4b443c'}" stroke-width="3"><circle cx="35" cy="42" r="7"/><circle cx="51" cy="42" r="7"/><path d="M42 42h2"/></g>` : ''}
           ${capLayer}
           ${crownLayer}
+          ${scarfLayer}
+          ${coffee ? '<g transform="translate(61 68)"><rect x="0" y="8" width="22" height="18" rx="4" fill="#f5ead8" stroke="#7a3f25" stroke-width="2"/><path d="M22 12 Q31 12 28 20 Q26 24 22 22" fill="none" stroke="#7a3f25" stroke-width="2"/><path d="M6 5 Q4 1 7 -2 M13 5 Q11 1 14 -2" fill="none" stroke="#7a3f25" stroke-width="1.5"/></g>' : ''}
           ${petLayer}
         </svg>`;
     }
-    // Posición de cosméticos sobre el personaje: [x, y, ancho, alto] en el lienzo 90×110
-    const AV_POS = { cap:[16,2,58,40], crown:[30,-4,30,28], scarf:[25,71,40,36] };
 
     function renderAccountCharacter() {
       const target=document.getElementById('account-character');
@@ -7293,7 +7336,7 @@ else window.addEventListener('load', fmcMejoras2);
     const date = iso => iso ? new Date(iso).toLocaleDateString('es-MX', { day:'numeric', month:'long', year:'numeric' }) : '';
     const pages = [];
     pages.push(`<div class="bk-page bk-cover" data-density="hard"><div class="bk-cover-inner"><div class="bk-crest"><img src="assets/iconos/pasaporte.webp" alt=""></div><div class="bk-cover-kicker">FIND MY COFFEE · HERMOSILLO</div><div class="bk-cover-title">PASAPORTE</div><div class="bk-cover-sub">${esc(p.name)}</div></div></div>`);
-    pages.push(`<div class="bk-page"><div class="bk-id"><div class="bk-id-head">DATOS DEL TITULAR</div><img class="bk-id-photo" src="assets/avatar/${esc(p.avatar || 'classic')}.webp" alt=""><div class="bk-id-row"><span>Nombre</span><b>${esc(p.holder || '—')}</b></div><div class="bk-id-row"><span>Temporada</span><b>${esc(p.season || '')}</b></div><div class="bk-id-row"><span>Sellos</span><b>${p.count}</b></div><div class="bk-id-row"><span>Cerrado</span><b>${esc(date(p.closedAt))}</b></div><div class="bk-mrz">P&lt;HMO&lt;FINDMYCOFFEE&lt;&lt;${esc(String(p.id).toUpperCase())}&lt;&lt;&lt;</div></div></div>`);
+    pages.push(`<div class="bk-page"><div class="bk-id"><div class="bk-id-head">DATOS DEL TITULAR</div><div class="bk-id-photo">${avatarSvg(p.avatar || 'classic', false, false, { cosmetic: '', pet: '' })}</div><div class="bk-id-row"><span>Nombre</span><b>${esc(p.holder || '—')}</b></div><div class="bk-id-row"><span>Temporada</span><b>${esc(p.season || '')}</b></div><div class="bk-id-row"><span>Sellos</span><b>${p.count}</b></div><div class="bk-id-row"><span>Cerrado</span><b>${esc(date(p.closedAt))}</b></div><div class="bk-mrz">P&lt;HMO&lt;FINDMYCOFFEE&lt;&lt;${esc(String(p.id).toUpperCase())}&lt;&lt;&lt;</div></div></div>`);
     stamps.forEach(([name, st], i) => {
       const rot = ((i * 37) % 17) - 8;
       pages.push(`<div class="bk-page"><div class="bk-visa"><div class="bk-visa-num">${String(i + 1).padStart(2,'0')}</div>

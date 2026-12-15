@@ -2886,13 +2886,13 @@
         <select id="admin-users-sort" onchange="renderAdminUsers()" aria-label="Orden">
           <option value="new">Registro: más reciente → más antiguo</option>
           <option value="old">Registro: más antiguo → más reciente</option>
-          <option value="active">Actividad: más reciente primero</option>
+          <option value="active">En línea / actividad más reciente primero</option>
           <option value="stamps">Más sellos primero</option>
         </select>
         <div class="admin-chips" id="admin-users-filter">
           <button data-f="all" class="on" onclick="setAdminFilter('all')">Todos</button>
-          <button data-f="active" onclick="setAdminFilter('active')">🟢 Activos</button>
-          <button data-f="idle" onclick="setAdminFilter('idle')">🟡 Poco activos</button>
+          <button data-f="online" onclick="setAdminFilter('online')">🟢 En línea</button>
+          <button data-f="recent" onclick="setAdminFilter('recent')">🟡 Recientes</button>
           <button data-f="inactive" onclick="setAdminFilter('inactive')">⚪ Inactivos</button>
         </div>
       </div>
@@ -3372,6 +3372,22 @@
       } catch (e) { console.warn(e); }
     }
 
+    // ── Presencia: «en línea ahora» para el panel del fundador ──
+    // Mientras la app está abierta y visible se marca cada 60 s en presence/<uid>.
+    let presenceTimer = null;
+    function presenceBeat(online) {
+      if (!currentUser) return;
+      setDoc(doc(db, 'presence', currentUser.uid), { online, lastSeen: new Date().toISOString() }).catch(() => {});
+    }
+    function startPresence() {
+      stopPresence();
+      if (document.visibilityState === 'visible') presenceBeat(true);
+      presenceTimer = setInterval(() => { if (document.visibilityState === 'visible') presenceBeat(true); }, 60000);
+    }
+    function stopPresence() { clearInterval(presenceTimer); presenceTimer = null; }
+    document.addEventListener('visibilitychange', () => { if (!currentUser) return; presenceBeat(document.visibilityState === 'visible'); });
+    window.addEventListener('pagehide', () => presenceBeat(false));
+
     // ── Auth state ──
     if (CONFIGURED) {
       onAuthStateChanged(auth, async user => {
@@ -3382,6 +3398,7 @@
           document.getElementById('auth-screen').classList.add('hidden');
           await loadUserData(user.uid);
           setupRealtimeSync(user.uid);
+          startPresence();
           setupCafeProfilesSync();
           setupOwnerInbox();
           await upsertPublicProfile();
@@ -4217,13 +4234,20 @@
     };
     window.adminApi = {
       isAdmin: () => !!currentUser && (currentUser.email || '').toLowerCase() === FOUNDER_EMAIL,
+      presence: async () => {
+        const snap = await getDocs(collection(db, 'presence')); const out = {};
+        snap.docs.forEach(d => { const x = d.data(); out[d.id] = { online: x.online === true && (Date.now() - (Date.parse(x.lastSeen || '') || 0)) < 3 * 60 * 1000, lastSeen: Date.parse(x.lastSeen || '') || 0 }; });
+        return out;
+      },
       listUsers: async () => {
         if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
         const safe = p => p.catch(() => ({ docs: [] }));
-        const [users, pubs, fships, pcs] = await Promise.all([
+        const [users, pubs, fships, pcs, pres] = await Promise.all([
           getDocs(collection(db, 'users')), safe(getDocs(collection(db, 'publicProfiles'))),
-          safe(getDocs(collection(db, 'friendships'))), safe(getDocs(collection(db, 'postcards')))
+          safe(getDocs(collection(db, 'friendships'))), safe(getDocs(collection(db, 'postcards'))),
+          safe(getDocs(collection(db, 'presence')))
         ]);
+        const presence = {}; pres.docs.forEach(d => presence[d.id] = d.data());
         const pub = {}; pubs.docs.forEach(d => pub[d.id] = d.data());
         const friends = {}, sent = {}, received = {};
         fships.docs.forEach(d => (d.data().members || []).forEach(m => friends[m] = (friends[m] || 0) + 1));
@@ -4236,7 +4260,8 @@
           const closedStamps = Object.values(u.closedPassports || {}).flatMap(cp => Object.values(cp.stamps || {}).map(st => st.timestamp));
           const created = Date.parse(u.createdAt || '');
           const approx = isNaN(created) ? minIso([...stampDates, ...closedStamps, pp.updatedAt]) : null;
-          const lastActs = [u.lastActiveAt, pp.updatedAt, ...stampDates].map(x => Date.parse(x || '')).filter(n => !isNaN(n));
+          const pr = presence[d.id] || {};
+          const lastActs = [u.lastActiveAt, pp.updatedAt, pr.lastSeen, ...stampDates].map(x => Date.parse(x || '')).filter(n => !isNaN(n));
           return {
             uid: d.id, email: u.email || pp.email || '', name: u.name || pp.displayName || '',
             username: (u.profile && u.profile.username) || pp.username || '', avatar: u.selectedAvatar || 'classic',
@@ -4246,7 +4271,8 @@
             friends: friends[d.id] || 0, sent: sent[d.id] || 0, received: received[d.id] || 0,
             theme: u.appTheme || 'classic', isOwner: !!(u.ownerCafe || u.isOwner),
             createdAt: !isNaN(created) ? created : (approx || 0), createdApprox: isNaN(created),
-            lastActiveAt: lastActs.length ? Math.max(...lastActs) : 0, lastActiveExact: !!u.lastActiveAt
+            lastActiveAt: lastActs.length ? Math.max(...lastActs) : 0, lastActiveExact: !!(u.lastActiveAt || pr.lastSeen),
+            online: pr.online === true && (Date.now() - (Date.parse(pr.lastSeen || '') || 0)) < 3 * 60 * 1000
           };
         });
       },
@@ -4272,6 +4298,7 @@
         await delQuery('checkinRequests', 'requesterUid', '==', uid);
         await delQuery('loyaltySurveyUsers', 'userUid', '==', uid);
         await del(doc(db, 'publicProfiles', uid), 'publicProfiles');
+        await del(doc(db, 'presence', uid), 'presence');
         if (block) { try { await setDoc(doc(db, 'bannedUsers', uid), { email: data.email || '', name: data.name || '', blockedAt: new Date().toISOString(), blockedBy: currentUser.email }); } catch (e) { report.failed.push('bloqueo'); console.error(e); } }
         await del(userRef, 'users');
         return report;
@@ -7652,7 +7679,13 @@ else window.addEventListener('load', fmcMejoras2);
     await loadAdminUsers();
   };
   window.closeAdminUsers = function(e){ if (!e || e.target === document.getElementById('admin-users-overlay')) document.getElementById('admin-users-overlay').classList.remove('open'); };
+  let presTimer = null;
+  async function refreshPresence(){
+    if (!document.getElementById('admin-users-overlay').classList.contains('open')) { clearInterval(presTimer); presTimer = null; return; }
+    try { const pr = await window.adminApi.presence(); users.forEach(u => { const p = pr[u.uid]; if (p) { u.online = p.online; if (p.lastSeen > (u.lastActiveAt || 0)) u.lastActiveAt = p.lastSeen; } }); renderAdminUsers(); } catch (e) {}
+  }
   async function loadAdminUsers(){
+    clearInterval(presTimer); presTimer = setInterval(refreshPresence, 30000);
     if (loading) return; loading = true;
     document.getElementById('admin-users-count').textContent = 'Cargando…';
     document.getElementById('admin-users-list').innerHTML = '';
@@ -7663,10 +7696,10 @@ else window.addEventListener('load', fmcMejoras2);
       document.getElementById('admin-users-list').innerHTML = `<div class="owner-empty">${e && e.code === 'permission-denied' ? 'Firebase no permite leer la lista de usuarios. Falta agregar la regla de administrador en Firestore.' : 'No se pudo cargar la lista de usuarios.'}</div>`;
     } finally { loading = false; }
   }
-  // Activo: usó la app en los últimos 14 días · Poco activo: 15–45 días · Inactivo: más de 45 o sin registro
+  // En línea: tiene la app abierta ahora (última señal hace < 3 min) · Reciente: usó la app en los últimos 14 días · Inactivo: más de 14 días o sin registro
   const DAY = 86400000;
-  const status = u => { const d = u.lastActiveAt ? (Date.now() - u.lastActiveAt) / DAY : Infinity; return d <= 14 ? 'active' : d <= 45 ? 'idle' : 'inactive'; };
-  const STATUS = { active: ['🟢', 'Activo'], idle: ['🟡', 'Poco activo'], inactive: ['⚪', 'Inactivo'] };
+  const status = u => { if (u.online) return 'online'; const d = u.lastActiveAt ? (Date.now() - u.lastActiveAt) / DAY : Infinity; return d <= 14 ? 'recent' : 'inactive'; };
+  const STATUS = { online: ['🟢', 'En línea ahora'], recent: ['🟡', 'Activo reciente'], inactive: ['⚪', 'Inactivo'] };
   const ago = t => { if (!t) return 'sin registro'; const d = Math.floor((Date.now() - t) / DAY); return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : d < 30 ? `hace ${d} días` : d < 365 ? `hace ${Math.round(d / 30)} meses` : `hace ${Math.round(d / 365)} años`; };
   let filter = 'all'; const open = new Set();
   window.setAdminFilter = f => { filter = f; document.querySelectorAll('#admin-users-filter button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); renderAdminUsers(); };
@@ -7674,11 +7707,11 @@ else window.addEventListener('load', fmcMejoras2);
   window.renderAdminUsers = function(){
     const q = (document.getElementById('admin-users-search').value || '').trim().toLowerCase();
     const sort = document.getElementById('admin-users-sort').value;
-    const counts = { active: 0, idle: 0, inactive: 0 }; users.forEach(u => counts[status(u)]++);
+    const counts = { online: 0, recent: 0, inactive: 0 }; users.forEach(u => counts[status(u)]++);
     let shown = users.filter(u => (!q || [u.name, u.username, u.email].some(x => String(x).toLowerCase().includes(q))) && (filter === 'all' || status(u) === filter));
-    const by = { new: (a, b) => (b.createdAt || 0) - (a.createdAt || 0), old: (a, b) => (a.createdAt || Infinity) - (b.createdAt || Infinity), active: (a, b) => (b.lastActiveAt || 0) - (a.lastActiveAt || 0), stamps: (a, b) => b.stamps - a.stamps };
+    const by = { new: (a, b) => (b.createdAt || 0) - (a.createdAt || 0), old: (a, b) => (a.createdAt || Infinity) - (b.createdAt || Infinity), active: (a, b) => (b.online - a.online) || ((b.lastActiveAt || 0) - (a.lastActiveAt || 0)), stamps: (a, b) => b.stamps - a.stamps };
     shown.sort(by[sort] || by.new);
-    document.getElementById('admin-users-count').textContent = `${users.length} cuentas · 🟢 ${counts.active} · 🟡 ${counts.idle} · ⚪ ${counts.inactive}${q || filter !== 'all' ? ` · mostrando ${shown.length}` : ''}`;
+    document.getElementById('admin-users-count').textContent = `${users.length} cuentas · 🟢 ${counts.online} en línea · 🟡 ${counts.recent} recientes · ⚪ ${counts.inactive}${q || filter !== 'all' ? ` · mostrando ${shown.length}` : ''}`;
     document.getElementById('admin-users-list').innerHTML = shown.map(u => {
       const self = u.email.toLowerCase() === FOUNDER_EMAIL, st = STATUS[status(u)], isOpen = open.has(u.uid);
       return `<div class="admin-user-wrap${isOpen ? ' open' : ''}"><div class="admin-user" onclick="toggleAdminUser('${esc(u.uid)}')">
@@ -7686,7 +7719,7 @@ else window.addEventListener('load', fmcMejoras2);
         <div class="admin-user-info">
           <div class="admin-user-name">${esc(u.username ? '@' + u.username : (u.name || 'Sin nombre'))}${self ? '<span class="admin-user-tag">Tú</span>' : ''}${u.isOwner ? '<span class="admin-user-tag">Dueño</span>' : ''}</div>
           <div class="admin-user-meta">${esc(u.name)}${u.name && u.email ? ' · ' : ''}${esc(u.email)}</div>
-          <div class="admin-user-meta">${st[0]} ${st[1]} · ${ago(u.lastActiveAt)} · ${u.stamps} sellos</div>
+          <div class="admin-user-meta">${st[0]} ${st[1]}${u.online ? '' : ' · ' + ago(u.lastActiveAt)} · ${u.stamps} sellos</div>
         </div>
         <button class="admin-remove" ${self ? 'disabled' : ''} onclick="event.stopPropagation(); adminAskRemove('${esc(u.uid)}')">Sacar</button>
       </div>${isOpen ? `<div class="admin-detail">

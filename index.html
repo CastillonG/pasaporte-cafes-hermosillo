@@ -145,6 +145,22 @@
     .admin-detail span { color:var(--espresso); opacity:.8; font-size:11px; }
     .admin-detail b { color:var(--dark); overflow-wrap:anywhere; }
     .admin-detail-full { grid-column:1 / -1; }
+    .admin-tabs { display:flex; gap:6px; margin:0 0 12px; }
+    .admin-tabs button { flex:1; padding:9px 6px; border-radius:12px; border:1.5px solid rgba(var(--esp-rgb),.25); background:transparent; color:var(--dark); font:inherit; font-weight:800; font-size:13px; cursor:pointer; }
+    .admin-tabs button.on { background:var(--espresso); border-color:var(--espresso); color:var(--cream); }
+    .admin-help { font-size:13px; color:var(--espresso); line-height:1.5; margin:0 0 10px; }
+    textarea.admin-search { resize:vertical; min-height:90px; }
+    .admin-current { margin-top:14px; padding:12px; border-radius:12px; background:rgba(var(--esp-rgb),.06); font-size:13px; color:var(--dark); line-height:1.5; }
+    .admin-current:empty { display:none; }
+    .admin-current button { margin-top:8px; padding:8px 12px; border-radius:10px; border:1.5px solid var(--espresso); background:transparent; color:var(--espresso); font:inherit; font-weight:800; cursor:pointer; margin-right:6px; }
+    .admin-actions .primary-notice { background:var(--espresso); border-color:var(--espresso); color:var(--cream); }
+    .announce-sheet .checkin-btn { background:var(--espresso); color:var(--cream); }
+    .email-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px dotted rgba(var(--esp-rgb),.25); }
+    .email-row:last-child { border-bottom:0; }
+    .announce-sheet { text-align:center; }
+    .announce-icon { font-size:44px; margin:4px 0 6px; }
+    .announce-sheet h2 { margin:0 0 8px; color:var(--dark); }
+    .announce-sheet p { color:var(--espresso); line-height:1.55; white-space:pre-line; margin:0 0 18px; }
     .admin-confirm h3 { margin:0 0 8px; color:var(--dark); }
     .admin-confirm p { color:var(--espresso); font-size:14px; line-height:1.5; margin:0 0 12px; }
     .admin-confirm ul { margin:0 0 12px; padding-left:18px; color:var(--espresso); font-size:13px; line-height:1.6; }
@@ -2848,6 +2864,23 @@
   <div class="overlay" id="admin-users-overlay" onclick="closeAdminUsers(event)">
     <div class="cafe-sheet modal-sheet">
       <div class="sheet-header"><div><h2>Usuarios registrados</h2><div class="sheet-address" id="admin-users-count" style="margin:5px 0 0;">—</div></div><button class="sheet-close" onclick="closeAdminUsers()">✕</button></div>
+      <div class="admin-tabs">
+        <button class="on" data-t="users" onclick="adminTab('users')">👥 Usuarios</button>
+        <button data-t="notice" onclick="adminTab('notice')">📣 Aviso</button>
+        <button data-t="emails" onclick="adminTab('emails')">✉️ Correos</button>
+      </div>
+      <div class="admin-pane" id="admin-pane-notice" hidden>
+        <p class="admin-help">Aparece como ventana a cada usuario la próxima vez que abra la app (una sola vez por aviso).</p>
+        <input class="admin-search" id="notice-title" maxlength="60" placeholder="Título · ej. ¡Ya está activo el Pasaporte 3! ☕">
+        <textarea class="admin-search" id="notice-body" rows="4" maxlength="400" placeholder="Mensaje"></textarea>
+        <div class="admin-actions"><button onclick="previewNotice()">Vista previa</button><button class="primary-notice" id="notice-send" onclick="sendNotice()">Publicar aviso</button></div>
+        <div class="admin-current" id="notice-current"></div>
+      </div>
+      <div class="admin-pane" id="admin-pane-emails" hidden>
+        <p class="admin-help">Copia los correos y pégalos en <b>CCO</b> (copia oculta) en Gmail para que nadie vea los de los demás.</p>
+        <div id="emails-box" class="admin-current">Cargando…</div>
+      </div>
+      <div class="admin-pane" id="admin-pane-users">
       <input type="search" class="admin-search" id="admin-users-search" placeholder="Buscar por nombre, usuario o correo" oninput="renderAdminUsers()">
       <div class="admin-tools">
         <select id="admin-users-sort" onchange="renderAdminUsers()" aria-label="Orden">
@@ -2864,11 +2897,22 @@
         </div>
       </div>
       <div class="admin-users-list" id="admin-users-list"></div>
+      </div>
     </div>
   </div>
   <div class="overlay" id="admin-confirm-overlay" onclick="closeAdminConfirm(event)">
     <div class="cafe-sheet modal-sheet admin-confirm">
       <div id="admin-confirm-body"></div>
+    </div>
+  </div>
+
+  <!-- AVISO DE LA APP -->
+  <div class="overlay" id="announce-overlay" onclick="closeAnnouncement(event)">
+    <div class="cafe-sheet modal-sheet announce-sheet">
+      <div class="announce-icon">📣</div>
+      <h2 id="announce-title"></h2>
+      <p id="announce-body"></p>
+      <button class="checkin-btn" onclick="closeAnnouncement()">¡Entendido!</button>
     </div>
   </div>
 
@@ -3391,6 +3435,7 @@
         if (window.handleVisitedUpdateForAnimation) window.handleVisitedUpdateForAnimation({}, visited, true);
         if (window.p3Api) window.p3Api.closeSeasonIfNeeded().catch(e => console.error('Cierre de temporada:', e));
         recordActivity(ref, snap.exists() ? snap.data() : {});
+        if (window.maybeShowAnnouncement) window.maybeShowAnnouncement(snap.exists() ? snap.data().announcementSeen : '');
         if (window.updateStampAnimationSummary) window.updateStampAnimationSummary();
         refreshMarkers();
         if (window.checkProfileScreen) window.checkProfileScreen();
@@ -4149,6 +4194,27 @@
     // ══════════════════════════════════════════════════
     // ADMINISTRACIÓN DE USUARIOS (solo cuenta fundadora)
     // ══════════════════════════════════════════════════
+
+    // ── Avisos dentro de la app y lista de correos (fundador) ──
+    window.announceApi = {
+      getCurrent: async () => { const snap = await getDoc(doc(db, 'announcements', 'current')); return snap.exists() ? snap.data() : null; },
+      publish: async (title, body) => {
+        if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        const data = { id: String(Date.now()), title, body, active: true, createdAt: new Date().toISOString(), createdBy: currentUser.email };
+        await setDoc(doc(db, 'announcements', 'current'), data);
+        return data;
+      },
+      deactivate: async () => { if (!window.adminApi.isAdmin()) throw new Error('Sin permiso'); await updateDoc(doc(db, 'announcements', 'current'), { active: false }); },
+      markSeen: async id => { if (currentUser) await updateDoc(doc(db, 'users', currentUser.uid), { announcementSeen: id }).catch(() => {}); },
+      emails: async () => {
+        if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        const [users, subs] = await Promise.all([getDocs(collection(db, 'users')), getDocs(collection(db, 'newsletterSubscriptions')).catch(() => ({ docs: [] }))]);
+        const clean = e => String(e || '').trim().toLowerCase();
+        const all = [...new Set(users.docs.map(d => clean(d.data().email)).filter(e => e.includes('@')))];
+        const subscribed = [...new Set(subs.docs.map(d => d.data()).filter(x => x.consent === true).map(x => clean(x.email)).filter(e => e.includes('@')))];
+        return { all, subscribed };
+      }
+    };
     window.adminApi = {
       isAdmin: () => !!currentUser && (currentUser.email || '').toLowerCase() === FOUNDER_EMAIL,
       listUsers: async () => {
@@ -7678,6 +7744,79 @@ else window.addEventListener('load', fmcMejoras2);
       btn.disabled = false; btn.textContent = 'Sí, borrar definitivamente';
       showToast(e && e.code === 'permission-denied' ? 'Firebase no permitió borrar. Falta la regla de administrador.' : (e.message || 'No se pudo borrar al usuario.'), { error: true });
     }
+  };
+})();
+</script>
+<script>
+/* ══ AVISOS Y CORREOS ══ */
+(function(){
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // ── Usuarios: ver el aviso una vez ──
+  let shownId = '';
+  window.maybeShowAnnouncement = async function(seenRemote){
+    try {
+      const a = await window.announceApi.getCurrent();
+      if (!a || !a.active || !a.id) return;
+      let seenLocal = ''; try { seenLocal = localStorage.getItem('fmcAnnouncementSeen') || ''; } catch (e) {}
+      if (a.id === seenRemote || a.id === seenLocal) return;
+      showAnnouncement(a);
+    } catch (e) { console.warn('Aviso no disponible', e); }
+  };
+  function showAnnouncement(a, preview){
+    shownId = preview ? '' : a.id;
+    document.getElementById('announce-title').textContent = a.title || 'Novedades';
+    document.getElementById('announce-body').textContent = a.body || '';
+    document.getElementById('announce-overlay').classList.add('open');
+  }
+  window.closeAnnouncement = function(e){
+    if (e && e.target !== document.getElementById('announce-overlay')) return;
+    document.getElementById('announce-overlay').classList.remove('open');
+    if (shownId) { try { localStorage.setItem('fmcAnnouncementSeen', shownId); } catch (err) {} window.announceApi.markSeen(shownId); shownId = ''; }
+  };
+
+  // ── Panel del fundador ──
+  window.adminTab = function(t){
+    document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    ['users','notice','emails'].forEach(x => document.getElementById('admin-pane-' + x).hidden = x !== t);
+    if (t === 'notice') loadNotice();
+    if (t === 'emails') loadEmails();
+  };
+  async function loadNotice(){
+    const box = document.getElementById('notice-current');
+    try {
+      const a = await window.announceApi.getCurrent();
+      box.innerHTML = a ? `<b>Aviso ${a.active ? 'activo' : 'desactivado'}</b> · ${esc(new Date(a.createdAt).toLocaleString('es-MX'))}<br><b>${esc(a.title)}</b><br>${esc(a.body)}${a.active ? '<br><button onclick="deactivateNotice()">Desactivar aviso</button>' : ''}` : '';
+    } catch (e) { box.textContent = e && e.code === 'permission-denied' ? 'Falta la regla de «announcements» en Firestore.' : 'No se pudo leer el aviso actual.'; }
+  }
+  const readForm = () => ({ title: document.getElementById('notice-title').value.trim(), body: document.getElementById('notice-body').value.trim() });
+  window.previewNotice = function(){ const f = readForm(); if (!f.title && !f.body) return showToast('Escribe un título o mensaje'); showAnnouncement(f, true); };
+  window.sendNotice = async function(){
+    const f = readForm(); if (!f.title || !f.body) return showToast('Escribe título y mensaje', { error: true });
+    const btn = document.getElementById('notice-send');
+    if (btn.dataset.confirm !== '1') { btn.dataset.confirm = '1'; btn.textContent = '¿Publicar a todos? Toca otra vez'; setTimeout(() => { btn.dataset.confirm = ''; btn.textContent = 'Publicar aviso'; }, 4000); return; }
+    btn.disabled = true;
+    try { await window.announceApi.publish(f.title, f.body); showToast('Aviso publicado 📣'); document.getElementById('notice-title').value = ''; document.getElementById('notice-body').value = ''; loadNotice(); }
+    catch (e) { console.error(e); showToast(e && e.code === 'permission-denied' ? 'Falta la regla de «announcements» en Firestore.' : 'No se pudo publicar el aviso.', { error: true }); }
+    finally { btn.disabled = false; btn.dataset.confirm = ''; btn.textContent = 'Publicar aviso'; }
+  };
+  window.deactivateNotice = async function(){ try { await window.announceApi.deactivate(); showToast('Aviso desactivado'); loadNotice(); } catch (e) { showToast('No se pudo desactivar', { error: true }); } };
+
+  let lists = null;
+  async function loadEmails(){
+    const box = document.getElementById('emails-box'); box.textContent = 'Cargando…';
+    try {
+      lists = await window.announceApi.emails();
+      box.innerHTML = `
+        <div class="email-row"><div><b>Suscritos al boletín</b><br>${lists.subscribed.length} correos (aceptaron recibir correos)</div><button onclick="copyEmails('subscribed')" ${lists.subscribed.length ? '' : 'disabled'}>Copiar</button></div>
+        <div class="email-row"><div><b>Todos los registrados</b><br>${lists.all.length} correos</div><button onclick="copyEmails('all')">Copiar</button></div>
+        <div class="email-row"><div><b>Abrir Gmail</b><br>Nuevo correo; pega los correos en CCO</div><button onclick="window.open('https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent('Novedades de Find My Coffee ☕'), '_blank')">Abrir</button></div>`;
+    } catch (e) { console.error(e); box.textContent = 'No se pudo cargar la lista de correos.'; }
+  }
+  window.copyEmails = async function(kind){
+    const list = (lists && lists[kind]) || []; if (!list.length) return;
+    const text = list.join(', ');
+    try { await navigator.clipboard.writeText(text); showToast(`${list.length} correos copiados ✉️`); }
+    catch (e) { prompt('Copia los correos:', text); }
   };
 })();
 </script>

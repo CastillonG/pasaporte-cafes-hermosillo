@@ -162,6 +162,7 @@
     .sheet-memory:empty { display:none; }
     .memory-add { width:100%; padding:11px; border-radius:12px; border:1.5px dashed rgba(var(--esp-rgb),.45); background:transparent; color:var(--espresso); font:inherit; font-weight:700; cursor:pointer; }
     .memory-photo { display:flex; align-items:center; gap:12px; }
+    .memory-photo img:not([src]), .bk-polaroid img:not([src]) { background:#e9dcc8; }
     .memory-photo img { width:78px; height:78px; object-fit:cover; border-radius:6px; border:4px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,.18); transform:rotate(-3deg); cursor:zoom-in; }
     .memory-label { font-weight:800; color:var(--dark); font-size:14px; }
     .memory-change { margin-top:4px; background:none; border:0; padding:0; color:var(--espresso); font:inherit; font-size:13px; text-decoration:underline; cursor:pointer; }
@@ -3184,10 +3185,8 @@
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, startAt, endAt, limit, deleteDoc, runTransaction }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject }
-                                                  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
-    let app, auth, db, storage, provider, currentUser = null, unsubscribeSnapshot = null, unsubscribeOwnerRequests = null, unsubscribeCafeProfiles = null, unsubscribeFriendRequests = null, unsubscribeFriendships = null;
+    let app, auth, db, provider, currentUser = null, unsubscribeSnapshot = null, unsubscribeOwnerRequests = null, unsubscribeCafeProfiles = null, unsubscribeFriendRequests = null, unsubscribeFriendships = null;
     const activeUnsubscribers = new Set();
     function trackUnsubscribe(fn) {
       if (typeof fn === 'function') activeUnsubscribers.add(fn);
@@ -3206,7 +3205,6 @@
       app      = initializeApp(FIREBASE_CONFIG);
       auth     = getAuth(app);
       db       = getFirestore(app);
-      storage  = getStorage(app);
       provider = new GoogleAuthProvider();
       getRedirectResult(auth).catch(e => { console.error(e); if (e && e.code) showToast('No se pudo iniciar sesión (' + e.code + ').'); });
     } else if (!window.__FMC_SHELL) {
@@ -4139,11 +4137,7 @@
           try { const q = await getDocs(query(collection(db, col), where(field, op, val))); for (const d of q.docs) await del(d.ref, col); }
           catch (e) { report.failed.push(col); console.error(col, e); }
         };
-        // Fotos de recuerdo (rutas guardadas en sus sellos y pasaportes cerrados)
-        const paths = new Set();
-        Object.values(data.visited || {}).forEach(v => v && v.photo && v.photo.path && paths.add(v.photo.path));
-        Object.values(data.closedPassports || {}).forEach(cp => Object.values(cp.stamps || {}).forEach(st => st && st.photo && st.photo.path && paths.add(st.photo.path)));
-        for (const pth of paths) { try { await deleteObject(storageRef(storage, pth)); } catch (e) { if (e.code !== 'storage/object-not-found') { report.failed.push('foto'); console.error(e); } } }
+        await delQuery('photos', 'uid', '==', uid);   // fotos de recuerdo
         await delQuery('friendRequests', 'fromUid', '==', uid);
         await delQuery('friendRequests', 'toUid', '==', uid);
         await delQuery('friendships', 'members', 'array-contains', uid);
@@ -4161,6 +4155,7 @@
     // ══════════════════════════════════════════════════
     // PASAPORTE 3 — cierre de temporada, fotos de recuerdo y postales enviadas
     // ══════════════════════════════════════════════════
+    const photoCache = new Map();
     window.p3Api = {
       // Archiva los sellos en closedPassports.<id> y reinicia el mapa. Idempotente (transacción).
       closeSeasonIfNeeded: async () => {
@@ -4183,18 +4178,32 @@
         }); } catch (e) { window.p3SeasonCheckedFor = null; throw e; }
         if (result && result.count > 0 && window.announceClosedPassport) window.announceClosedPassport(result);
       },
-      // Comprime y sube la foto; guarda la URL en visited.<café>.photo
+      // Fotos de recuerdo en Firestore (plan gratis): la imagen comprimida va en photos/<id>
+      // y el sello guarda solo { id, takenAt }.
       uploadVisitPhoto: async (cafeName, file) => {
         if (!CONFIGURED || !currentUser) throw new Error('Necesitas iniciar sesión.');
-        const blob = await window.compressImageFile(file, 1600, 0.82);
+        let dataUrl = '';
+        for (const [max, q] of [[1000, .72], [900, .62], [760, .55], [640, .5]]) {
+          dataUrl = await window.blobToDataUrl(await window.compressImageFile(file, max, q));
+          if (dataUrl.length < 700000) break;
+        }
+        if (dataUrl.length >= 700000) throw new Error('La foto es demasiado pesada.');
         const safe = safeFbKey(cafeName);
-        const path = `users/${currentUser.uid}/recuerdos/temporada-${window.currentSeasonNumber()}/${safe}_${Date.now()}.jpg`;
-        const r = storageRef(storage, path);
-        await uploadBytes(r, blob, { contentType: 'image/jpeg' });
-        const url = await getDownloadURL(r);
-        const photo = { url, path, takenAt: new Date().toISOString() };
-        await updateDoc(doc(db, 'users', currentUser.uid), { [`visited.${safe}.photo`]: photo });
-        return photo;
+        const id = `${currentUser.uid}_${Date.now()}`;
+        const takenAt = new Date().toISOString();
+        await setDoc(doc(db, 'photos', id), { uid: currentUser.uid, cafeName, season: window.currentSeasonNumber(), dataUrl, takenAt });
+        const prev = visited[cafeName] && visited[cafeName].photo;
+        await updateDoc(doc(db, 'users', currentUser.uid), { [`visited.${safe}.photo`]: { id, takenAt } });
+        if (prev && prev.id) deleteDoc(doc(db, 'photos', prev.id)).catch(() => {});
+        photoCache.set(id, dataUrl);
+        return { id, takenAt };
+      },
+      getPhoto: async id => {
+        if (photoCache.has(id)) return photoCache.get(id);
+        const snap = await getDoc(doc(db, 'photos', id));
+        const url = snap.exists() ? snap.data().dataUrl : '';
+        photoCache.set(id, url);
+        return url;
       },
       loadSentPostcards: async () => {
         if (!CONFIGURED || !currentUser) return [];
@@ -7213,7 +7222,7 @@ else window.addEventListener('load', fmcMejoras2);
         stamps[name] = {
           timestamp: o.timestamp || '',
           label: o.label || (typeof v === 'string' ? v : ''),
-          photo: o.photo && o.photo.url ? { url: o.photo.url, takenAt: o.photo.takenAt || '' } : null
+          photo: o.photo && (o.photo.id || o.photo.url) ? { id: o.photo.id || '', url: o.photo.url || '', takenAt: o.photo.takenAt || '' } : null
         };
       }
       if (hasLoyaltyData(v)) {
@@ -7250,6 +7259,14 @@ else window.addEventListener('load', fmcMejoras2);
       const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
     });
   }
+  window.blobToDataUrl = blob => new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = fail; r.readAsDataURL(blob); });
+  // Pone la foto en cada <img data-photo-id> (se carga desde Firestore)
+  window.hydratePhotos = function(root){
+    (root || document).querySelectorAll('img[data-photo-id]').forEach(async img => {
+      const id = img.getAttribute('data-photo-id'); img.removeAttribute('data-photo-id');
+      try { const url = await window.p3Api.getPhoto(id); if (url) img.src = url; else img.closest('.memory-photo, .bk-polaroid')?.classList.add('photo-missing'); } catch (e) { console.warn('Foto no disponible', e); }
+    });
+  };
   window.compressImageFile = async function(file, max = 1600, quality = 0.82){
     let src = null, w, h;
     try { src = await createImageBitmap(file, { imageOrientation: 'from-image' }); w = src.width; h = src.height; }
@@ -7313,12 +7330,14 @@ else window.addEventListener('load', fmcMejoras2);
     const v = window.stampOf(visited[cafe.name]);
     if (!v || !window.currentUserEmail || (typeof isOwnerAccount === 'function' && isOwnerAccount())) { el.innerHTML = ''; return; }
     const arg = jsArg(cafe.name);
-    el.innerHTML = v.photo && v.photo.url
-      ? `<div class="memory-photo"><img src="${esc(v.photo.url)}" alt="Foto de recuerdo en ${esc(cafe.name)}" loading="lazy" onclick="openPhotoView('${jsArg(v.photo.url)}')"><div><div class="memory-label">Tu recuerdo</div><button class="memory-change" onclick="openPhotoPrompt('${arg}')">Cambiar foto</button></div></div>`
+    const ph = v.photo || {};
+    el.innerHTML = ph.id || ph.url
+      ? `<div class="memory-photo"><img ${ph.id ? `data-photo-id="${esc(ph.id)}"` : `src="${esc(ph.url)}"`} alt="Foto de recuerdo en ${esc(cafe.name)}" onclick="openPhotoView(this.src)"><div><div class="memory-label">Tu recuerdo</div><button class="memory-change" onclick="openPhotoPrompt('${arg}')">Cambiar foto</button></div></div>`
       : `<button class="memory-add" onclick="openPhotoPrompt('${arg}')">📷 Agregar foto de recuerdo</button>`;
+    window.hydratePhotos(el);
   };
   window.openPhotoView = function(url){
-    document.getElementById('photo-view-img').src = decodeURIComponent(url);
+    document.getElementById('photo-view-img').src = /^data:/.test(url) ? url : decodeURIComponent(url);
     document.getElementById('photo-view-overlay').classList.add('open');
   };
   window.closePhotoView = function(){ document.getElementById('photo-view-overlay').classList.remove('open'); };
@@ -7432,7 +7451,7 @@ else window.addEventListener('load', fmcMejoras2);
       const rot = ((i * 37) % 17) - 8;
       pages.push(`<div class="bk-page"><div class="bk-visa"><div class="bk-visa-num">${String(i + 1).padStart(2,'0')}</div>
         <div class="bk-stamp" style="transform:rotate(${rot}deg)"><img src="${stampSrc}" alt=""><div class="bk-stamp-name">${esc(name)}</div><div class="bk-stamp-date">${esc(st.label || date(st.timestamp))}</div></div>
-        ${st.photo && st.photo.url ? `<div class="bk-polaroid" style="transform:rotate(${-rot / 2}deg)"><img src="${esc(st.photo.url)}" alt="Recuerdo en ${esc(name)}" loading="lazy"></div>` : '<div class="bk-nophoto">Sin foto de este día</div>'}
+        ${st.photo && (st.photo.id || st.photo.url) ? `<div class="bk-polaroid" style="transform:rotate(${-rot / 2}deg)"><img ${st.photo.id ? `data-photo-id="${esc(st.photo.id)}"` : `src="${esc(st.photo.url)}"`} alt="Recuerdo en ${esc(name)}"></div>` : '<div class="bk-nophoto">Sin foto de este día</div>'}
       </div></div>`);
     });
     pages.push(`<div class="bk-page"><div class="bk-end"><img src="assets/iconos/pasaporte.webp" alt=""><div>Fin del ${esc(p.name)}</div><small>${p.count} cafés sellados</small></div></div>`);
@@ -7449,6 +7468,7 @@ else window.addEventListener('load', fmcMejoras2);
     if (book) { try { book.destroy(); } catch (e) {} book = null; }
     host.innerHTML = '';
     const el = document.createElement('div'); el.className = 'bk-root'; el.innerHTML = bookPages(p).join(''); host.appendChild(el);
+    window.hydratePhotos(el);
     try {
       await loadScript(PAGEFLIP_SRC);
       book = new St.PageFlip(el, { width: 320, height: 460, size: 'stretch', minWidth: 240, maxWidth: 460, minHeight: 340, maxHeight: 660, showCover: true, usePortrait: true, mobileScrollSupport: false, maxShadowOpacity: 0.45, flippingTime: 700 });

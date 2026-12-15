@@ -155,6 +155,9 @@
     .admin-current button { margin-top:8px; padding:8px 12px; border-radius:10px; border:1.5px solid var(--espresso); background:transparent; color:var(--espresso); font:inherit; font-weight:800; cursor:pointer; margin-right:6px; }
     .admin-actions .primary-notice { background:var(--espresso); border-color:var(--espresso); color:var(--cream); }
     .announce-sheet .checkin-btn { background:var(--espresso); color:var(--cream); }
+    .news-toggle { display:flex; gap:10px; align-items:flex-start; cursor:pointer; color:var(--dark); }
+    .news-toggle input { margin-top:3px; width:18px; height:18px; accent-color:var(--espresso); flex-shrink:0; }
+    .news-toggle small { color:var(--espresso); }
     .email-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px dotted rgba(var(--esp-rgb),.25); }
     .email-row:last-child { border-bottom:0; }
     .announce-sheet { text-align:center; }
@@ -2877,7 +2880,7 @@
         <div class="admin-current" id="notice-current"></div>
       </div>
       <div class="admin-pane" id="admin-pane-emails" hidden>
-        <p class="admin-help">Copia los correos y pégalos en <b>CCO</b> (copia oculta) en Gmail para que nadie vea los de los demás.</p>
+        <p class="admin-help">Solo aparecen quienes activaron <b>«Recibir novedades por correo»</b> en Configuraciones. Copia los correos y pégalos en <b>CCO</b> (copia oculta) en Gmail.</p>
         <div id="emails-box" class="admin-current">Cargando…</div>
       </div>
       <div class="admin-pane" id="admin-pane-users">
@@ -3090,6 +3093,9 @@
           <input type="checkbox" id="passport-mode-toggle" onchange="togglePassportMode(this.checked)">
           <span class="settings-slider"></span>
         </label>
+      </div>
+      <div class="settings-card" id="settings-news-card" style="margin-top:10px;display:block;">
+        <label class="news-toggle"><input type="checkbox" id="news-optin" onchange="toggleNewsletter(this.checked)"><span><b>Recibir novedades por correo</b><br><small>Te avisamos de temporadas nuevas, medallas y cafés. Puedes quitarlo cuando quieras.</small></span></label>
       </div>
       <div class="settings-card" id="settings-theme-card" style="margin-top:10px;display:block;">
         <div class="settings-title">Tema</div>
@@ -4213,6 +4219,15 @@
     // ══════════════════════════════════════════════════
 
     // ── Avisos dentro de la app y lista de correos (fundador) ──
+    window.newsletterApi = {
+      get: async () => { if (!currentUser) return false; const s = await getDoc(doc(db, 'newsletterSubscriptions', currentUser.uid)); return s.exists() && s.data().consent === true; },
+      set: async on => {
+        if (!currentUser) throw new Error('Inicia sesión');
+        const ref = doc(db, 'newsletterSubscriptions', currentUser.uid);
+        if (on) await setDoc(ref, { userUid: currentUser.uid, email: currentUser.email || '', consent: true, subscribedAt: new Date().toISOString() });
+        else await deleteDoc(ref);
+      }
+    };
     window.announceApi = {
       getCurrent: async () => { const snap = await getDoc(doc(db, 'announcements', 'current')); return snap.exists() ? snap.data() : null; },
       publish: async (title, body) => {
@@ -4817,6 +4832,7 @@
         (STORE_ITEMS.some(x=>x.id===id&&x.category==='stamps') && selectedStampStyle === id);
     }
     function openSettings() {
+      if (window.loadNewsletterState) window.loadNewsletterState();
       closeMainMenu();
       const owner = isOwnerAccount();
       const toggle = document.getElementById('nearest-cafe-toggle');
@@ -7840,11 +7856,19 @@ else window.addEventListener('load', fmcMejoras2);
     try {
       lists = await window.announceApi.emails();
       box.innerHTML = `
-        <div class="email-row"><div><b>Suscritos al boletín</b><br>${lists.subscribed.length} correos (aceptaron recibir correos)</div><button onclick="copyEmails('subscribed')" ${lists.subscribed.length ? '' : 'disabled'}>Copiar</button></div>
-        <div class="email-row"><div><b>Todos los registrados</b><br>${lists.all.length} correos</div><button onclick="copyEmails('all')">Copiar</button></div>
+        <div class="email-row"><div><b>Suscritos a novedades</b><br>${lists.subscribed.length} de ${lists.all.length} usuarios aceptaron recibir correos</div><button onclick="copyEmails('subscribed')" ${lists.subscribed.length ? '' : 'disabled'}>Copiar</button></div>
         <div class="email-row"><div><b>Abrir Gmail</b><br>Nuevo correo; pega los correos en CCO</div><button onclick="window.open('https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent('Novedades de Find My Coffee ☕'), '_blank')">Abrir</button></div>`;
     } catch (e) { console.error(e); box.textContent = 'No se pudo cargar la lista de correos.'; }
   }
+  window.loadNewsletterState = async function(){
+    const cb = document.getElementById('news-optin'); if (!cb || !window.newsletterApi) return;
+    try { cb.checked = await window.newsletterApi.get(); } catch (e) { cb.checked = false; }
+  };
+  window.toggleNewsletter = async function(on){
+    const cb = document.getElementById('news-optin');
+    try { await window.newsletterApi.set(on); showToast(on ? 'Te avisaremos por correo ✉️' : 'Ya no recibirás correos'); }
+    catch (e) { console.error(e); cb.checked = !on; showToast('No se pudo guardar tu preferencia', { error: true }); }
+  };
   window.copyEmails = async function(kind){
     const list = (lists && lists[kind]) || []; if (!list.length) return;
     const text = list.join(', ');

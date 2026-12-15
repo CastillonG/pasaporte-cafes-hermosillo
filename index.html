@@ -119,6 +119,26 @@
     #postcard-view-overlay, #photo-prompt-overlay, #photo-view-overlay { z-index:2600; }
     html.theme-p3 .pc-mini { background:linear-gradient(135deg,#2a170d,#1d100a); }
     html.theme-p3 .postcard { --dark:#3e1f0e; --espresso:#7a3f25; --esp-rgb:122,63,37; --cream:#f5ead8; --card:#fff; }
+
+    /* Usuarios registrados (fundador) */
+    .admin-search { width:100%; box-sizing:border-box; padding:11px 14px; border-radius:12px; border:1.5px solid rgba(var(--esp-rgb),.25); background:var(--card); color:var(--dark); font:inherit; margin:4px 0 12px; }
+    .admin-users-list { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+    .admin-user { min-width:0; display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:14px; background:var(--card); border:1px solid rgba(var(--esp-rgb),.15); }
+    .admin-user-av { width:40px; height:48px; flex-shrink:0; border-radius:8px; overflow:hidden; }
+    .admin-user-av svg { width:100%; height:100%; display:block; }
+    .admin-user-info { flex:1; min-width:0; }
+    .admin-user-name { font-weight:800; color:var(--dark); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .admin-user-meta { font-size:12px; color:var(--espresso); opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .admin-user-tag { font-size:10px; font-weight:800; padding:1px 6px; border-radius:10px; background:rgba(var(--esp-rgb),.14); color:var(--espresso); margin-left:4px; }
+    .admin-remove { flex-shrink:0; padding:8px 12px; border-radius:10px; border:1.5px solid #c0392b; background:transparent; color:#c0392b; font:inherit; font-weight:800; font-size:13px; cursor:pointer; }
+    .admin-remove:disabled { opacity:.4; cursor:default; }
+    .admin-confirm h3 { margin:0 0 8px; color:var(--dark); }
+    .admin-confirm p { color:var(--espresso); font-size:14px; line-height:1.5; margin:0 0 12px; }
+    .admin-confirm ul { margin:0 0 12px; padding-left:18px; color:var(--espresso); font-size:13px; line-height:1.6; }
+    .admin-check { display:flex; gap:8px; align-items:flex-start; font-size:14px; color:var(--dark); margin:0 0 14px; }
+    .admin-actions { display:flex; gap:10px; }
+    .admin-actions button { flex:1; padding:12px; border-radius:12px; font:inherit; font-weight:800; cursor:pointer; border:1.5px solid rgba(var(--esp-rgb),.35); background:transparent; color:var(--dark); }
+    .admin-actions .danger { background:#c0392b; border-color:#c0392b; color:#fff; }
     /* Tema: selector en Configuraciones */
     .theme-choice { display:flex; gap:8px; margin-top:10px; }
     .theme-option { flex:1; display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; border:2px solid rgba(var(--esp-rgb),.18); background:var(--card); color:var(--dark); font:inherit; font-weight:700; cursor:pointer; }
@@ -2563,6 +2583,7 @@
 
   <!-- MAIN MENU -->
   <div class="main-menu" id="main-menu">
+    <button class="main-menu-item" id="menu-item-admin-users" onclick="openAdminUsers()" style="display:none"><span>👥</span> Usuarios registrados</button>
     <button class="main-menu-item" id="menu-item-settings" onclick="openSettings()"><span>⚙️</span> Configuraciones</button>
     <div class="main-menu-separator"></div>
     <button class="main-menu-item" id="menu-item-discounts" onclick="openDiscounts()"><span>🏷️</span> Descuentos</button>
@@ -2807,6 +2828,20 @@
   </div>
   <div class="overlay photo-view-overlay" id="photo-view-overlay" onclick="closePhotoView(event)">
     <img id="photo-view-img" alt="Foto de recuerdo">
+  </div>
+
+  <!-- USUARIOS REGISTRADOS (solo fundador) -->
+  <div class="overlay" id="admin-users-overlay" onclick="closeAdminUsers(event)">
+    <div class="cafe-sheet modal-sheet">
+      <div class="sheet-header"><div><h2>Usuarios registrados</h2><div class="sheet-address" id="admin-users-count" style="margin:5px 0 0;">—</div></div><button class="sheet-close" onclick="closeAdminUsers()">✕</button></div>
+      <input type="search" class="admin-search" id="admin-users-search" placeholder="Buscar por nombre, usuario o correo" oninput="renderAdminUsers()">
+      <div class="admin-users-list" id="admin-users-list"></div>
+    </div>
+  </div>
+  <div class="overlay" id="admin-confirm-overlay" onclick="closeAdminConfirm(event)">
+    <div class="cafe-sheet modal-sheet admin-confirm">
+      <div id="admin-confirm-body"></div>
+    </div>
   </div>
 
   <!-- PASAPORTES CERRADOS -->
@@ -3149,7 +3184,7 @@
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, startAt, endAt, limit, deleteDoc, runTransaction }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL }
+    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
     let app, auth, db, storage, provider, currentUser = null, unsubscribeSnapshot = null, unsubscribeOwnerRequests = null, unsubscribeCafeProfiles = null, unsubscribeFriendRequests = null, unsubscribeFriendships = null;
@@ -3286,6 +3321,10 @@
     async function loadUserData(uid) {
       setSyncDot('syncing');
       try {
+        try {
+          const ban = await getDoc(doc(db, 'bannedUsers', uid));
+          if (ban.exists()) { showToast('Tu cuenta fue dada de baja de Find My Coffee.', { error: true }); await fbSignOut(auth); return; }
+        } catch (e) { /* sin regla para bannedUsers: se ignora */ }
         const ref  = doc(db, 'users', uid);
         const snap = await getDoc(ref);
         if (snap.exists()) {
@@ -4069,6 +4108,57 @@
     }
     window.setupPostcardsSync=setupPostcardsSync;
     // ══════════════════════════════════════════════════
+    // ADMINISTRACIÓN DE USUARIOS (solo cuenta fundadora)
+    // ══════════════════════════════════════════════════
+    window.adminApi = {
+      isAdmin: () => !!currentUser && (currentUser.email || '').toLowerCase() === FOUNDER_EMAIL,
+      listUsers: async () => {
+        if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        const [users, pubs] = await Promise.all([getDocs(collection(db, 'users')), getDocs(collection(db, 'publicProfiles')).catch(() => ({ docs: [] }))]);
+        const pub = {}; pubs.docs.forEach(d => pub[d.id] = d.data());
+        return users.docs.map(d => {
+          const u = d.data(), pp = pub[d.id] || {}, prof = u.profile || {};
+          return {
+            uid: d.id, email: u.email || '', name: u.name || pp.displayName || '',
+            username: prof.username || pp.username || '', avatar: u.selectedAvatar || 'classic',
+            stamps: Object.values(u.visited || {}).filter(v => window.isStamped ? window.isStamped(v) : !!v).length,
+            createdAt: u.createdAt || pp.createdAt || '', isOwner: !!(u.ownerCafe || u.isOwner)
+          };
+        }).sort((a, b) => (a.username || a.name || a.email).localeCompare(b.username || b.name || b.email, 'es'));
+      },
+      // Borra todo lo del usuario en Firestore y Storage. Con block=true no puede volver a entrar.
+      removeUser: async (uid, { block = false } = {}) => {
+        if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        if (uid === currentUser.uid) throw new Error('No puedes borrar tu propia cuenta.');
+        const userRef = doc(db, 'users', uid);
+        const snap = await getDoc(userRef);
+        const data = snap.exists() ? snap.data() : {};
+        const report = { deleted: 0, failed: [] };
+        const del = async (ref, label) => { try { await deleteDoc(ref); report.deleted++; } catch (e) { report.failed.push(label); console.error(label, e); } };
+        const delQuery = async (col, field, op, val) => {
+          try { const q = await getDocs(query(collection(db, col), where(field, op, val))); for (const d of q.docs) await del(d.ref, col); }
+          catch (e) { report.failed.push(col); console.error(col, e); }
+        };
+        // Fotos de recuerdo (rutas guardadas en sus sellos y pasaportes cerrados)
+        const paths = new Set();
+        Object.values(data.visited || {}).forEach(v => v && v.photo && v.photo.path && paths.add(v.photo.path));
+        Object.values(data.closedPassports || {}).forEach(cp => Object.values(cp.stamps || {}).forEach(st => st && st.photo && st.photo.path && paths.add(st.photo.path)));
+        for (const pth of paths) { try { await deleteObject(storageRef(storage, pth)); } catch (e) { if (e.code !== 'storage/object-not-found') { report.failed.push('foto'); console.error(e); } } }
+        await delQuery('friendRequests', 'fromUid', '==', uid);
+        await delQuery('friendRequests', 'toUid', '==', uid);
+        await delQuery('friendships', 'members', 'array-contains', uid);
+        await delQuery('postcards', 'fromUid', '==', uid);
+        await delQuery('postcards', 'toUid', '==', uid);
+        await delQuery('checkinRequests', 'requesterUid', '==', uid);
+        await delQuery('loyaltySurveyUsers', 'userUid', '==', uid);
+        await del(doc(db, 'publicProfiles', uid), 'publicProfiles');
+        if (block) { try { await setDoc(doc(db, 'bannedUsers', uid), { email: data.email || '', name: data.name || '', blockedAt: new Date().toISOString(), blockedBy: currentUser.email }); } catch (e) { report.failed.push('bloqueo'); console.error(e); } }
+        await del(userRef, 'users');
+        return report;
+      }
+    };
+
+    // ══════════════════════════════════════════════════
     // PASAPORTE 3 — cierre de temporada, fotos de recuerdo y postales enviadas
     // ══════════════════════════════════════════════════
     window.p3Api = {
@@ -4304,6 +4394,7 @@
       return !!currentOwnerCafe || !!getOwnerCafeByEmail(window.currentUserEmail || '');
     }
     function updateRoleBasedUI() {
+      { const adm = document.getElementById('menu-item-admin-users'); if (adm) adm.style.display = window.currentUserEmail === FOUNDER_EMAIL ? '' : 'none'; }
       const owner = isOwnerAccount();
       const friendsFab = document.getElementById('friends-fab');
       if (friendsFab) friendsFab.style.display = owner ? 'none' : 'flex';
@@ -7402,5 +7493,90 @@ else window.addEventListener('load', fmcMejoras2);
 })();
 </script>
 
+<script>
+/* ══ USUARIOS REGISTRADOS (solo cuenta fundadora) ══ */
+(function(){
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let users = [], loading = false;
+  const fmt = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('es-MX', { day:'numeric', month:'short', year:'numeric' }); };
+  window.openAdminUsers = async function(){
+    if (!window.adminApi || !window.adminApi.isAdmin()) return;
+    if (typeof closeMainMenu === 'function') closeMainMenu();
+    document.getElementById('admin-users-overlay').classList.add('open');
+    await loadAdminUsers();
+  };
+  window.closeAdminUsers = function(e){ if (!e || e.target === document.getElementById('admin-users-overlay')) document.getElementById('admin-users-overlay').classList.remove('open'); };
+  async function loadAdminUsers(){
+    if (loading) return; loading = true;
+    document.getElementById('admin-users-count').textContent = 'Cargando…';
+    document.getElementById('admin-users-list').innerHTML = '';
+    try { users = await window.adminApi.listUsers(); renderAdminUsers(); }
+    catch (e) {
+      console.error(e);
+      document.getElementById('admin-users-count').textContent = '';
+      document.getElementById('admin-users-list').innerHTML = `<div class="owner-empty">${e && e.code === 'permission-denied' ? 'Firebase no permite leer la lista de usuarios. Falta agregar la regla de administrador en Firestore.' : 'No se pudo cargar la lista de usuarios.'}</div>`;
+    } finally { loading = false; }
+  }
+  window.renderAdminUsers = function(){
+    const q = (document.getElementById('admin-users-search').value || '').trim().toLowerCase();
+    const shown = users.filter(u => !q || [u.name, u.username, u.email].some(x => String(x).toLowerCase().includes(q)));
+    document.getElementById('admin-users-count').textContent = `${users.length} cuentas${q ? ` · ${shown.length} encontradas` : ''}`;
+    document.getElementById('admin-users-list').innerHTML = shown.map(u => {
+      const self = u.email.toLowerCase() === FOUNDER_EMAIL;
+      return `<div class="admin-user">
+        <div class="admin-user-av">${avatarSvg(u.avatar, false, false, { cosmetic: '', pet: '' })}</div>
+        <div class="admin-user-info">
+          <div class="admin-user-name">${esc(u.username ? '@' + u.username : (u.name || 'Sin nombre'))}${self ? '<span class="admin-user-tag">Tú</span>' : ''}${u.isOwner ? '<span class="admin-user-tag">Dueño</span>' : ''}</div>
+          <div class="admin-user-meta">${esc(u.name)}${u.name && u.email ? ' · ' : ''}${esc(u.email)}</div>
+          <div class="admin-user-meta">${u.stamps} sellos${u.createdAt ? ' · desde ' + esc(fmt(u.createdAt)) : ''}</div>
+        </div>
+        <button class="admin-remove" ${self ? 'disabled' : ''} onclick="adminAskRemove('${esc(u.uid)}')">Sacar</button>
+      </div>`;
+    }).join('') || '<div class="owner-empty">Sin resultados.</div>';
+  };
+  let pending = null;
+  const label = u => u.username ? '@' + u.username : (u.name || u.email || 'este usuario');
+  window.adminAskRemove = function(uid){
+    const u = users.find(x => x.uid === uid); if (!u) return;
+    pending = { u, block: false };
+    document.getElementById('admin-confirm-body').innerHTML = `
+      <h3>¿Sacar a ${esc(label(u))}?</h3>
+      <p>${esc(u.name)}${u.email ? ' · ' + esc(u.email) : ''}</p>
+      <p>Se borrará toda su información:</p>
+      <ul><li>Perfil, sellos (${u.stamps}) y pasaportes cerrados</li><li>Fotos de recuerdo</li><li>Amistades y solicitudes</li><li>Postales enviadas y recibidas</li><li>Solicitudes de visita y descuentos</li></ul>
+      <label class="admin-check"><input type="checkbox" id="admin-block-check"> Bloquear su cuenta para que no pueda volver a entrar</label>
+      <div class="admin-actions"><button onclick="closeAdminConfirm()">Cancelar</button><button class="danger" onclick="adminConfirmStep2()">Continuar</button></div>`;
+    document.getElementById('admin-confirm-overlay').classList.add('open');
+  };
+  window.adminConfirmStep2 = function(){
+    if (!pending) return;
+    pending.block = !!document.getElementById('admin-block-check').checked;
+    const u = pending.u;
+    document.getElementById('admin-confirm-body').innerHTML = `
+      <h3>Confirmación final</h3>
+      <p>Vas a borrar definitivamente a <b>${esc(label(u))}</b>${pending.block ? ' y bloquear su cuenta' : ''}. <b>Esto no se puede deshacer.</b></p>
+      <div class="admin-actions"><button onclick="closeAdminConfirm()">No, cancelar</button><button class="danger" id="admin-final-btn" onclick="adminDoRemove()">Sí, borrar definitivamente</button></div>`;
+  };
+  window.closeAdminConfirm = function(e){
+    if (e && e.target !== document.getElementById('admin-confirm-overlay')) return;
+    document.getElementById('admin-confirm-overlay').classList.remove('open'); pending = null;
+  };
+  window.adminDoRemove = async function(){
+    if (!pending) return;
+    const { u, block } = pending;
+    const btn = document.getElementById('admin-final-btn'); btn.disabled = true; btn.textContent = 'Borrando…';
+    try {
+      const r = await window.adminApi.removeUser(u.uid, { block });
+      window.closeAdminConfirm();
+      users = users.filter(x => x.uid !== u.uid); renderAdminUsers();
+      showToast(r.failed.length ? `${label(u)} se sacó, pero no se pudo borrar: ${[...new Set(r.failed)].join(', ')}` : `${label(u)} fue sacado de la app`, r.failed.length ? { error: true } : undefined);
+    } catch (e) {
+      console.error(e);
+      btn.disabled = false; btn.textContent = 'Sí, borrar definitivamente';
+      showToast(e && e.code === 'permission-denied' ? 'Firebase no permitió borrar. Falta la regla de administrador.' : (e.message || 'No se pudo borrar al usuario.'), { error: true });
+    }
+  };
+})();
+</script>
 </body>
 </html>

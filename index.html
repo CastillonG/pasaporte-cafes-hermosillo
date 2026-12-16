@@ -152,6 +152,22 @@
     .admin-actions { display:flex; gap:10px; }
     .admin-actions button { flex:1; padding:12px; border-radius:12px; font:inherit; font-weight:800; cursor:pointer; border:1.5px solid rgba(var(--esp-rgb),.35); background:transparent; color:var(--dark); }
     .admin-actions .danger { background:#c0392b; border-color:#c0392b; color:#fff; }
+
+    /* D'Casa: puntos de venta */
+    .dcasa-pin { width:34px; height:44px; filter:drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+    .dcasa-ad-link { display:block; text-decoration:none; cursor:pointer; }
+    .dcasa-kicker { font-size:12px; font-weight:800; letter-spacing:.04em; color:#8a2d1b; text-transform:uppercase; }
+    .dcasa-note { font-size:13px; color:var(--espresso); margin:-4px 0 10px; }
+    .dcasa-note:empty { display:none; }
+    .dcasa-btn { display:block; text-align:center; padding:13px; border-radius:14px; font-weight:800; text-decoration:none; margin:8px 0; }
+    .dcasa-route { border:2px solid var(--espresso); color:var(--espresso); }
+    .dcasa-wa { background:#25d366; color:#fff; }
+    .dcasa-section { margin:14px 0 6px; }
+    .dcasa-section h3 { margin:0 0 6px; font-size:15px; color:var(--dark); }
+    .dcasa-section p, .dcasa-section small { color:var(--espresso); font-size:13px; line-height:1.5; margin:0; }
+    .dcasa-menu { list-style:none; padding:0; margin:0 0 6px; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .dcasa-menu li { padding:8px 10px; border-radius:10px; background:rgba(70,21,17,.07); color:var(--dark); font-size:13px; font-weight:700; }
+    html.theme-p3 .dcasa-menu li { background:rgba(255,138,31,.08); }
     /* Tema: selector en Configuraciones */
     .theme-choice { display:flex; gap:8px; margin-top:10px; }
     .theme-option { flex:1; display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; border:2px solid rgba(var(--esp-rgb),.18); background:var(--card); color:var(--dark); font:inherit; font-weight:700; cursor:pointer; }
@@ -2481,6 +2497,54 @@
   </style>
 </head>
 <body>
+<script>
+/* ══ D'CASA ANGEL'S BAKERY · puntos de venta de brownies ══ */
+(function(){
+  const DCASA_WA = '526623551121';
+  const DCASA_MENU = ['Brownie con topping', 'Brookie', 'Mazapán', 'Zanahoria', 'Blondie de limón', 'Chocolate relleno'];
+  // Ubicaciones tomadas de Google Maps (dic 2026)
+  const DCASA_POINTS = [
+    { id:'dcolores',  name:'Papelería D’Colores', coords:[29.0661153,-110.9929768], address:'Montecarlo, a un lado de Rafaelo’s Pizzería' },
+    { id:'guava',     name:'Guava Nails',          coords:[29.0658706,-110.9931612], address:'Av. de los Campos Elíseos, Loc. 8, Montecarlo (a la derecha de Rafaelo’s)' },
+    { id:'sierra',    name:'Café Sierra Escondida', coords:[29.0631879,-111.0125762], address:'Priv. Mottola 2, Villa Bonita Residencial' },
+    { id:'papelissima', name:'Papelíssima',        coords:[29.0810946,-111.0281972], address:'Corceles Residencial' },
+    { id:'quickmeat', name:'Quick Meat Carnicería', coords:[29.0811075,-111.0278736], address:'Blvd. Luis Donaldo Colosio 896, Corceles / Casa Grande' },
+    { id:'shinto',    name:'Shinto',               coords:[29.0806971,-111.0269877], address:'Blvd. Luis Donaldo Colosio, Corceles' },
+    { id:'ith',       name:'Instituto Tecnológico de Hermosillo (ITH)', coords:[29.0990283,-110.9976819], address:'Av. Tecnológico 115, Sahuaro', note:'Dentro del campus.' },
+    { id:'unison',    name:'Unison · Medicina',     coords:[29.0809662,-110.9680686], address:'Departamento de Medicina y Ciencias de la Salud, Universidad de Sonora', note:'Dentro del campus de la Universidad de Sonora.' }
+  ];
+  const waLink = msg => `https://wa.me/${DCASA_WA}?text=${encodeURIComponent(msg)}`;
+  window.openDcasaWhatsApp = msg => window.open(waLink(msg), '_blank', 'noopener');
+
+  // Pin de brownie (estilo sticker: contorno grueso café chocolate)
+  const PIN_SVG = `<svg class="dcasa-pin" viewBox="0 0 34 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M17 42 C17 42 3 26 3 16 A14 14 0 0 1 31 16 C31 26 17 42 17 42Z" fill="#8a2d1b" stroke="#3e1f0e" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="8.5" y="9" width="17" height="13" rx="3" fill="#5a2d17" stroke="#3e1f0e" stroke-width="2"/>
+    <path d="M8.5 12.5 C11 11 13 13.5 15.5 12 C18 10.5 20 13.5 25.5 12" fill="none" stroke="#f3d9a4" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="13" cy="17.5" r="1.3" fill="#f3d9a4"/><circle cx="20.5" cy="18" r="1.3" fill="#f3d9a4"/>
+  </svg>`;
+  window.renderDcasaPins = function(map){
+    if (!window.L || !map) return;
+    const icon = L.divIcon({ className:'', html: PIN_SVG, iconSize:[34,44], iconAnchor:[17,43], popupAnchor:[0,-40] });
+    DCASA_POINTS.forEach(p => {
+      L.marker(p.coords, { icon, title: `D’Casa · ${p.name}`, zIndexOffset: 400 }).addTo(map).on('click', () => window.openDcasaPoint(p.id));
+    });
+  };
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  window.openDcasaPoint = function(id){
+    const p = DCASA_POINTS.find(x => x.id === id); if (!p) return;
+    document.getElementById('dcasa-name').textContent = p.name;
+    document.getElementById('dcasa-address').textContent = p.address;
+    document.getElementById('dcasa-note').textContent = p.note || '';
+    document.getElementById('dcasa-route').href = `https://www.google.com/maps/dir/?api=1&destination=${p.coords[0]},${p.coords[1]}`;
+    document.getElementById('dcasa-menu').innerHTML = DCASA_MENU.map(m => `<li>🍫 ${esc(m)}</li>`).join('');
+    document.getElementById('dcasa-wa').href = waLink(`Hola D’Casa 👋 Vi en Find My Coffee que venden brownies en ${p.name}. Quiero hacer un pedido 🍫`);
+    document.getElementById('dcasa-overlay').classList.add('open');
+  };
+  window.closeDcasa = function(e){ if (!e || e.target === document.getElementById('dcasa-overlay')) document.getElementById('dcasa-overlay').classList.remove('open'); };
+})();
+</script>
+
 
   <!-- ══ AUTH SCREEN ══ -->
   <div class="auth-screen" id="auth-screen">
@@ -2616,7 +2680,7 @@
     </div>
     <div id="map"></div>
     <section class="ad-spaces" aria-label="Publicidad">
-      <article class="ad-space ad-space-sponsored"><img src="assets/publicidad-dcasa.webp" width="938" height="222" loading="lazy" decoding="async" alt="Publicidad de D’Casa angel’s bakery"></article>
+      <a class="ad-space ad-space-sponsored dcasa-ad-link" href="#" onclick="openDcasaWhatsApp('Hola D’Casa 👋 Vi su anuncio en Find My Coffee y quiero hacer un pedido de brownies 🍫'); return false;" aria-label="Pedir brownies de D’Casa por WhatsApp"><img src="assets/publicidad-dcasa.webp" width="938" height="222" loading="lazy" decoding="async" alt="Publicidad de D’Casa angel’s bakery"></a>
       <article class="ad-space"><div><div class="ad-space-kicker">Crece con nosotros</div><h3>Haz crecer tu negocio</h3><p>Envíanos por correo la información de tu apertura, producto, descuento o experiencia.</p><div class="ad-contact-email" onclick="copyAdvertisingEmail()" onkeydown="if(event.key==='Enter'||event.key===' ')copyAdvertisingEmail()" role="button" tabindex="0">📋 angelcastillongg@gmail.com</div></div><button onclick="copyAdvertisingEmail()">Copiar correo</button></article>
     </section>
   </div>
@@ -2869,6 +2933,18 @@
   <div class="overlay" id="admin-confirm-overlay" onclick="closeAdminConfirm(event)">
     <div class="cafe-sheet modal-sheet admin-confirm">
       <div id="admin-confirm-body"></div>
+    </div>
+  </div>
+
+  <!-- PUNTO DE VENTA D'CASA -->
+  <div class="overlay" id="dcasa-overlay" onclick="closeDcasa(event)">
+    <div class="cafe-sheet modal-sheet dcasa-sheet">
+      <div class="sheet-header"><div><div class="dcasa-kicker">🍫 Punto de venta D’Casa</div><h2 id="dcasa-name">—</h2><div class="sheet-address" id="dcasa-address" style="margin:5px 0 0;"></div></div><button class="sheet-close" onclick="closeDcasa()">✕</button></div>
+      <div id="dcasa-note" class="dcasa-note"></div>
+      <a class="dcasa-btn dcasa-route" id="dcasa-route" href="#" target="_blank" rel="noopener">🧭 Cómo llegar</a>
+      <div class="dcasa-section"><h3>Menú de sabores</h3><ul class="dcasa-menu" id="dcasa-menu"></ul><small>La disponibilidad cambia según el punto y el día.</small></div>
+      <div class="dcasa-section"><h3>¿Qué es D’Casa?</h3><p>D’Casa Angel’s Bakery es repostería artesanal de Hermosillo: brownies y postres hechos en casa con receta familiar. Misma pasión, nueva imagen.</p></div>
+      <a class="dcasa-btn dcasa-wa" id="dcasa-wa" href="#" target="_blank" rel="noopener">💬 Pedir por WhatsApp · 662 355 1121</a>
     </div>
   </div>
 
@@ -5894,6 +5970,7 @@
       window.renderMapCafeMarkers = renderMapCafeMarkers;
       renderMapCafeMarkers();
 
+      if (window.renderDcasaPins) window.renderDcasaPins(map);
       setTimeout(() => map.invalidateSize(), 250);
 
       if (navigator.geolocation) {

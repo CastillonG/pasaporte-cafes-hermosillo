@@ -188,25 +188,24 @@
     .dcasa-menu li { padding:8px 10px; border-radius:10px; background:rgba(70,21,17,.07); color:var(--dark); font-size:13px; font-weight:700; }
     html.theme-p3 .dcasa-menu li { background:rgba(255,138,31,.08); }
 
-    /* Tutorial */
-    .tutorial-overlay { z-index:2700; }
-    .tutorial-sheet { position:relative; text-align:center; padding-top:22px; }
-    .tutorial-skip { position:absolute; top:14px; right:16px; background:none; border:0; color:var(--espresso); font:inherit; font-weight:700; opacity:.8; cursor:pointer; }
-    .tutorial-art { font-size:58px; line-height:1; margin:6px 0 10px; min-height:62px; display:flex; justify-content:center; align-items:center; gap:6px; }
-    .tutorial-art svg { width:74px; height:90px; }
-    .tutorial-step { font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--espresso); opacity:.75; }
-    .tutorial-sheet h2 { margin:4px 0 10px; color:var(--dark); }
-    .tutorial-text { color:var(--espresso); font-size:15px; line-height:1.55; text-align:left; }
-    .tutorial-text ul { margin:8px 0 0; padding-left:20px; }
-    .tutorial-text li { margin:4px 0; }
-    .tutorial-text b { color:var(--dark); }
-    .tutorial-dots { display:flex; justify-content:center; gap:6px; margin:18px 0 14px; flex-wrap:wrap; }
-    .tutorial-dots span { width:8px; height:8px; border-radius:50%; background:rgba(var(--esp-rgb),.25); }
-    .tutorial-dots span.on { background:var(--espresso); width:20px; border-radius:6px; }
-    .tutorial-actions { display:flex; gap:10px; }
-    .tutorial-actions button { flex:1; padding:13px; border-radius:14px; font:inherit; font-weight:800; cursor:pointer; }
-    .tutorial-back { background:transparent; border:2px solid rgba(var(--esp-rgb),.3); color:var(--dark); }
-    .tutorial-next { background:var(--espresso); border:2px solid var(--espresso); color:var(--cream); }
+    /* Tutorial interactivo */
+    .tour-shade { position:fixed; inset:0; z-index:3000; background:transparent; }
+    .tour-shade.dim { background:rgba(20,10,5,.62); }
+    .tour-hole { position:fixed; z-index:3001; border-radius:14px; pointer-events:none; box-shadow:0 0 0 9999px rgba(20,10,5,.62); transition:all .3s ease; }
+    .tour-hole::after { content:''; position:absolute; inset:-6px; border-radius:18px; border:3px solid #ffb52e; animation:tourPulse 1.4s ease-out infinite; }
+    @keyframes tourPulse { 0% { opacity:1; transform:scale(1); } 100% { opacity:0; transform:scale(1.12); } }
+    .tour-tip { position:fixed; z-index:3002; width:min(340px, calc(100vw - 24px)); background:var(--card); color:var(--dark); border-radius:18px; padding:16px 16px 12px; box-shadow:0 14px 40px rgba(0,0,0,.35); transition:top .3s ease, left .3s ease; }
+    .tour-step { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--espresso); opacity:.75; }
+    .tour-tip h3 { margin:3px 0 6px; font-size:18px; color:var(--dark); }
+    .tour-text { font-size:14px; line-height:1.5; color:var(--espresso); }
+    .tour-text b { color:var(--dark); }
+    .tour-tap { display:inline-block; margin-top:8px; font-size:12px; font-weight:800; color:#b8650f; }
+    .tour-actions { display:flex; align-items:center; gap:8px; margin-top:12px; }
+    .tour-spacer { flex:1; }
+    .tour-actions button { border-radius:12px; font:inherit; font-weight:800; cursor:pointer; padding:9px 14px; }
+    .tour-skip { background:none; border:0; color:var(--espresso); opacity:.8; padding-left:0 !important; }
+    .tour-back { background:transparent; border:2px solid rgba(var(--esp-rgb),.3); color:var(--dark); }
+    .tour-next { background:var(--espresso); border:2px solid var(--espresso); color:var(--cream); }
     /* Tema: selector en Configuraciones */
     .theme-choice { display:flex; gap:8px; margin-top:10px; }
     .theme-option { flex:1; display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; border:2px solid rgba(var(--esp-rgb),.18); background:var(--card); color:var(--dark); font:inherit; font-weight:700; cursor:pointer; }
@@ -3016,19 +3015,18 @@
     </div>
   </div>
 
-  <!-- TUTORIAL -->
-  <div class="overlay tutorial-overlay" id="tutorial-overlay">
-    <div class="cafe-sheet modal-sheet tutorial-sheet" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
-      <button class="tutorial-skip" onclick="closeTutorial()">Saltar</button>
-      <div class="tutorial-art" id="tutorial-art"></div>
-      <div class="tutorial-step" id="tutorial-step"></div>
-      <h2 id="tutorial-title"></h2>
-      <div class="tutorial-text" id="tutorial-text"></div>
-      <div class="tutorial-dots" id="tutorial-dots"></div>
-      <div class="tutorial-actions">
-        <button class="tutorial-back" id="tutorial-back" onclick="tutorialGo(-1)">Atrás</button>
-        <button class="tutorial-next" id="tutorial-next" onclick="tutorialGo(1)">Siguiente</button>
-      </div>
+  <!-- TUTORIAL INTERACTIVO -->
+  <div class="tour-shade" id="tour-shade" hidden></div>
+  <div class="tour-hole" id="tour-hole" hidden></div>
+  <div class="tour-tip" id="tour-tip" hidden onclick="event.stopPropagation()">
+    <div class="tour-step" id="tour-step"></div>
+    <h3 id="tour-title"></h3>
+    <div class="tour-text" id="tour-text"></div>
+    <div class="tour-actions">
+      <button class="tour-skip" onclick="closeTutorial()">Salir</button>
+      <span class="tour-spacer"></span>
+      <button class="tour-back" id="tour-back" onclick="tutorialGo(-1)">Atrás</button>
+      <button class="tour-next" id="tour-next" onclick="tutorialGo(1)">Siguiente</button>
     </div>
   </div>
 
@@ -8005,47 +8003,123 @@ else window.addEventListener('load', fmcMejoras2);
 })();
 </script>
 <script>
-/* ══ TUTORIAL: se muestra una vez a cada cuenta (actuales y nuevas) y se repite desde ☰ → Tutorial ══ */
+/* ══ TUTORIAL INTERACTIVO: recorre la app real señalando qué tocar.
+   Se muestra una vez a cada cuenta y se repite desde ☰ → Tutorial ══ */
 (function(){
-  const TUTORIAL_VERSION = '2026-12';
-  const char = () => (typeof avatarSvg === 'function') ? avatarSvg('glasses_coffee', false, false, { cosmetic:'party_hat_p3', pet:'' }) : '🧑';
+  const TUTORIAL_VERSION = '2026-12-tour';
+  const $ = sel => document.querySelector(sel);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const mapTab = () => document.querySelector('#regular-nav-tabs .nav-tab');
+  const profileTab = () => document.querySelectorAll('#regular-nav-tabs .nav-tab')[1];
+  const goMap = () => { closeOverlay && closeOverlay(); closeMainMenu && closeMainMenu(); if (mapTab()) openMapFromNav(mapTab()); };
+  const goProfile = () => { closeOverlay && closeOverlay(); closeMainMenu && closeMainMenu(); if (profileTab()) switchPage('passport', profileTab()); };
+  const openMenu = () => { const m = $('#main-menu'); if (m && !m.classList.contains('open')) m.classList.add('open'); };
+  let demoCafe = null;
+  const openDemoCafe = async () => {
+    goMap();
+    const list = (typeof visibleCafes === 'function' ? visibleCafes() : cafes) || [];
+    demoCafe = list.find(c => !/Ágape/i.test(c.name)) || list[0];
+    if (demoCafe) window.openCafeSheet(encodeURIComponent(demoCafe.name));
+    await wait(450);
+  };
+  const visiblePin = cls => {
+    const mapR = $('#map') && $('#map').getBoundingClientRect(); if (!mapR) return null;
+    return [...document.querySelectorAll('.leaflet-marker-icon')].find(el => {
+      if (cls && !el.querySelector(cls)) return false;
+      if (!cls && el.querySelector('.dcasa-pin')) return false;
+      const r = el.getBoundingClientRect();
+      return r.top > mapR.top + 30 && r.bottom < mapR.bottom - 10 && r.left > mapR.left + 40 && r.right < mapR.right - 40;
+    }) || null;
+  };
+  const TAP = t => `<span class="tour-tap">👆 ${t}</span>`;
   const STEPS = [
-    { art:'☕🗺️', title:'¡Bienvenido a Find My Coffee!', text:'Descubre las cafeterías de Hermosillo, séllalas en tu pasaporte, colecciona recompensas y recomiéndalas a tus amigos. Te enseñamos lo básico en un minuto.' },
-    { art:'🗺️', title:'El mapa', text:'<ul><li><b>Muévelo</b> arrastrando con el dedo y <b>acerca o aleja</b> pellizcando (o con + y −).</li><li>📍 <b>Rojo</b>: café que aún no visitas. ✅ <b>Verde</b>: ya lo sellaste.</li><li>🍫 Los pines de brownie son puntos de venta de D’Casa.</li><li>El botón 📍 de la esquina centra el mapa en ti.</li></ul>' },
-    { art:'🧭', title:'El café más cercano', text:'Al abrir la app te sugerimos el café que tienes <b>más cerca</b>, para que decidas rápido a dónde ir.<br><br>¿No lo quieres? Desactívalo en <b>☰ → Configuraciones → Café más cercano</b>.' },
-    { art:'🔎', title:'Los cafés', text:'Toca un pin o escribe su nombre en el buscador. En la ficha de cada café ves:<ul><li>Dirección y botón para buscarlo en Google</li><li>Horario y si está abierto ahora</li><li>Menú y lo que lo hace especial</li></ul>' },
-    { art:'🎟️', title:'Cómo llenar tu pasaporte', text:'Cuando estés en un café, abre su ficha y toca <b>Registrar visita</b> para sellarlo. Ganas un sello y, si quieres, guardas una <b>📷 foto de recuerdo</b> de ese día.<br><br>Puedes cambiar el estilo y la animación de tus sellos en <b>Mi Perfil → ✨ Efectos</b>.' },
-    { art:'📊', title:'Tu pasaporte y tus números', text:'En <b>Mi Perfil</b> ves cuántos cafés llevas, tu progreso, tu ruta cafetera, tus medallas y tus CoffeePoints.<br><br>Cada temporada el pasaporte se cierra y guardamos tus sellos y fotos en <b>📕 Pasaportes cerrados</b>, para hojearlos como un pasaporte de verdad.' },
-    { art:'CHAR', title:'Tu perfil a tu estilo', text:'Toca tu personaje en <b>Mi Perfil</b> para cambiarlo y ponerle <b>cosméticos</b> y <b>mascota</b>. También eliges fondo del pasaporte y estilo de sello.<br><br>¿Prefieres modo oscuro? Elige el tema <b>Pasaporte 3</b> en <b>☰ → Configuraciones → Tema</b>.' },
-    { art:'👥', title:'Amigos', text:'Toca el botón <b>👥</b> y busca a tus amigos por su nombre o correo para mandarles solicitud. Cuando acepten, puedes ver su perfil, sus sellos y mandarles postales.' },
-    { art:'✉️', title:'Postales', text:'¿Te encantó un café? Desde su ficha toca <b>Mandar postal a un amigo</b> y califica sabor, ambiente y precio.<ul><li>Tienes <b>1 postal al día</b> y cada una te da <b>CoffeePoints</b>.</li><li>Las que recibes y las que mandas están en <b>☰ → Mis postales</b>.</li></ul>' },
-    { art:'🛍️', title:'La tienda', text:'En <b>☰ → Tienda</b> canjeas tus CoffeePoints por cosméticos, sellos, fondos y mascotas. Hay cosméticos inspirados en los cafés de la app.<br><br>🎁 <b>Tienes regalos esperándote</b>: Gorro Navideño, Gorrito Pasaporte 3, Broche de Grano y Gorra Ágape. ¡Equípalos gratis!' },
-    { art:'🎉', title:'¡Listo!', text:'Ya sabes todo lo necesario. Si quieres volver a ver este tutorial, está en <b>☰ → Tutorial</b>.<br><br>¡Disfruta tu café! ☕' }
+    { title:'¡Bienvenido a Find My Coffee! ☕', text:'Te enseño la app en un recorrido rápido. Te iré señalando <b>qué tocar</b> en cada pantalla.', before: goMap },
+    { target:'#map', title:'El mapa', text:'<b>Arrástralo</b> con el dedo para moverte y <b>pellizca</b> (o usa + y −) para acercar o alejar.', before: goMap },
+    { target:() => visiblePin(), title:'Pines de cafés', text:'📍 <b>Rojo</b>: café que aún no visitas.<br>✅ <b>Verde</b>: ya lo sellaste.', tap:'Toca un pin para ver ese café' },
+    { target:() => visiblePin('.dcasa-pin'), title:'Puntos de venta D’Casa', text:'Los pines de 🍫 brownie son lugares donde venden los brownies de D’Casa. Al tocarlos ves sabores, cómo llegar y su WhatsApp.', skipIfMissing:true },
+    { target:'#locate-btn', title:'Tu ubicación', text:'Centra el mapa donde estás para ver qué cafés tienes cerca.', tap:'Toca aquí', skipIfMissing:true },
+    { target:'.searchbar', title:'Buscar un café', text:'Escribe el nombre de un café y elígelo de la lista para ir directo a él.' },
+    { target:'#nearest-cafe-banner.show', title:'El café más cercano', text:'Aquí te sugerimos el café que tienes <b>más cerca</b>.<br>Si no lo quieres, se desactiva en <b>☰ → Configuraciones</b>.', skipIfMissing:true },
+    { target:'#overlay .cafe-sheet', title:'La ficha del café', text:'Al tocar un café se abre su ficha: dirección, horario, si está abierto, menú y botón para buscarlo en Google.', before: openDemoCafe, pad:4 },
+    { target:'#checkin-btn', title:'Llena tu pasaporte', text:'Cuando estés en el café toca <b>Registrar visita</b> para ganar su sello. Después puedes guardar una <b>📷 foto de recuerdo</b>.', tap:'Toca aquí cuando estés en el café', before: async () => { if (!$('#overlay.open')) await openDemoCafe(); } },
+    { target:'#postcard-open-btn', title:'Mandar una postal', text:'¿Te gustó? Recomiéndalo a un amigo con una postal: calificas sabor, ambiente y precio. Tienes <b>1 al día</b> y cada una te da <b>CoffeePoints</b>.', tap:'Toca aquí para mandar una postal', skipIfMissing:true },
+    { target:'#friends-fab', title:'Amigos', text:'Busca a tus amigos por nombre o correo, mándales solicitud y mira sus perfiles y sellos.', tap:'Toca aquí', before: () => { closeOverlay && closeOverlay(); } },
+    { target:() => profileTab(), title:'Mi Perfil', text:'Aquí está tu pasaporte con tus sellos, tus números y tu personaje.', tap:'Toca aquí', before: goMap },
+    { target:'#coffeepoints-card', title:'Tus CoffeePoints', text:'Los ganas mandando postales y los canjeas en la tienda.', before: goProfile, skipIfMissing:true },
+    { target:'.passport-cover', title:'Tus números', text:'Cuántos cafés llevas, tu progreso y tu ruta cafetera.', before: goProfile },
+    { target:'#passport-character', title:'Tu personaje', text:'Cámbialo y ponle <b>cosméticos</b> y <b>mascota</b>. ¡Tienes <b>regalos gratis</b> para equipar!', tap:'Toca tu personaje', before: goProfile },
+    { target:'.passport-effects-btn', title:'Efectos del sello', text:'Elige el estilo y la animación de tus sellos.', tap:'Toca aquí', before: goProfile, skipIfMissing:true },
+    { target:'#closed-passports-btn', title:'Pasaportes cerrados', text:'Cada temporada guardamos tus sellos y fotos aquí, para hojearlos como un pasaporte de verdad.', before: goProfile, skipIfMissing:true, visibleOnly:true },
+    { target:'#menu-toggle', title:'El menú', text:'Desde aquí llegas a la tienda, tus postales, configuraciones y más.', tap:'Toca aquí', before: () => { closeMainMenu && closeMainMenu(); } },
+    { target:'#menu-item-store', title:'La tienda', text:'Canjea CoffeePoints por cosméticos, sellos, fondos y mascotas. Hay cosméticos inspirados en los cafés de la app.', before: openMenu },
+    { target:'#menu-item-postcards', title:'Mis postales', text:'Las postales que te mandan tus amigos, tus álbumes y las que tú enviaste.', before: openMenu },
+    { target:'#menu-item-settings', title:'Configuraciones', text:'Activa o desactiva el <b>café más cercano</b>, elige el tema <b>Pasaporte 3</b> (modo oscuro) y si quieres recibir novedades por correo.', before: openMenu },
+    { target:'#menu-item-tutorial', title:'¡Listo! 🎉', text:'Si quieres repetir este recorrido, lo encuentras aquí en <b>❓ Tutorial</b>. ¡Disfruta tu café!', before: openMenu }
   ];
-  let i = 0;
-  function render(){
-    const st = STEPS[i];
-    document.getElementById('tutorial-art').innerHTML = st.art === 'CHAR' ? char() : st.art;
-    document.getElementById('tutorial-step').textContent = `Paso ${i + 1} de ${STEPS.length}`;
-    document.getElementById('tutorial-title').textContent = st.title;
-    document.getElementById('tutorial-text').innerHTML = st.text;
-    document.getElementById('tutorial-dots').innerHTML = STEPS.map((_, k) => `<span class="${k === i ? 'on' : ''}"></span>`).join('');
-    document.getElementById('tutorial-back').style.visibility = i === 0 ? 'hidden' : 'visible';
-    document.getElementById('tutorial-next').textContent = i === STEPS.length - 1 ? '¡Empezar!' : 'Siguiente';
+  let i = 0, active = false, curEl = null;
+  const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
+  function resolve(st){
+    let el = typeof st.target === 'function' ? st.target() : (st.target ? $(st.target) : null);
+    if (el && st.visibleOnly && el.offsetParent === null) el = null;
+    return el;
   }
-  window.openTutorial = function(){ i = 0; render(); document.getElementById('tutorial-overlay').classList.add('open'); };
-  window.tutorialGo = function(d){ if (i + d >= STEPS.length) return window.closeTutorial(); i = Math.max(0, i + d); render(); };
+  function place(){
+    if (!active) return;
+    const tip = $('#tour-tip'), hole = $('#tour-hole'), shade = $('#tour-shade');
+    const vw = innerWidth, vh = innerHeight;
+    if (!curEl) {
+      hole.hidden = true; shade.classList.add('dim');
+      tip.style.left = Math.max(12, (vw - tip.offsetWidth) / 2) + 'px';
+      tip.style.top = Math.max(12, (vh - tip.offsetHeight) / 2) + 'px';
+      return;
+    }
+    shade.classList.remove('dim'); hole.hidden = false;
+    const r = curEl.getBoundingClientRect(), pad = STEPS[i].pad ?? 6;
+    const top = Math.max(4, r.top - pad), left = Math.max(4, r.left - pad);
+    const w = Math.min(vw - left - 4, r.width + pad * 2), h = Math.min(vh - top - 4, r.height + pad * 2);
+    Object.assign(hole.style, { top: top + 'px', left: left + 'px', width: w + 'px', height: h + 'px' });
+    const th = tip.offsetHeight, tw = tip.offsetWidth;
+    let tTop = top + h + 12;
+    if (tTop + th > vh - 8) tTop = top - th - 12;          // arriba si no cabe abajo
+    if (tTop < 8) tTop = Math.max(8, vh - th - 12);         // objetivo muy alto: al fondo
+    let tLeft = Math.min(Math.max(12, left + w / 2 - tw / 2), vw - tw - 12);
+    tip.style.top = tTop + 'px'; tip.style.left = tLeft + 'px';
+  }
+  async function render(dir = 1){
+    const st = STEPS[i];
+    if (st.before) { try { await st.before(); } catch (e) { console.warn(e); } await wait(250); }
+    let el = resolve(st);
+    if (!el && st.skipIfMissing) { const n = i + dir; if (n >= 0 && n < STEPS.length) { i = n; return render(dir); } }
+    if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(380); el = resolve(st) || el; }
+    curEl = el;
+    $('#tour-step').textContent = `Paso ${i + 1} de ${STEPS.length}`;
+    $('#tour-title').textContent = st.title;
+    $('#tour-text').innerHTML = st.text + (st.tap && el ? '<br>' + TAP(st.tap) : '');
+    $('#tour-back').style.visibility = i === 0 ? 'hidden' : 'visible';
+    $('#tour-next').textContent = i === STEPS.length - 1 ? '¡Empezar!' : 'Siguiente';
+    show('tour-tip', true); show('tour-shade', true);
+    requestAnimationFrame(place);
+  }
+  window.openTutorial = function(){
+    if (typeof closeMainMenu === 'function') closeMainMenu();
+    i = 0; active = true; render(1);
+  };
+  window.tutorialGo = function(d){ if (i + d >= STEPS.length) return window.closeTutorial(); i = Math.max(0, i + d); render(d); };
   window.closeTutorial = function(){
-    document.getElementById('tutorial-overlay').classList.remove('open');
+    active = false; curEl = null;
+    ['tour-tip','tour-hole','tour-shade'].forEach(id => show(id, false));
+    if (typeof closeMainMenu === 'function') closeMainMenu();
+    goMap();
     try { localStorage.setItem('fmcTutorialSeen', TUTORIAL_VERSION); } catch (e) {}
     if (window.tutorialApi) window.tutorialApi.markSeen(TUTORIAL_VERSION);
   };
-  // Se llama al cargar los datos del usuario: lo ve una vez por cuenta (y por versión del tutorial)
+  addEventListener('resize', place); addEventListener('scroll', place, true);
+  // Una vez por cuenta (y por versión del tutorial)
   window.maybeShowTutorial = function(seenRemote){
     let seenLocal = ''; try { seenLocal = localStorage.getItem('fmcTutorialSeen') || ''; } catch (e) {}
     if (seenRemote === TUTORIAL_VERSION || seenLocal === TUTORIAL_VERSION) return false;
     if (typeof isOwnerAccount === 'function' && isOwnerAccount()) return false;
-    setTimeout(window.openTutorial, 700);
+    setTimeout(window.openTutorial, 1200);
     return true;
   };
 })();

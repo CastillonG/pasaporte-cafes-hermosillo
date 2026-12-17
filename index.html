@@ -2344,6 +2344,25 @@
     .pet-option { border:2px solid rgba(var(--esp-rgb),.16); background:var(--card); border-radius:16px; padding:12px; cursor:pointer; font:700 12px 'DM Sans',sans-serif; color:var(--espresso); }
     .pet-option.selected { border-color:var(--stamp-gold); background:#fff9df; }
     .pet-option.locked { opacity:.58; cursor:not-allowed; }
+    .pet-option.locked, .cosmetic-option.locked, .background-option.locked { cursor:pointer; }
+    .background-option.locked .background-preview { filter:grayscale(.6); opacity:.7; }
+    #item-preview-overlay { z-index:2700; align-items:center; justify-content:center; display:flex; }
+    .ip-card { background:var(--cream,#fffaf3); width:min(340px,90vw); border-radius:22px; padding:18px; box-shadow:0 18px 50px rgba(40,20,5,.35); text-align:center; transform:scale(.94); transition:transform .2s; }
+    #item-preview-overlay.open .ip-card { transform:scale(1); }
+    .ip-tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#8a5a2b; background:#f3e3cf; border-radius:99px; padding:4px 10px; margin-bottom:10px; }
+    .ip-stage { position:relative; height:200px; border-radius:16px; background:linear-gradient(145deg,var(--foam,#f6ead9),var(--warm,#efd9bd)); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .ip-stage > svg { width:150px; height:180px; position:relative; }
+    .ip-stage .nova-dog-svg { width:160px; height:160px; }
+    .ip-stage .fx-preview { width:220px; height:140px; gap:12px; }
+    .ip-stage .fx-preview span { width:52px !important; height:52px !important; }
+    .ip-stage .fx-preview svg { width:100% !important; height:100% !important; }
+    .ip-bg { position:absolute; inset:0; width:100%!important; height:100%!important; margin:0!important; border-radius:0!important; }
+    .ip-title { font-family:var(--font-display,serif); font-size:20px; font-weight:800; margin:14px 0 4px; color:var(--dark,#3b2414); }
+    .ip-desc { font-size:13px; color:#7a6555; line-height:1.4; margin-bottom:6px; }
+    .ip-price { font-size:13px; font-weight:800; color:#8a5a2b; margin-bottom:14px; }
+    .ip-play { margin-top:-4px; margin-bottom:12px; background:none; border:1.5px solid #c9a27a; color:#8a5a2b; border-radius:99px; padding:7px 14px; font-weight:700; font-size:13px; cursor:pointer; }
+    .ip-go { width:100%; border:none; border-radius:14px; padding:13px; background:var(--green,#3f6b4a); color:#fff; font-weight:800; font-size:15px; cursor:pointer; }
+    .ip-close { width:100%; border:none; background:none; color:#7a6555; padding:10px; margin-top:4px; font-weight:700; cursor:pointer; }
     .pet-preview { height:100px; display:flex; align-items:center; justify-content:center; }
     .pet-preview svg { width:104px; height:104px; }
     .store-preview .nova-dog-svg { width:116px; height:116px; }
@@ -3291,6 +3310,7 @@
   </div>
 
   <!-- STORE -->
+  <div class="overlay" id="item-preview-overlay" onclick="closeItemPreview(event)"><div class="ip-card" id="item-preview-card"></div></div>
   <div class="overlay" id="store-overlay" onclick="closeStore(event)">
     <div class="cafe-sheet modal-sheet">
       <div class="sheet-handle"></div>
@@ -4961,7 +4981,43 @@ const STAMP_SVGS = {
       if(window.saveStoreCustomization) await window.saveStoreCustomization();
       renderStampStyleOptions(); renderPassport(); showToast('Sello actualizado ✓');
     }
-    function openStoreForStamp(id){ closeStampAnimationModal(); openStore(); setTimeout(()=>document.getElementById('store-item-'+id)?.scrollIntoView({behavior:'smooth',block:'center'}),250); }
+    function openStoreForStamp(id){ previewLockedItem(id); }
+    function itemPreviewStage(item){
+      const av = selectedAvatar || 'classic';
+      if (item.category === 'cosmetics') return avatarSvg(av, false, false, { cosmetic:item.id, pet:selectedPet });
+      if (item.category === 'pets') return avatarSvg(av, false, false, { cosmetic:equippedCosmetic, pet:item.id });
+      if (item.category === 'backgrounds') {
+        const bg = item.id === 'desert_night' ? '<div class="desert-night-preview ip-bg"></div>' : `<div class="background-preview ${item.id.replace(/_/g,'-')} ip-bg"></div>`;
+        return bg + avatarSvg(av, false, false, { cosmetic:equippedCosmetic, pet:selectedPet });
+      }
+      if (item.category === 'stamps') return stampImg(item.id, 150);
+      if (item.category === 'animations') return fxPreview(item.id);
+      return storePreview(item);
+    }
+    function previewLockedItem(id){
+      const item = STORE_ITEMS.find(x=>x.id===id); if(!item) return;
+      const cat = STORE_CATEGORIES.find(c=>c.id===item.category);
+      const anim = item.category==='animations' && FX_ANIMS[item.id];
+      document.getElementById('item-preview-card').innerHTML = `
+        <span class="ip-tag">👀 Vista previa${cat?' · '+cat.name:''}</span>
+        <div class="ip-stage">${itemPreviewStage(item)}</div>
+        <div class="ip-title">${item.name}</div>
+        <div class="ip-desc">${item.desc||''}</div>
+        ${anim?`<button class="ip-play" onclick="playFxAnimation('${item.id}','Vista previa')">▶ Ver animación completa</button>`:''}
+        <div class="ip-price">${storePoints(item)} ☕ CoffeePoints · tienes ${coffeePoints}</div>
+        <button class="ip-go" onclick="goToStoreItem('${item.id}')">🛒 Ver en la tienda</button>
+        <button class="ip-close" onclick="closeItemPreview()">Cerrar</button>`;
+      document.getElementById('item-preview-overlay').classList.add('open');
+    }
+    function closeItemPreview(e){ const o=document.getElementById('item-preview-overlay'); if(!e||e.target===o) o.classList.remove('open'); }
+    function goToStoreItem(id){
+      closeItemPreview();
+      ['avatar-overlay','stamp-animation-overlay','background-overlay','stamp-style-overlay'].forEach(x=>document.getElementById(x)?.classList.remove('open'));
+      const item = STORE_ITEMS.find(x=>x.id===id); if(item) activeStoreCategory=item.category;
+      openStore();
+      setTimeout(()=>{ const el=document.getElementById('store-item-'+id); if(!el) return; el.scrollIntoView({behavior:'smooth',block:'center'}); el.animate([{boxShadow:'0 0 0 0 rgba(201,162,39,0)'},{boxShadow:'0 0 0 5px rgba(201,162,39,.7)'},{boxShadow:'0 0 0 0 rgba(201,162,39,0)'}],{duration:1400,iterations:2}); },300);
+    }
+    window.previewLockedItem=previewLockedItem; window.closeItemPreview=closeItemPreview; window.goToStoreItem=goToStoreItem;
     window.openEffectsTab=openEffectsTab; window.selectStampStyle=selectStampStyle; window.openStoreForStamp=openStoreForStamp;
 
     function openStampAnimationModal() {
@@ -5349,11 +5405,11 @@ const STAMP_SVGS = {
       const grid = document.getElementById('background-grid');
       if (!grid) return;
       const premiumBackgroundIds = new Set(STORE_ITEMS.filter(i => i.category === 'backgrounds').map(i => i.id));
-      grid.innerHTML = PASSPORT_BACKGROUNDS.filter(bg => !premiumBackgroundIds.has(bg.id) || ownsItem(bg.id)).map(bg => `
-        <button class="background-option ${selectedPassportBackground === bg.id ? 'selected' : ''}" onclick="selectPassportBackground('${bg.id}')">
+      grid.innerHTML = PASSPORT_BACKGROUNDS.map(bg => { const locked = premiumBackgroundIds.has(bg.id) && !ownsItem(bg.id); return `
+        <button class="background-option ${selectedPassportBackground === bg.id ? 'selected' : ''} ${locked?'locked':''}" onclick="${locked?`previewLockedItem('${bg.id}')`:`selectPassportBackground('${bg.id}')`}">
           <div class="background-preview ${bg.preview}"></div>
-          ${bg.name}
-        </button>`).join('');
+          ${bg.name}${locked?' · 🔒 Tienda':''}
+        </button>`; }).join('');
     }
 
     function openBackgroundModal() {
@@ -5447,7 +5503,7 @@ const STAMP_SVGS = {
       const opt=(i)=>`<button class="cosmetic-option ${equippedCosmetic===i.id?'selected':''}" onclick="selectCosmetic('${i.id}')"><div class="cosmetic-preview">${avatarSvg('classic',false,false,{cosmetic:i.id,pet:''})}</div>${i.name}${i.gift?'<small>🎁 Regalo</small>':''}</button>`;
       grid.innerHTML=`<button class="cosmetic-option ${equippedCosmetic===''?'selected':''}" onclick="selectCosmetic('')"><div class="cosmetic-preview" style="font-size:34px;opacity:.5;">—</div>Sin cosmético</button>`
         + mine.map(opt).join('')
-        + locked.map(i=>`<button class="cosmetic-option reward-locked locked" onclick="closeAvatarModal&&closeAvatarModal(); openStore&&openStore()"><div class="cosmetic-preview">${avatarSvg('classic',false,false,{cosmetic:i.id,pet:''})}</div>${i.name}<small>En la tienda · ${storePoints(i)} ☕</small></button>`).join('');
+        + locked.map(i=>`<button class="cosmetic-option reward-locked locked" onclick="previewLockedItem('${i.id}')"><div class="cosmetic-preview">${avatarSvg('classic',false,false,{cosmetic:i.id,pet:''})}</div>${i.name}<small>En la tienda · ${storePoints(i)} ☕</small></button>`).join('');
     }
     async function selectCosmetic(id) {
       if(id && !ownsItem(id)) return;
@@ -5464,9 +5520,9 @@ const STAMP_SVGS = {
       const heartOwned=ownsItem('heart_head_friend');
       grid.innerHTML=`
         <button class="pet-option ${selectedPet===''?'selected':''}" onclick="selectPet('')"><div class="pet-preview" style="font-size:34px;opacity:.5;">—</div>Sin mascota</button>
-        <button class="pet-option ${selectedPet==='coffee_bean_dog'?'selected':''} ${owned?'':'locked'}" onclick="${owned?"selectPet('coffee_bean_dog')":"openStoreFromPets()"}"><div class="pet-preview">${coffeeBeanDogSvg()}</div>Perro Grano de Café${owned?'':' · Tienda'}</button>
-        <button class="pet-option ${selectedPet==='heart_head_friend'?'selected':''} ${heartOwned?'':'locked'}" onclick="${heartOwned?"selectPet('heart_head_friend')":"openStoreFromPets()"}"><div class="pet-preview">${heartHeadFriendSvg()}</div>Amigo Corazón${heartOwned?'':' · Tienda'}</button>
-        <button class="pet-option ${selectedPet==='nova_dog'?'selected':''} ${ownsItem('nova_dog')?'':'locked'}" onclick="${ownsItem('nova_dog')?"selectPet('nova_dog')":"openStoreFromPets()"}"><div class="pet-preview">${novaDogSvg()}</div>NOVA${ownedStoreItems.nova_dog?'':' · Tienda'}</button>`;
+        <button class="pet-option ${selectedPet==='coffee_bean_dog'?'selected':''} ${owned?'':'locked'}" onclick="${owned?"selectPet('coffee_bean_dog')":"previewLockedItem('coffee_bean_dog')"}"><div class="pet-preview">${coffeeBeanDogSvg()}</div>Perro Grano de Café${owned?'':' · Tienda'}</button>
+        <button class="pet-option ${selectedPet==='heart_head_friend'?'selected':''} ${heartOwned?'':'locked'}" onclick="${heartOwned?"selectPet('heart_head_friend')":"previewLockedItem('heart_head_friend')"}"><div class="pet-preview">${heartHeadFriendSvg()}</div>Amigo Corazón${heartOwned?'':' · Tienda'}</button>
+        <button class="pet-option ${selectedPet==='nova_dog'?'selected':''} ${ownsItem('nova_dog')?'':'locked'}" onclick="${ownsItem('nova_dog')?"selectPet('nova_dog')":"previewLockedItem('nova_dog')"}"><div class="pet-preview">${novaDogSvg()}</div>NOVA${ownsItem('nova_dog')?'':' · Tienda'}</button>`;
     }
     function openEditorTab(tab,btn) {
       document.querySelectorAll('.editor-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active');

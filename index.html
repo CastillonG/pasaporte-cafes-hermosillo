@@ -4726,7 +4726,9 @@ const STAMP_SVGS = {
       snowfall: { mode:'rain', parts:[`<svg viewBox="0 0 40 40"><g stroke="#4f86a8" stroke-width="3" stroke-linecap="round"><path d="M20 3 V37 M5 11 L35 29 M35 11 L5 29"/></g><circle cx="20" cy="20" r="4" fill="#fff" stroke="#3e1f0e" stroke-width="2"/></svg>`] },
     };
     const isGiftItem = id => STORE_ITEMS.some(i => i.id === id && i.gift);
-    const ownsItem = id => !!ownedStoreItems[id] || isGiftItem(id);
+    // Con la corona de fundador puesta, todo lo de la tienda se puede usar gratis (no se compra ni se guarda como propio).
+    const crownUnlocksAll = () => window.currentUserEmail === FOUNDER_EMAIL && selectedFounderCrown;
+    const ownsItem = id => !!ownedStoreItems[id] || isGiftItem(id) || crownUnlocksAll();
     const COSMETIC_LAYERS = {
       perro_ears: `<g stroke="#3e1f0e" stroke-width="2.2" stroke-linejoin="round"><path d="M30 27 Q15 27 16 47 Q19 56 27 50 Q30 40 32 31 Z" fill="#8a5a3b"/><path d="M56 27 Q71 27 70 47 Q67 56 59 50 Q56 40 54 31 Z" fill="#8a5a3b"/><path d="M22 36 Q21 44 24 48" fill="none" stroke="#c79a72" stroke-width="2" stroke-linecap="round"/><path d="M64 36 Q65 44 62 48" fill="none" stroke="#c79a72" stroke-width="2" stroke-linecap="round"/></g>`,
       rock_glasses: `<g stroke="#3e1f0e" stroke-width="2" stroke-linejoin="round"><polygon points="35.0,33.0 37.5,38.5 43.6,39.2 39.1,43.3 40.3,49.3 35.0,46.3 29.7,49.3 30.9,43.3 26.4,39.2 32.5,38.5" fill="#e8a91c"/><polygon points="51.0,33.0 53.5,38.5 59.6,39.2 55.1,43.3 56.3,49.3 51.0,46.3 45.7,49.3 46.9,43.3 42.4,39.2 48.5,38.5" fill="#e8a91c"/><path d="M42.5 41 h1.5" stroke-width="2.5"/><circle cx="35" cy="42.5" r="3" fill="#2a1609" stroke="none"/><circle cx="51" cy="42.5" r="3" fill="#2a1609" stroke="none"/></g>`,
@@ -5214,7 +5216,7 @@ const STAMP_SVGS = {
         return `<section class="store-section" id="store-section-${category.id}"><h3 class="store-section-title">${category.id==='cosmetics'?'🧢':category.id==='backgrounds'?'🌵':category.id==='stamps'?'☕':category.id==='animations'?'✨':'🐾'} ${category.name}</h3><div class="store-grid">${items.map(item=>{
           const owned=ownsItem(item.id), equipped=isStoreItemEquipped(item.id);
           const pts=storePoints(item), short=!owned&&coffeePoints<pts;
-          const label=equipped?'Equipado':item.gift?'🎁 Regalo · Equipar':owned?'Equipar':`<span class="store-price-pts">Canjear · ${pts} ☕</span>`;
+          const label=equipped?'Equipado':item.gift?'🎁 Regalo · Equipar':(!ownedStoreItems[item.id]&&crownUnlocksAll())?'👑 Equipar gratis':owned?'Equipar':`<span class="store-price-pts">Canjear · ${pts} ☕</span>`;
           return `<div class="store-card" id="store-item-${item.id}"><div class="store-preview">${storePreview(item)}</div><div class="store-title">${item.name}</div><div class="store-desc">${item.desc}</div><button class="store-buy ${equipped?'equipped':owned?'owned':short?'points-short':''}" onclick="buyOrEquipStoreItem('${item.id}')">${label}</button></div>`;
         }).join('')}</div></section>`;
       }).join('') + storePacksHtml();
@@ -5458,13 +5460,13 @@ const STAMP_SVGS = {
 
     function renderPetGrid() {
       const grid=document.getElementById('pet-grid'); if(!grid) return;
-      const owned=!!ownedStoreItems.coffee_bean_dog;
-      const heartOwned=!!ownedStoreItems.heart_head_friend;
+      const owned=ownsItem('coffee_bean_dog');
+      const heartOwned=ownsItem('heart_head_friend');
       grid.innerHTML=`
         <button class="pet-option ${selectedPet===''?'selected':''}" onclick="selectPet('')"><div class="pet-preview" style="font-size:34px;opacity:.5;">—</div>Sin mascota</button>
         <button class="pet-option ${selectedPet==='coffee_bean_dog'?'selected':''} ${owned?'':'locked'}" onclick="${owned?"selectPet('coffee_bean_dog')":"openStoreFromPets()"}"><div class="pet-preview">${coffeeBeanDogSvg()}</div>Perro Grano de Café${owned?'':' · Tienda'}</button>
         <button class="pet-option ${selectedPet==='heart_head_friend'?'selected':''} ${heartOwned?'':'locked'}" onclick="${heartOwned?"selectPet('heart_head_friend')":"openStoreFromPets()"}"><div class="pet-preview">${heartHeadFriendSvg()}</div>Amigo Corazón${heartOwned?'':' · Tienda'}</button>
-        <button class="pet-option ${selectedPet==='nova_dog'?'selected':''} ${ownedStoreItems.nova_dog?'':'locked'}" onclick="${ownedStoreItems.nova_dog?"selectPet('nova_dog')":"openStoreFromPets()"}"><div class="pet-preview">${novaDogSvg()}</div>NOVA${ownedStoreItems.nova_dog?'':' · Tienda'}</button>`;
+        <button class="pet-option ${selectedPet==='nova_dog'?'selected':''} ${ownsItem('nova_dog')?'':'locked'}" onclick="${ownsItem('nova_dog')?"selectPet('nova_dog')":"openStoreFromPets()"}"><div class="pet-preview">${novaDogSvg()}</div>NOVA${ownedStoreItems.nova_dog?'':' · Tienda'}</button>`;
     }
     function openEditorTab(tab,btn) {
       document.querySelectorAll('.editor-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
@@ -5473,7 +5475,7 @@ const STAMP_SVGS = {
       if(tab==='pets') renderPetGrid();
       if(tab==='cosmetics') renderCosmeticGrid();
     }
-    async function selectPet(id) { if(id && !ownedStoreItems[id]) return; selectedPet=id; if(window.saveStoreCustomization) await window.saveStoreCustomization(); renderPetGrid(); renderPassportCharacter(); showToast(id?'Mascota equipada 🐾':'Mascota retirada'); }
+    async function selectPet(id) { if(id && !ownsItem(id)) return; selectedPet=id; if(window.saveStoreCustomization) await window.saveStoreCustomization(); renderPetGrid(); renderPassportCharacter(); showToast(id?'Mascota equipada 🐾':'Mascota retirada'); }
     function openStoreFromPets(){ closeAvatarModal(); activeStoreCategory='pets'; openStore(); }
     window.openEditorTab=openEditorTab; window.selectPet=selectPet; window.openStoreFromPets=openStoreFromPets;
 
@@ -5510,8 +5512,23 @@ const STAMP_SVGS = {
       if (window.currentUserEmail !== FOUNDER_EMAIL) return;
       selectedFounderCrown = !!enabled;
       if (window.saveFounderCrown) window.saveFounderCrown(selectedFounderCrown);
-      renderPassportCharacter();
-      showToast(selectedFounderCrown ? 'Corona activada 👑' : 'Corona desactivada');
+      if (!selectedFounderCrown) {
+        // Al quitar la corona desaparecen los que no son tuyos
+        const real = id => !id || !!ownedStoreItems[id] || isGiftItem(id);
+        let changed = false;
+        if (!real(equippedCosmetic)) { equippedCosmetic = ''; changed = true; }
+        if (!real(selectedPet)) { selectedPet = ''; changed = true; }
+        if (selectedStampStyle !== 'coffee' && !real(selectedStampStyle)) { selectedStampStyle = 'coffee'; changed = true; }
+        if (STORE_ITEMS.some(i => i.id === selectedPassportBackground) && !real(selectedPassportBackground)) { selectedPassportBackground = 'empty'; if (window.savePassportBackground) window.savePassportBackground('empty'); }
+        if (STORE_ITEMS.some(i => i.id === selectedStampAnimation) && !real(selectedStampAnimation)) { selectedStampAnimation = 'cup_fill'; if (window.saveStampAnimation) window.saveStampAnimation('cup_fill'); }
+        if (changed && window.saveStoreCustomization) window.saveStoreCustomization();
+      }
+      renderPassportCharacter(); renderPassportBackground(); renderPassport();
+      if (typeof renderStore === 'function') renderStore();
+      if (typeof renderCosmeticGrid === 'function') renderCosmeticGrid();
+      if (typeof renderPetGrid === 'function') renderPetGrid();
+      if (typeof renderAccountCharacter === 'function') renderAccountCharacter();
+      showToast(selectedFounderCrown ? 'Corona activada 👑 · toda la tienda desbloqueada' : 'Corona desactivada');
     }
     window.toggleFounderCrown = toggleFounderCrown;
 
@@ -7097,7 +7114,7 @@ function fmcMejoras(){
   const pendingConfirm = {};
   window.buyOrEquipStoreItem = async function(id, skipConfirm){
     const item = STORE_ITEMS.find(i => i.id === id); if (!item) return;
-    const wasOwned = ownsItem(id);
+    const wasOwned = ownsItem(id);  // con corona: se equipa sin cobrar
     const pts = storePoints(item);
 
     if (!wasOwned) {

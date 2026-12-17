@@ -2361,6 +2361,15 @@
     .ip-desc { font-size:13px; color:#7a6555; line-height:1.4; margin-bottom:6px; }
     .ip-price { font-size:13px; font-weight:800; color:#8a5a2b; margin-bottom:14px; }
     .ip-play { margin-top:-4px; margin-bottom:12px; background:none; border:1.5px solid #c9a27a; color:#8a5a2b; border-radius:99px; padding:7px 14px; font-weight:700; font-size:13px; cursor:pointer; }
+    .ip-passport { width:230px; padding:12px; border-radius:12px; background:#fffaf0; border:1.5px dashed #d6b48f; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; box-shadow:0 6px 16px rgba(80,45,15,.15); }
+    .ip-slot { aspect-ratio:1; border-radius:50%; border:1.5px dashed #e1c9ad; display:flex; align-items:center; justify-content:center; }
+    .ip-slot img, .ip-slot svg { width:100%; height:100%; object-fit:contain; }
+    .ip-slot.press img, .ip-slot.press svg { animation:ipPress .7s cubic-bezier(.2,1.4,.4,1) both; }
+    @keyframes ipPress { 0%{transform:scale(2.6) rotate(-18deg);opacity:0} 55%{transform:scale(.9) rotate(4deg);opacity:1} 75%{transform:scale(1.06)} 100%{transform:scale(1) rotate(0)} }
+    .ip-stage.thud { animation:ipThud .25s .38s ease-out; }
+    @keyframes ipThud { 0%,100%{transform:none} 40%{transform:translateY(3px) scale(.99)} }
+    .store-preview { cursor:pointer; position:relative; }
+    .store-preview::after { content:'👀 Ver'; position:absolute; right:8px; bottom:8px; font-size:10px; font-weight:800; color:#8a5a2b; background:rgba(255,250,240,.9); border-radius:99px; padding:3px 8px; }
     .ip-go { width:100%; border:none; border-radius:14px; padding:13px; background:var(--green,#3f6b4a); color:#fff; font-weight:800; font-size:15px; cursor:pointer; }
     .ip-close { width:100%; border:none; background:none; color:#7a6555; padding:10px; margin-top:4px; font-weight:700; cursor:pointer; }
     .pet-preview { height:100px; display:flex; align-items:center; justify-content:center; }
@@ -4990,12 +4999,19 @@ const STAMP_SVGS = {
         const bg = item.id === 'desert_night' ? '<div class="desert-night-preview ip-bg"></div>' : `<div class="background-preview ${item.id.replace(/_/g,'-')} ip-bg"></div>`;
         return bg + avatarSvg(av, false, false, { cosmetic:equippedCosmetic, pet:selectedPet });
       }
-      if (item.category === 'stamps') return stampImg(item.id, 150);
+      if (item.category === 'stamps') { const st=stampImg(item.id,64).replace(' loading="lazy"',''); return `<div class="ip-passport">${Array.from({length:6},(_,i)=>`<div class="ip-slot ${i===4?'press':''}">${i<5?st:''}</div>`).join('')}</div>`; }
       if (item.category === 'animations') return fxPreview(item.id);
       return storePreview(item);
     }
-    function previewLockedItem(id){
+    function replayStampDemo(){
+      const slot=document.querySelector('#item-preview-card .ip-slot.press'), st=document.querySelector('#item-preview-card .ip-stage');
+      if(!slot) return; slot.classList.remove('press'); st.classList.remove('thud'); void slot.offsetWidth; slot.classList.add('press'); st.classList.add('thud');
+      if(navigator.vibrate) try{navigator.vibrate(30)}catch(e){}
+    }
+    window.replayStampDemo=replayStampDemo;
+    function previewLockedItem(id, fromStore){
       const item = STORE_ITEMS.find(x=>x.id===id); if(!item) return;
+      const owned = ownsItem(id);
       const cat = STORE_CATEGORIES.find(c=>c.id===item.category);
       const anim = item.category==='animations' && FX_ANIMS[item.id];
       document.getElementById('item-preview-card').innerHTML = `
@@ -5003,13 +5019,16 @@ const STAMP_SVGS = {
         <div class="ip-stage">${itemPreviewStage(item)}</div>
         <div class="ip-title">${item.name}</div>
         <div class="ip-desc">${item.desc||''}</div>
-        ${anim?`<button class="ip-play" onclick="playFxAnimation('${item.id}','Vista previa')">▶ Ver animación completa</button>`:''}
-        <div class="ip-price">${storePoints(item)} ☕ CoffeePoints · tienes ${coffeePoints}</div>
-        <button class="ip-go" onclick="goToStoreItem('${item.id}')">🛒 Ver en la tienda</button>
+        ${anim?`<button class="ip-play" onclick="playFxAnimation('${item.id}','Vista previa')">▶ Repetir animación</button>`:''}
+        ${item.category==='stamps'?`<button class="ip-play" onclick="replayStampDemo()">▶ Sellar otra vez</button>`:''}
+        <div class="ip-price">${owned?(item.gift?'🎁 Regalo':'Ya es tuyo'):`${storePoints(item)} ☕ CoffeePoints · tienes ${coffeePoints}`}</div>
+        ${fromStore?`<button class="ip-go" onclick="closeItemPreview();buyOrEquipStoreItem('${item.id}')">${isStoreItemEquipped(item.id)?'Equipado ✓':owned?'Equipar':`Canjear · ${storePoints(item)} ☕`}</button>`:`<button class="ip-go" onclick="goToStoreItem('${item.id}')">🛒 Ver en la tienda</button>`}
         <button class="ip-close" onclick="closeItemPreview()">Cerrar</button>`;
       document.getElementById('item-preview-overlay').classList.add('open');
+      if (anim) setTimeout(()=>playFxAnimation(item.id,'Vista previa'),350);
+      if (item.category==='stamps') setTimeout(()=>document.querySelector('#item-preview-card .ip-stage')?.classList.add('thud'),10);
     }
-    function closeItemPreview(e){ const o=document.getElementById('item-preview-overlay'); if(!e||e.target===o) o.classList.remove('open'); }
+    function closeItemPreview(e){ const o=document.getElementById('item-preview-overlay'); if(!e||e.target===o){ o.classList.remove('open'); document.querySelectorAll('.fx-layer').forEach(x=>x.remove()); } }
     function goToStoreItem(id){
       closeItemPreview();
       ['avatar-overlay','stamp-animation-overlay','background-overlay','stamp-style-overlay'].forEach(x=>document.getElementById(x)?.classList.remove('open'));
@@ -5273,7 +5292,7 @@ const STAMP_SVGS = {
           const owned=ownsItem(item.id), equipped=isStoreItemEquipped(item.id);
           const pts=storePoints(item), short=!owned&&coffeePoints<pts;
           const label=equipped?'Equipado':item.gift?'🎁 Regalo · Equipar':(!ownedStoreItems[item.id]&&crownUnlocksAll())?'👑 Equipar gratis':owned?'Equipar':`<span class="store-price-pts">Canjear · ${pts} ☕</span>`;
-          return `<div class="store-card" id="store-item-${item.id}"><div class="store-preview">${storePreview(item)}</div><div class="store-title">${item.name}</div><div class="store-desc">${item.desc}</div><button class="store-buy ${equipped?'equipped':owned?'owned':short?'points-short':''}" onclick="buyOrEquipStoreItem('${item.id}')">${label}</button></div>`;
+          return `<div class="store-card" id="store-item-${item.id}"><div class="store-preview" onclick="previewLockedItem('${item.id}',true)">${storePreview(item)}</div><div class="store-title">${item.name}</div><div class="store-desc">${item.desc}</div><button class="store-buy ${equipped?'equipped':owned?'owned':short?'points-short':''}" onclick="buyOrEquipStoreItem('${item.id}')">${label}</button></div>`;
         }).join('')}</div></section>`;
       }).join('') + storePacksHtml();
       const bal=document.getElementById('store-balance'); if(bal) bal.innerHTML=`☕ ${coffeePoints} CoffeePoints`;

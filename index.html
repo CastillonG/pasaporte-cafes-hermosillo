@@ -1941,6 +1941,32 @@
     }
     .medal-slot-icon { font-size: clamp(24px, 5vw, 38px); }
     .medals-help { font-size:12px; color:var(--espresso); opacity:.62; text-align:center; margin-top:14px; }
+    .medal-slot.earned { border:none; background:none; cursor:pointer; padding:0; }
+    .medal-slot.earned svg { width:100%; height:100%; display:block; filter:drop-shadow(0 4px 6px rgba(62,31,14,.22)); transition:transform .15s; }
+    .medal-slot.earned:active svg { transform:scale(.94); }
+    .medals-section-title { font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--espresso); opacity:.7; margin:18px 0 8px; }
+    .medal-goal { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:14px; background:rgba(190,186,181,.12); border:1.5px dashed #d2c6b8; margin-bottom:8px; cursor:pointer; text-align:left; width:100%; font:inherit; color:inherit; }
+    .medal-goal svg { width:52px; height:52px; flex:0 0 52px; filter:grayscale(1); opacity:.5; }
+    .medal-goal b { display:block; font-size:14px; color:var(--dark); }
+    .medal-goal small { display:block; font-size:12px; color:var(--espresso); opacity:.75; line-height:1.35; }
+    #medal-detail-overlay { z-index:2750; align-items:center; justify-content:center; display:flex; }
+    .md-card { background:var(--cream,#fffaf3); width:min(330px,88vw); border-radius:22px; padding:20px 18px 14px; text-align:center; box-shadow:0 18px 50px rgba(40,20,5,.35); transform:scale(.9); transition:transform .25s cubic-bezier(.2,1.4,.4,1); }
+    #medal-detail-overlay.open .md-card { transform:scale(1); }
+    .md-art { width:150px; height:150px; margin:6px auto 4px; }
+    .md-art svg { width:100%; height:100%; }
+    .md-art.locked svg { filter:grayscale(1); opacity:.5; }
+    #medal-detail-overlay.celebrate .md-art { animation:mdPop .8s cubic-bezier(.2,1.5,.4,1) both; }
+    @keyframes mdPop { 0%{transform:scale(.2) rotate(-25deg);opacity:0} 70%{transform:scale(1.08) rotate(4deg);opacity:1} 100%{transform:none} }
+    .md-tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#8a5a2b; background:#f3e3cf; border-radius:99px; padding:4px 10px; }
+    .md-name { font-family:var(--font-display,serif); font-size:24px; font-weight:800; color:var(--dark,#3b2414); margin:4px 0; }
+    .md-desc { font-size:13px; color:#7a6555; line-height:1.4; }
+    .md-date { font-size:12px; font-weight:800; color:var(--green,#3f6b4a); margin-top:8px; }
+    .md-btn { width:100%; border:none; border-radius:14px; padding:12px; background:var(--green,#3f6b4a); color:#fff; font-weight:800; font-size:15px; margin-top:14px; cursor:pointer; }
+    .md-close { width:100%; border:none; background:none; color:#7a6555; padding:9px; font-weight:700; cursor:pointer; }
+    .admin-medals { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .admin-medals .am { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; background:#f3e3cf; color:#6b4423; border-radius:99px; padding:3px 9px; }
+    .admin-grant { border:1.5px solid #c9a27a; background:#fffaf0; color:#6b4423; border-radius:10px; padding:7px 10px; font-weight:800; font-size:12px; cursor:pointer; }
+    .admin-grant.on { background:#6b3a1e; color:#fff; border-color:#6b3a1e; }
 
     .founder-toggle {
       display: none;
@@ -3319,6 +3345,7 @@
   </div>
 
   <!-- STORE -->
+  <div class="overlay" id="medal-detail-overlay" onclick="closeMedalDetail(event)"><div class="md-card" id="medal-detail-card"></div></div>
   <div class="overlay" id="item-preview-overlay" onclick="closeItemPreview(event)"><div class="ip-card" id="item-preview-card"></div></div>
   <div class="overlay" id="store-overlay" onclick="closeStore(event)">
     <div class="cafe-sheet modal-sheet">
@@ -3442,7 +3469,7 @@
     import { initializeApp }                      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut as fbSignOut }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, startAt, endAt, limit, deleteDoc, runTransaction }
+    import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, startAt, endAt, limit, deleteDoc, runTransaction, deleteField, getCountFromServer }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     let app, auth, db, provider, currentUser = null, unsubscribeSnapshot = null, unsubscribeOwnerRequests = null, unsubscribeCafeProfiles = null, unsubscribeFriendRequests = null, unsubscribeFriendships = null;
@@ -3561,7 +3588,7 @@
     }
 
     // ── Presencia: «en línea ahora» para el panel del fundador ──
-    // Mientras la app está abierta y visible se marca cada 60 s en presence/<uid>.
+    // Mientras la app está abierta y visible se marca cada 2 min en presence/<uid> (en línea = señal de hace < 5 min).
     let presenceTimer = null;
     function presenceBeat(online) {
       if (!currentUser) return;
@@ -3570,7 +3597,7 @@
     function startPresence() {
       stopPresence();
       if (document.visibilityState === 'visible') presenceBeat(true);
-      presenceTimer = setInterval(() => { if (document.visibilityState === 'visible') presenceBeat(true); }, 60000);
+      presenceTimer = setInterval(() => { if (document.visibilityState === 'visible') presenceBeat(true); }, 120000);
     }
     function stopPresence() { clearInterval(presenceTimer); presenceTimer = null; }
     document.addEventListener('visibilitychange', () => { if (!currentUser) return; presenceBeat(document.visibilityState === 'visible'); });
@@ -3640,6 +3667,7 @@
         if (window.handleVisitedUpdateForAnimation) window.handleVisitedUpdateForAnimation({}, visited, true);
         if (window.p3Api) window.p3Api.closeSeasonIfNeeded().catch(e => console.error('Cierre de temporada:', e));
         recordActivity(ref, snap.exists() ? snap.data() : {});
+        syncMedalGrants(snap.exists() ? snap.data() : {});
         const tutorialShown = window.maybeShowTutorial ? window.maybeShowTutorial(snap.exists() ? snap.data().tutorialSeen : '') : false;
         if (window.maybeShowAnnouncement && !tutorialShown) window.maybeShowAnnouncement(snap.exists() ? snap.data().announcementSeen : '');
         if (window.updateStampAnimationSummary) window.updateStampAnimationSummary();
@@ -4081,6 +4109,31 @@
       } catch(e) { console.error(e); setSyncDot(''); throw e; }
     };
 
+    // ── Firestore: medallas ──
+    window.saveMedals = async function(add) {
+      if (CONFIGURED && currentUser) {
+        await setDoc(doc(db, 'users', currentUser.uid), { medals: add }, { merge:true });
+        if (window.schedulePublicProfileSync) window.schedulePublicProfileSync();
+      } else {
+        const cur = JSON.parse(localStorage.getItem('cafeMedals') || '{}');
+        localStorage.setItem('cafeMedals', JSON.stringify({ ...cur, ...add }));
+      }
+    };
+    // Medallas que otorga el fundador (Brownie Lover) viven en medalGrants/<uid>. Se revisa una vez al entrar.
+    async function syncMedalGrants(data) {
+      try {
+        const g = await getDoc(doc(db, 'medalGrants', currentUser.uid));
+        const grants = g.exists() ? g.data() : {};
+        const mine = (data && data.medals) || {};
+        if (grants.brownie_lover && !mine.brownie_lover && window.awardMedals) {
+          window.awardMedals({ brownie_lover: { earnedAt: grants.brownie_lover.grantedAt || new Date().toISOString(), granted: true } });
+        } else if (!grants.brownie_lover && mine.brownie_lover && mine.brownie_lover.granted) {
+          await updateDoc(doc(db, 'users', currentUser.uid), { 'medals.brownie_lover': deleteField() });
+          if (window.schedulePublicProfileSync) window.schedulePublicProfileSync();
+        }
+      } catch (e) { console.warn('Medallas otorgadas no disponibles', e && e.code); }
+    }
+
     // ── Firestore: preferencias y CoffeePoints ──
     window.saveUserPrefs = async function(data) {
       if (CONFIGURED && currentUser) await setDoc(doc(db, 'users', currentUser.uid), data, { merge:true });
@@ -4139,7 +4192,7 @@
         equippedCosmetic,
         selectedPet,
         visitedCount: window.stampedCount ? window.stampedCount() : Object.keys(visited || {}).length,
-        medals: {},
+        medals: window.getEarnedMedals ? window.getEarnedMedals() : {},
         updatedAt: new Date().toISOString()
       });
       await setDoc(doc(db,'publicProfiles',currentUser.uid), publicData, {merge:true});
@@ -4217,6 +4270,7 @@
       selectedFounderCrown = localStorage.getItem('cafeFounderCrown') === 'true';
       selectedStampAnimation = localStorage.getItem('cafeStampAnimation') || 'cup_fill';
       ownedStoreItems = JSON.parse(localStorage.getItem('cafeOwnedStoreItems') || '{}');
+      try { applyMedalsData({ medals: JSON.parse(localStorage.getItem('cafeMedals') || '{}') }); } catch (e) { applyMedalsData({}); }
       equippedCosmetic = localStorage.getItem('cafeEquippedCosmetic') || '';
       selectedPet = localStorage.getItem('cafeSelectedPet') || '';
       selectedStampStyle = localStorage.getItem('cafeSelectedStampStyle') || 'coffee';
@@ -4435,24 +4489,40 @@
     };
     window.adminApi = {
       isAdmin: () => !!currentUser && (currentUser.email || '').toLowerCase() === FOUNDER_EMAIL,
+      // Solo lee a quienes dieron señal en los últimos 5 min (no toda la colección): pocas lecturas aunque haya miles de usuarios.
       presence: async () => {
-        const snap = await getDocs(collection(db, 'presence')); const out = {};
-        snap.docs.forEach(d => { const x = d.data(); out[d.id] = { online: x.online === true && (Date.now() - (Date.parse(x.lastSeen || '') || 0)) < 3 * 60 * 1000, lastSeen: Date.parse(x.lastSeen || '') || 0 }; });
+        const since = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+        const snap = await getDocs(query(collection(db, 'presence'), where('lastSeen', '>=', since))); const out = {};
+        snap.docs.forEach(d => { const x = d.data(); out[d.id] = { online: x.online === true && (Date.now() - (Date.parse(x.lastSeen || '') || 0)) < 5 * 60 * 1000, lastSeen: Date.parse(x.lastSeen || '') || 0 }; });
         return out;
+      },
+      // Amigos y postales de un usuario: se cuentan solo al abrir su detalle (consultas de conteo, ~1 lectura c/u).
+      userCounts: async uid => {
+        const c = async q => { try { return (await getCountFromServer(q)).data().count; } catch (e) { return '—'; } };
+        const [friends, sent, received] = await Promise.all([
+          c(query(collection(db, 'friendships'), where('members', 'array-contains', uid))),
+          c(query(collection(db, 'postcards'), where('fromUid', '==', uid))),
+          c(query(collection(db, 'postcards'), where('toUid', '==', uid)))
+        ]);
+        return { friends, sent, received };
+      },
+      setBrownieGrant: async (uid, on) => {
+        if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        await setDoc(doc(db, 'medalGrants', uid), { brownie_lover: on ? { grantedAt: new Date().toISOString(), by: currentUser.email } : deleteField() }, { merge:true });
       },
       listUsers: async () => {
         if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
         const safe = p => p.catch(() => ({ docs: [] }));
-        const [users, pubs, fships, pcs, pres] = await Promise.all([
-          getDocs(collection(db, 'users')), safe(getDocs(collection(db, 'publicProfiles'))),
-          safe(getDocs(collection(db, 'friendships'))), safe(getDocs(collection(db, 'postcards'))),
-          safe(getDocs(collection(db, 'presence')))
+        // Una lectura por usuario (antes también leía perfiles públicos, amistades, postales y presencia completos).
+        const since = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+        const [users, pres, grantsSnap] = await Promise.all([
+          getDocs(collection(db, 'users')),
+          safe(getDocs(query(collection(db, 'presence'), where('lastSeen', '>=', since)))),
+          safe(getDocs(collection(db, 'medalGrants')))
         ]);
         const presence = {}; pres.docs.forEach(d => presence[d.id] = d.data());
-        const pub = {}; pubs.docs.forEach(d => pub[d.id] = d.data());
-        const friends = {}, sent = {}, received = {};
-        fships.docs.forEach(d => (d.data().members || []).forEach(m => friends[m] = (friends[m] || 0) + 1));
-        pcs.docs.forEach(d => { const x = d.data(); if (x.fromUid) sent[x.fromUid] = (sent[x.fromUid] || 0) + 1; if (x.toUid) received[x.toUid] = (received[x.toUid] || 0) + 1; });
+        const grants = {}; grantsSnap.docs.forEach(d => grants[d.id] = d.data());
+        const pub = {}, friends = {}, sent = {}, received = {};
         const minIso = list => list.filter(Boolean).map(x => Date.parse(x)).filter(n => !isNaN(n)).sort((a, b) => a - b)[0];
         return users.docs.map(d => {
           const u = d.data(), pp = pub[d.id] || {}, prof = u.profile || pp.profile || {};
@@ -4469,11 +4539,12 @@
             gender: prof.gender || '', age: prof.birthYear ? (new Date().getFullYear() - Number(prof.birthYear)) : (prof.age || ''), funFact: prof.funFact || '',
             stamps: visits.filter(v => window.isStamped ? window.isStamped(v) : !!v).length,
             closedPassports: Object.keys(u.closedPassports || {}).length,
-            friends: friends[d.id] || 0, sent: sent[d.id] || 0, received: received[d.id] || 0,
+            friends: undefined, sent: undefined, received: undefined,
             theme: u.appTheme || 'classic', isOwner: !!(u.ownerCafe || u.isOwner),
             createdAt: !isNaN(created) ? created : (approx || 0), createdApprox: isNaN(created),
             lastActiveAt: lastActs.length ? Math.max(...lastActs) : 0, lastActiveExact: !!(u.lastActiveAt || pr.lastSeen),
-            online: pr.online === true && (Date.now() - (Date.parse(pr.lastSeen || '') || 0)) < 3 * 60 * 1000
+            online: pr.online === true && (Date.now() - (Date.parse(pr.lastSeen || '') || 0)) < 5 * 60 * 1000,
+            medals: u.medals || {}, brownieGranted: !!(grants[d.id] && grants[d.id].brownie_lover)
           };
         });
       },
@@ -4510,6 +4581,19 @@
     // PASAPORTE 3 — cierre de temporada, fotos de recuerdo y postales enviadas
     // ══════════════════════════════════════════════════
     const photoCache = new Map();
+    // Caché de fotos en el celular (IndexedDB). Cada foto tiene id único, así que nunca queda vieja.
+    let photoDbP = null;
+    function photoDb(op, key, val) {
+      try {
+        if (!window.indexedDB) return Promise.resolve(null);
+        photoDbP = photoDbP || new Promise((ok, fail) => { const r = indexedDB.open('fmc-photos', 1); r.onupgradeneeded = () => r.result.createObjectStore('p'); r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error); });
+        return photoDbP.then(db2 => new Promise(ok => {
+          const tx = db2.transaction('p', op === 'get' ? 'readonly' : 'readwrite'), st = tx.objectStore('p');
+          const r = op === 'get' ? st.get(key) : op === 'put' ? st.put(val, key) : st.delete(key);
+          r.onsuccess = () => ok(op === 'get' ? (r.result || null) : true); r.onerror = () => ok(null);
+        })).catch(() => null);
+      } catch (e) { return Promise.resolve(null); }
+    }
     window.p3Api = {
       // Archiva los sellos en closedPassports.<id> y reinicia el mapa. Idempotente (transacción).
       closeSeasonIfNeeded: async () => {
@@ -4537,11 +4621,12 @@
       uploadVisitPhoto: async (cafeName, file) => {
         if (!CONFIGURED || !currentUser) throw new Error('Necesitas iniciar sesión.');
         let dataUrl = '';
-        for (const [max, q] of [[1000, .72], [900, .62], [760, .55], [640, .5]]) {
-          dataUrl = await window.blobToDataUrl(await window.compressImageFile(file, max, q));
-          if (dataUrl.length < 700000) break;
+        // Fotos ligeras (~60–120 KB): WebP si el navegador lo permite, si no JPEG. Así 1 GB alcanza para ~10,000 fotos.
+        for (const [max, q] of [[900, .7], [800, .62], [700, .55], [600, .5], [520, .45]]) {
+          dataUrl = await window.blobToDataUrl(await window.compressImageFile(file, max, q, 'image/webp'));
+          if (dataUrl.length < 160000) break;
         }
-        if (dataUrl.length >= 700000) throw new Error('La foto es demasiado pesada.');
+        if (dataUrl.length >= 400000) throw new Error('La foto es demasiado pesada.');
         const safe = safeFbKey(cafeName);
         const id = `${currentUser.uid}_${Date.now()}`;
         const takenAt = new Date().toISOString();
@@ -4549,14 +4634,18 @@
         const prev = visited[cafeName] && visited[cafeName].photo;
         await updateDoc(doc(db, 'users', currentUser.uid), { [`visited.${safe}.photo`]: { id, takenAt } });
         if (prev && prev.id) deleteDoc(doc(db, 'photos', prev.id)).catch(() => {});
-        photoCache.set(id, dataUrl);
+        photoCache.set(id, dataUrl); photoDb('put', id, dataUrl);
+        if (prev && prev.id) photoDb('delete', prev.id);
         return { id, takenAt };
       },
       getPhoto: async id => {
         if (photoCache.has(id)) return photoCache.get(id);
+        const cached = await photoDb('get', id);   // guardada en el celular: no gasta lecturas ni datos
+        if (cached) { photoCache.set(id, cached); return cached; }
         const snap = await getDoc(doc(db, 'photos', id));
         const url = snap.exists() ? snap.data().dataUrl : '';
         photoCache.set(id, url);
+        if (url) photoDb('put', id, url);
         return url;
       },
       loadSentPostcards: async () => {
@@ -4822,6 +4911,7 @@ const STAMP_SVGS = {
       postcardsToday = Number(d.postcardsToday) || 0;
       passportModeEnabled = d.passportModeEnabled === true;
       window.closedPassports = d.closedPassports && typeof d.closedPassports === 'object' ? d.closedPassports : {};
+      applyMedalsData(d);
       if (d.appTheme && window.applyAppTheme) window.applyAppTheme(d.appTheme, false);
       if (window.renderClosedPassportsButton) window.renderClosedPassportsButton();
     }
@@ -5474,18 +5564,113 @@ const STAMP_SVGS = {
       return d ? d.toLocaleDateString('es-MX', { day:'2-digit', month:'short', year:'numeric' }) : '';
     }
 
-    function evaluateMedals() {
-      // Aún no existen medallas. Se conserva únicamente el formato vacío.
+    // ── MEDALLAS ──
+    // users/<uid>.medals = { complete_first:{earnedAt}, complete_2026:{earnedAt}, brownie_lover:{earnedAt} }
+    // · 100%: la primera vez que llenas el pasaporte (todos los cafés del Pasaporte del café sellados).
+    // · 100% · <año>: una por cada año en que lo llenas.
+    // · Brownie Lover: compra hecha por medio de la app; la otorga el fundador desde «Usuarios registrados».
+    let earnedMedals = {};
+    let medalsLoaded = false;
+    const celebrateQueue = [];
+    function nextCelebration() { const id = celebrateQueue.shift(); if (id) openMedalDetail(id, true); }
+    function passportMedalSvg(label) {
+      const isYear = /^\d{4}$/.test(label);
+      return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="56" fill="#FFF4E2" stroke="#3E2210" stroke-width="4"/><circle cx="60" cy="60" r="49" fill="none" stroke="#E2C6A0" stroke-width="2" stroke-dasharray="4 5"/>
+<g transform="rotate(-8 56 58)"><rect x="31" y="24" width="50" height="68" rx="7" fill="#7A4A26" stroke="#3E2210" stroke-width="4"/><rect x="37" y="30" width="38" height="56" rx="3" fill="none" stroke="#C98A3E" stroke-width="2"/><circle cx="56" cy="50" r="10" fill="#C98A3E" stroke="#3E2210" stroke-width="2.5"/><path d="M53 43 q6 7 0 14" fill="none" stroke="#3E2210" stroke-width="2.5" stroke-linecap="round"/><rect x="43" y="67" width="26" height="3" rx="1.5" fill="#C98A3E"/><rect x="47" y="73" width="18" height="3" rx="1.5" fill="#C98A3E"/></g>
+<g transform="rotate(-14 76 78)"><circle cx="76" cy="78" r="25" fill="#FFF4E2" fill-opacity=".9" stroke="#D33A2C" stroke-width="4"/><circle cx="76" cy="78" r="19.5" fill="none" stroke="#D33A2C" stroke-width="1.6"/>
+<text x="76" y="${isYear ? 83 : 81}" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${isYear ? 13.5 : 7.4}" fill="#D33A2C" letter-spacing="${isYear ? .5 : 0}">${label}</text>
+<text x="76" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#D33A2C">★ ★ ★</text><text x="76" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="5.6" fill="#D33A2C">100%</text></g></svg>`;
     }
-
+    function brownieTrophySvg() {
+      return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="56" fill="#FFF4E2" stroke="#3E2210" stroke-width="4"/><circle cx="60" cy="60" r="49" fill="none" stroke="#E2C6A0" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M37 52 h-6 a8 8 0 0 0 0 16 h7 M83 52 h6 a8 8 0 0 1 0 16 h-7" fill="none" stroke="#3E2210" stroke-width="4" stroke-linecap="round"/>
+<path d="M36 47 h48 v10 a24 24 0 0 1 -48 0z" fill="#F2B53A" stroke="#3E2210" stroke-width="4" stroke-linejoin="round"/><path d="M43 53 v4 a17 17 0 0 0 8 14" fill="none" stroke="#FFE08A" stroke-width="3" stroke-linecap="round"/>
+<rect x="55" y="80" width="10" height="9" fill="#F2B53A" stroke="#3E2210" stroke-width="3.5"/><rect x="42" y="88" width="36" height="11" rx="3" fill="#7A4A26" stroke="#3E2210" stroke-width="4"/><rect x="51" y="91.5" width="18" height="4" rx="1.5" fill="#F2B53A"/>
+<rect x="40" y="27" width="40" height="21" rx="4" fill="#6B3A1E" stroke="#3E2210" stroke-width="4"/><path d="M40 33 q5 -5 10 0 t10 0 t10 0 t10 0 v-2 a4 4 0 0 0 -4 -4 h-32 a4 4 0 0 0 -4 4z" fill="#4A2412"/>
+<circle cx="49" cy="40" r="2.2" fill="#3E2210"/><circle cx="61" cy="42" r="2.2" fill="#3E2210"/><circle cx="71" cy="38" r="2.2" fill="#3E2210"/>
+<path d="M60 18 l1.8 4 4 1.8 -4 1.8 -1.8 4 -1.8 -4 -4 -1.8 4 -1.8z" fill="#F2B53A" stroke="#3E2210" stroke-width="1.5"/><path d="M90 34 l1.3 2.8 2.8 1.3 -2.8 1.3 -1.3 2.8 -1.3 -2.8 -2.8 -1.3 2.8 -1.3z" fill="#F2B53A"/><path d="M29 36 l1.1 2.4 2.4 1.1 -2.4 1.1 -1.1 2.4 -1.1 -2.4 -2.4 -1.1 2.4 -1.1z" fill="#F2B53A"/></svg>`;
+    }
+    function medalInfo(id) {
+      if (id === 'complete_first') return { name:'100%', desc:'Llenaste tu pasaporte por primera vez. Esta se gana una sola vez.', art:passportMedalSvg('COMPLETE') };
+      const y = /^complete_(\d{4})$/.exec(id || '');
+      if (y) return { name:'100% · ' + y[1], desc:`Llenaste tu pasaporte en ${y[1]}. Se gana una por cada año en que lo completes.`, art:passportMedalSvg(y[1]) };
+      if (id === 'brownie_lover') return { name:'Brownie Lover', desc:'Hiciste una compra por medio de la app. La valida el equipo de Find My Coffee.', art:brownieTrophySvg() };
+      return null;
+    }
+    window.medalInfo = medalInfo;
+    function passportCafesList() { return cafes.filter(isPassportCafe); }
+    function passportIsComplete() { const list = passportCafesList(); return list.length > 0 && list.every(c => stampOf(visited[c.name])); }
+    function applyMedalsData(d) { earnedMedals = d && d.medals && typeof d.medals === 'object' ? { ...d.medals } : {}; medalsLoaded = true; }
+    window.applyMedalsData = applyMedalsData;
+    window.getEarnedMedals = () => earnedMedals;
+    function sortedMedalIds(m) { return Object.keys(m || {}).filter(medalInfo).sort((a, b) => String((m[a] || {}).earnedAt || '').localeCompare(String((m[b] || {}).earnedAt || ''))); }
+    async function awardMedals(add) {
+      const ids = Object.keys(add).filter(id => !earnedMedals[id]); if (!ids.length) return;
+      ids.forEach(id => earnedMedals[id] = add[id]);
+      try { if (window.saveMedals) await window.saveMedals(Object.fromEntries(ids.map(id => [id, add[id]]))); }
+      catch (e) { console.error('Medalla no guardada', e); }
+      celebrateQueue.push(...ids);
+      if (!document.getElementById('medal-detail-overlay').classList.contains('open')) setTimeout(nextCelebration, 900);
+    }
+    window.awardMedals = awardMedals;
+    function evaluateMedals() {
+      if (!medalsLoaded) return;
+      const total = passportCafesList().length, add = {};
+      const give = (id, at) => { if (!earnedMedals[id] && !add[id]) add[id] = { earnedAt: at }; };
+      // Pasaportes cerrados que quedaron llenos (por ejemplo, si se completó antes de que existieran las medallas)
+      Object.values(window.closedPassports || {}).forEach(cp => {
+        if (cp && total && Number(cp.count) >= total) {
+          const at = cp.closedAt || new Date().toISOString(); give('complete_first', at); give('complete_' + new Date(at).getFullYear(), at);
+        }
+      });
+      if (passportIsComplete()) { const at = new Date().toISOString(); give('complete_first', at); give('complete_' + new Date().getFullYear(), at); }
+      if (Object.keys(add).length) awardMedals(add);
+    }
+    window.evaluateMedals = evaluateMedals;
+    function medalDateLabel(iso) { const d = new Date(iso); return isNaN(d) ? '' : 'Ganada el ' + d.toLocaleDateString('es-MX', { day:'numeric', month:'long', year:'numeric' }); }
+    function openMedalDetail(id, celebrate, data) {
+      const info = medalInfo(id); if (!info) return;
+      const m = (data || earnedMedals)[id];
+      const ov = document.getElementById('medal-detail-overlay');
+      document.getElementById('medal-detail-card').innerHTML = `
+        <span class="md-tag">${celebrate ? '🎉 ¡Nueva medalla!' : m ? '🏅 Medalla' : '🔒 Por ganar'}</span>
+        <div class="md-art ${m ? '' : 'locked'}">${info.art}</div>
+        <div class="md-name">${info.name}</div>
+        <div class="md-desc">${info.desc}</div>
+        ${m && m.earnedAt ? `<div class="md-date">${medalDateLabel(m.earnedAt)}</div>` : ''}
+        ${celebrate ? `<button class="md-btn" onclick="closeMedalDetail();openMedalsModal()">Ver mis medallas</button>` : ''}
+        <button class="md-close" onclick="closeMedalDetail()">${celebrate ? '¡Genial!' : 'Cerrar'}</button>`;
+      ov.classList.toggle('celebrate', !!celebrate);
+      ov.classList.add('open');
+      if (celebrate && window.playFxAnimation) { window.playFxAnimation(id === 'brownie_lover' ? 'brownie_rain' : 'confetti', ''); document.querySelectorAll('.fx-layer .fx-label').forEach(x => x.remove()); }
+    }
+    function closeMedalDetail(e) { const o = document.getElementById('medal-detail-overlay'); if (!e || e.target === o) { o.classList.remove('open', 'celebrate'); if (celebrateQueue.length) setTimeout(nextCelebration, 350); } }
+    window.openMedalDetail = openMedalDetail; window.closeMedalDetail = closeMedalDetail;
+    function medalSlotsHtml(m, clickFn) {
+      const ids = sortedMedalIds(m);
+      const slots = Array.from({ length: Math.max(20, Math.ceil(ids.length / 4) * 4) }, (_, i) => {
+        const id = ids[i];
+        if (!id) return `<div class="medal-slot locked" title="Espacio de medalla ${i + 1}"></div>`;
+        return `<button class="medal-slot earned" title="${medalInfo(id).name}" onclick="${clickFn}('${id}')">${medalInfo(id).art}</button>`;
+      }).join('');
+      return { ids, html: `<div class="medals-slots">${slots}</div>` };
+    }
     function openMedalsModal() {
       const list = document.getElementById('medals-list');
-      const slots = Array.from({ length: 20 }, (_, i) =>
-        `<div class="medal-slot locked" title="Espacio de medalla ${i + 1}"></div>`
-      ).join('');
-      list.innerHTML = `<div class="medals-slots">${slots}</div><div class="medals-help">Aún no hay medallas disponibles.</div>`;
+      const { ids, html } = medalSlotsHtml(earnedMedals, 'openMedalDetail');
+      const year = new Date().getFullYear();
+      const goals = [
+        ['complete_first', 'Llena tu pasaporte: sella todos los cafés.'],
+        ['complete_' + year, `Llena tu pasaporte durante ${year}.`],
+        ['brownie_lover', 'Haz una compra por medio de la app.']
+      ].filter(([id]) => !earnedMedals[id]);
+      list.innerHTML = html
+        + (ids.length ? '' : '<div class="medals-help">Aún no tienes medallas. ¡Gana la primera!</div>')
+        + (goals.length ? `<div class="medals-section-title">Por ganar</div>` + goals.map(([id, how]) => `<button class="medal-goal" onclick="openMedalDetail('${id}')">${medalInfo(id).art}<span><b>${medalInfo(id).name}</b><small>${how}</small></span></button>`).join('') : '')
+        + '<div class="medals-help">Muy pronto habrá más medallas.</div>';
       document.getElementById('medals-overlay').classList.add('open');
     }
+    window.medalSlotsHtml = medalSlotsHtml;
     window.openMedalsModal = openMedalsModal;
 
     function closeMedalsModal(e) {
@@ -7012,7 +7197,8 @@ window.doCheckin = async function() {
       }catch(e){console.error(e);showToast('No se pudo abrir el perfil');}
     }
     function closeFriendPassport(e){if(!e||e.target===document.getElementById('friend-passport-overlay'))document.getElementById('friend-passport-overlay').classList.remove('open');}
-    function openFriendMedals(){const slots=Array.from({length:20},(_,i)=>`<div class="medal-slot locked" title="Espacio de medalla ${i+1}"></div>`).join('');document.getElementById('friend-medals-content').innerHTML=`<div class="medals-slots">${slots}</div><div class="medals-help">Aún no hay medallas disponibles.</div>`;document.getElementById('friend-medals-overlay').classList.add('open');}
+    function openFriendMedals(){const m=(window.currentFriendProfile&&window.currentFriendProfile.medals)||{};window.friendMedalsData=m;const r=medalSlotsHtml(m,'openFriendMedalDetail');document.getElementById('friend-medals-content').innerHTML=r.html+`<div class="medals-help">${r.ids.length?`${r.ids.length} medalla${r.ids.length===1?'':'s'}`:'Aún no tiene medallas.'}</div>`;document.getElementById('friend-medals-overlay').classList.add('open');}
+    window.openFriendMedalDetail=id=>openMedalDetail(id,false,window.friendMedalsData||{});
     function closeFriendMedals(e){if(!e||e.target===document.getElementById('friend-medals-overlay'))document.getElementById('friend-medals-overlay').classList.remove('open');}
     Object.assign(window,{openFriendsDrawer,closeFriendsDrawer,renderFriendsDrawer,respondFriendRequest,openFriendSearch,closeFriendSearch,searchPeople,sendFriendRequest,openFriendPassport,closeFriendPassport,openFriendMedals,closeFriendMedals});
 
@@ -7770,7 +7956,7 @@ else window.addEventListener('load', fmcMejoras2);
       try { const url = await window.p3Api.getPhoto(id); if (url) img.src = url; else img.closest('.memory-photo, .bk-polaroid')?.classList.add('photo-missing'); } catch (e) { console.warn('Foto no disponible', e); }
     });
   };
-  window.compressImageFile = async function(file, max = 1600, quality = 0.82){
+  window.compressImageFile = async function(file, max = 1600, quality = 0.82, type = 'image/jpeg'){
     let src = null, w, h;
     try { src = await createImageBitmap(file, { imageOrientation: 'from-image' }); w = src.width; h = src.height; }
     catch (e) {
@@ -7780,7 +7966,10 @@ else window.addEventListener('load', fmcMejoras2);
     const k = Math.min(1, max / Math.max(w, h));
     const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
     c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
-    return await new Promise((ok, fail) => c.toBlob(b => b ? ok(b) : fail(new Error('No se pudo procesar la imagen')), 'image/jpeg', quality));
+    const enc = t => new Promise((ok, fail) => c.toBlob(b => b ? ok(b) : fail(new Error('No se pudo procesar la imagen')), t, quality));
+    let blob = await enc(type);
+    if (blob.type !== type && type !== 'image/jpeg') blob = await enc('image/jpeg');   // Safari viejo no codifica WebP
+    return blob;
   };
 
   // ── Tema ───────────────────────────────────────────────────
@@ -8032,10 +8221,10 @@ else window.addEventListener('load', fmcMejoras2);
   let presTimer = null;
   async function refreshPresence(){
     if (!document.getElementById('admin-users-overlay').classList.contains('open')) { clearInterval(presTimer); presTimer = null; return; }
-    try { const pr = await window.adminApi.presence(); users.forEach(u => { const p = pr[u.uid]; if (p) { u.online = p.online; if (p.lastSeen > (u.lastActiveAt || 0)) u.lastActiveAt = p.lastSeen; } }); renderAdminUsers(); } catch (e) {}
+    try { const pr = await window.adminApi.presence(); users.forEach(u => { const p = pr[u.uid]; u.online = !!(p && p.online); if (p && p.lastSeen > (u.lastActiveAt || 0)) u.lastActiveAt = p.lastSeen; }); renderAdminUsers(); } catch (e) {}
   }
   async function loadAdminUsers(){
-    clearInterval(presTimer); presTimer = setInterval(refreshPresence, 30000);
+    clearInterval(presTimer); presTimer = setInterval(refreshPresence, 60000);
     if (loading) return; loading = true;
     document.getElementById('admin-users-count').textContent = 'Cargando…';
     document.getElementById('admin-users-list').innerHTML = '';
@@ -8053,7 +8242,20 @@ else window.addEventListener('load', fmcMejoras2);
   const ago = t => { if (!t) return 'sin registro'; const d = Math.floor((Date.now() - t) / DAY); return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : d < 30 ? `hace ${d} días` : d < 365 ? `hace ${Math.round(d / 30)} meses` : `hace ${Math.round(d / 365)} años`; };
   let filter = 'all'; const open = new Set();
   window.setAdminFilter = f => { filter = f; document.querySelectorAll('#admin-users-filter button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); renderAdminUsers(); };
-  window.toggleAdminUser = uid => { open.has(uid) ? open.delete(uid) : open.add(uid); renderAdminUsers(); };
+  window.toggleAdminUser = uid => {
+    open.has(uid) ? open.delete(uid) : open.add(uid); renderAdminUsers();
+    const u = users.find(x => x.uid === uid);
+    if (u && open.has(uid) && !u.countsLoaded) { u.countsLoaded = true; u.friends = u.sent = u.received = '…'; renderAdminUsers();
+      window.adminApi.userCounts(uid).then(c => { Object.assign(u, c); renderAdminUsers(); }).catch(() => {}); }
+  };
+  window.adminToggleBrownie = async uid => {
+    const u = users.find(x => x.uid === uid); if (!u) return;
+    const on = !u.brownieGranted;
+    if (on && !confirm(`¿Otorgar la medalla Brownie Lover a ${u.username ? '@' + u.username : (u.name || u.email)}?\n\nLa recibirá la próxima vez que abra la app.`)) return;
+    if (!on && !confirm('¿Quitar la medalla Brownie Lover?')) return;
+    try { await window.adminApi.setBrownieGrant(uid, on); u.brownieGranted = on; renderAdminUsers(); showToast(on ? 'Brownie Lover otorgada 🍫' : 'Brownie Lover retirada'); }
+    catch (e) { console.error(e); showToast(e && e.code === 'permission-denied' ? 'Falta la regla medalGrants en Firestore' : 'No se pudo guardar'); }
+  };
   window.renderAdminUsers = function(){
     const q = (document.getElementById('admin-users-search').value || '').trim().toLowerCase();
     const sort = document.getElementById('admin-users-sort').value;
@@ -8079,8 +8281,10 @@ else window.addEventListener('load', fmcMejoras2);
         <div><span>Edad</span><b>${esc(u.age || '—')}</b></div>
         <div><span>Sellos (temporada actual)</span><b>${u.stamps}</b></div>
         <div><span>Pasaportes cerrados</span><b>${u.closedPassports}</b></div>
-        <div><span>Amigos</span><b>${u.friends}</b></div>
-        <div><span>Postales enviadas / recibidas</span><b>${u.sent} / ${u.received}</b></div>
+        <div><span>Amigos</span><b>${u.friends ?? '—'}</b></div>
+        <div><span>Postales enviadas / recibidas</span><b>${u.sent ?? '—'} / ${u.received ?? '—'}</b></div>
+        <div class="admin-detail-full"><span>Medallas</span><div class="admin-medals">${Object.keys(u.medals || {}).filter(window.medalInfo).map(id => `<span class="am">🏅 ${esc(window.medalInfo(id).name)}</span>`).join('') || '<b>Ninguna</b>'}
+          <button class="admin-grant ${u.brownieGranted ? 'on' : ''}" onclick="event.stopPropagation(); adminToggleBrownie('${esc(u.uid)}')">🍫 ${u.brownieGranted ? 'Brownie Lover otorgada · quitar' : 'Otorgar Brownie Lover'}</button></div></div>
         <div><span>Tema</span><b>${u.theme === 'p3' ? 'Pasaporte 3' : 'Clásico'}</b></div>
         ${u.funFact ? `<div class="admin-detail-full"><span>Dato curioso</span><b>${esc(u.funFact)}</b></div>` : ''}
       </div>` : ''}</div>`;

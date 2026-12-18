@@ -340,6 +340,8 @@
 
   </style>
   <title>Find My Coffee — Hermosillo</title>
+  <link rel="icon" type="image/png" href="assets/logo-180.png">
+  <link rel="apple-touch-icon" href="assets/logo-180.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -534,7 +536,8 @@
       font-size: 18px;
       letter-spacing: 1.5px;
     }
-    .topbar-home-emoji { font-size: 20px; line-height: 1; }
+    .topbar-home-logo { height: 30px; width: auto; display: block; filter: drop-shadow(0 0 1px #f6e6d4) drop-shadow(0 0 1px #f6e6d4) drop-shadow(0 2px 3px rgba(0,0,0,.25)); transition: transform .15s; }
+    .topbar-home:active .topbar-home-logo { transform: scale(.9); }
     .topbar-home-text { white-space: nowrap; }
 
     .nav-tabs {
@@ -2555,7 +2558,7 @@
       .topbar h1 { font-size: 14px; }
       .topbar-home { font-size: 18px; }
       .topbar-home-text { display:none; }
-      .topbar-home-emoji { font-size: 24px; }
+      .topbar-home-logo { height: 34px; }
       .nav-tab { padding: 6px 10px; font-size: 12px; }
       .stamps-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
       .user-btn span { display: none; }
@@ -2747,7 +2750,7 @@
   <!-- TOP BAR -->
   <div class="topbar">
     <div class="topbar-left">
-      <button class="topbar-home" id="topbar-home" onclick="goHome()" aria-label="Ir al inicio"><span class="topbar-home-emoji">☕</span><span class="topbar-home-text">FIND MY COFFEE</span></button>
+      <button class="topbar-home" id="topbar-home" onclick="goHome()" aria-label="Ir al inicio"><img class="topbar-home-logo" src="assets/logo.webp" alt="" width="22" height="29"><span class="topbar-home-text">FIND MY COFFEE</span></button>
     </div>
     <div class="nav-tabs" id="regular-nav-tabs">
       <button class="nav-tab active" onclick="openMapFromNav(this)">Mapa</button>

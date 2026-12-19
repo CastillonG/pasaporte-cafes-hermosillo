@@ -99,7 +99,7 @@
     }
     html.theme-p3 body { background:#120904; color:var(--dark); }
     html.theme-p3 input, html.theme-p3 textarea, html.theme-p3 select { background:#1b0f08; color:var(--dark); border-color:rgba(255,138,31,.35); }
-    html.theme-p3 .leaflet-container { filter:saturate(.75) brightness(.82) contrast(1.05); }
+    html.theme-p3 .leaflet-tile-pane { filter:saturate(.75) brightness(.82) contrast(1.05); }
     html.theme-p3 .leaflet-popup-content-wrapper, html.theme-p3 .leaflet-popup-tip { background:var(--card); color:var(--dark); }
 
     html.theme-p3 .topbar { background:#0e0703; border-bottom:2px solid #ff8a1f; }
@@ -347,7 +347,7 @@
   <link rel="apple-touch-icon" href="assets/logo-180.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 
   <style>
@@ -1973,6 +1973,74 @@
     .admin-medals .am { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; background:#f3e3cf; color:#6b4423; border-radius:99px; padding:3px 9px; }
     .admin-grant { border:1.5px solid #c9a27a; background:#fffaf0; color:#6b4423; border-radius:10px; padding:7px 10px; font-weight:800; font-size:12px; cursor:pointer; }
     .admin-grant.on { background:#6b3a1e; color:#fff; border-color:#6b3a1e; }
+    .pc-sent { text-align:center; padding:18px 6px 6px; animation:pcSentIn .35s ease-out both; }
+    @keyframes pcSentIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+    .pc-sent-icon { font-size:42px; }
+    .pc-sent h3 { font-family:'Playfair Display',serif; font-size:22px; color:var(--dark); margin:6px 0 4px; }
+    .pc-sent-points { display:inline-block; font-weight:800; font-size:13px; color:#2f6b45; background:rgba(74,124,89,.12); border-radius:99px; padding:4px 12px; }
+    html.theme-p3 .pc-sent-points { color:#7fd49a; background:rgba(108,194,135,.12); }
+    .pc-sent p { font-size:13px; line-height:1.45; color:var(--espresso); margin:14px 4px 10px; }
+    html.theme-p3 .pc-sent p { color:#dcc3a6; }
+    .pc-sent-quote { font-size:12.5px; line-height:1.45; text-align:left; background:var(--card); border:1.5px dashed rgba(var(--esp-rgb),.3); border-radius:12px; padding:10px 12px; color:var(--dark); }
+    .pc-google { width:100%; margin-top:14px; display:flex; align-items:center; justify-content:center; gap:10px; border:1.5px solid #dadce0; background:#fff; color:#3c4043; border-radius:14px; padding:13px; font:800 14px 'DM Sans',sans-serif; cursor:pointer; }
+    .pc-google .g { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font:900 14px Arial,sans-serif; color:#fff; background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0); }
+    .pc-sent small { display:block; font-size:11px; color:var(--espresso); opacity:.75; margin-top:6px; }
+    html.theme-p3 .pc-sent small { color:#dcc3a6; opacity:1; }
+    .pc-done { width:100%; margin-top:12px; border:0; border-radius:14px; padding:12px; background:var(--espresso); color:var(--cream); font:800 14px 'DM Sans',sans-serif; cursor:pointer; }
+    html.theme-p3 .pc-done { color:#140a05; }
+
+    /* ── Editor de personaje: los 3 menús con la misma forma y sin saltos ── */
+    #avatar-overlay .modal-sheet { height:86vh; height:86dvh; display:flex; flex-direction:column; overflow:hidden; }
+    #avatar-overlay .sheet-handle, #avatar-overlay .sheet-header, #avatar-overlay .editor-tabs { flex:none; }
+    #avatar-overlay .editor-panel.active { flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:2px 2px calc(16px + env(safe-area-inset-bottom)); scrollbar-gutter:stable; }
+    .avatar-grid, .cosmetic-grid, .pet-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:stretch; }
+    .avatar-option, .cosmetic-option, .pet-option { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:2px; min-height:178px; padding:12px 8px 10px; text-align:center; line-height:1.25; font:700 12px 'DM Sans',sans-serif; transform:none; transition:border-color .15s, background-color .15s, box-shadow .15s, transform .12s; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+    .avatar-option:hover { transform:none; }
+    .avatar-option:active, .cosmetic-option:active, .pet-option:active { transform:scale(.97); }
+    @media (hover:hover) { .avatar-option:hover, .cosmetic-option:hover, .pet-option:hover { border-color:var(--espresso); } }
+    .avatar-preview, .cosmetic-preview, .pet-preview { flex:none; width:100%; height:108px; display:flex; align-items:center; justify-content:center; margin:0 0 6px; }
+    .avatar-preview svg, .cosmetic-preview svg { width:86px; height:104px; }
+    .pet-preview svg { max-width:104px; max-height:104px; }
+    .cosmetic-option small, .pet-option small { display:block; font-size:10.5px; font-weight:700; opacity:.8; margin-top:2px; }
+
+    /* ── Contraste: Pasaporte 2 (clásico) ── */
+    .sheet-section-title { opacity:.85; }
+    body .sheet-address, body .hours-row .day, body .store-desc, body .settings-desc { opacity:.9; }
+    .new-badge { background:#b8322a; }
+    .hours-open { color:#2f6b45; }
+    .passport-cover .subtitle, .stat-label, .progress-label { color:#f0dcbc; }
+    .nav-tab { color:rgba(245,234,216,.92); border-color:rgba(245,234,216,.45); }
+    .nav-tab.active { background:var(--cream); color:#4a2414; border-color:var(--cream); }
+
+    /* ── Contraste: Pasaporte 3 ── */
+    html.theme-p3 .sheet-section-title { color:#e8a868; opacity:1; }
+    html.theme-p3 .sheet-address, html.theme-p3 .hours-row .day, html.theme-p3 .store-desc, html.theme-p3 .settings-desc,
+    html.theme-p3 .sheet-address *, html.theme-p3 .medals-help, html.theme-p3 .md-desc, html.theme-p3 .ip-desc { color:#dcc3a6; opacity:1; }
+    html.theme-p3 .hours-open { color:#7fd49a; }
+    html.theme-p3 .nav-tab { color:#f6e6d4; }
+    html.theme-p3 .nav-tab.active { background:#ff8a1f; color:#140a05; }
+    html.theme-p3 .avatar-option.selected, html.theme-p3 .cosmetic-option.selected, html.theme-p3 .pet-option.selected,
+    html.theme-p3 .background-option.selected, html.theme-p3 .stamp-style-option.selected, html.theme-p3 .stamp-animation-option.selected { background:#3a1f0c; border-color:#ffb52e; color:#ffd9a8; box-shadow:0 0 0 3px rgba(255,181,46,.18); }
+    html.theme-p3 #store-overlay { background:linear-gradient(180deg,#1c0f08 0%,#140a05 60%,#100804 100%)!important; }
+    html.theme-p3 .store-hero { background:linear-gradient(135deg,#2c170c,#4a250f); color:#f6e6d4; border:1.5px solid rgba(255,138,31,.35); }
+    html.theme-p3 .store-hero h2 { color:#ffb15c; }
+    html.theme-p3 .store-hero p { color:#e0c4a4; }
+    html.theme-p3 .store-section-title { color:#ffb15c; }
+    html.theme-p3 .passport-bg-btn, html.theme-p3 .passport-effects-btn { background:rgba(20,10,5,.82); color:#ffb15c; border-color:rgba(255,138,31,.45); }
+    html.theme-p3 .new-badge { background:#c9341f; }
+    html.theme-p3 .md-card, html.theme-p3 .ip-card { background:#1f110a; color:#f6e6d4; }
+    html.theme-p3 .md-name, html.theme-p3 .ip-title { color:#f6e6d4; }
+    html.theme-p3 .md-tag, html.theme-p3 .ip-tag { background:#3a1f0c; color:#ffb15c; }
+    html.theme-p3 .medal-goal { background:rgba(255,138,31,.06); border-color:rgba(255,138,31,.3); }
+    html.theme-p3 .medal-goal b { color:#f6e6d4; }
+    html.theme-p3 .medal-goal small { color:#dcc3a6; opacity:1; }
+    html.theme-p3 .store-section { background:rgba(36,20,12,.85); box-shadow:0 8px 24px rgba(0,0,0,.35); border:1px solid rgba(255,138,31,.14); }
+    html.theme-p3 .ad-space:not(.ad-space-sponsored) { background:linear-gradient(135deg,#1f2a1f,#152015)!important; border-color:rgba(108,194,135,.35)!important; color:#e8f2e8; }
+    html.theme-p3 .ad-space h3 { color:#f6e6d4!important; }
+    html.theme-p3 .ad-space p { color:#cfe3d2!important; opacity:1; }
+    html.theme-p3 .ad-space-kicker { color:#7fd49a!important; }
+    html.theme-p3 .ad-contact-email { color:#f6e6d4!important; background:rgba(108,194,135,.12)!important; }
+    .store-hero h2 { padding-right:52px; }
 
     .founder-toggle {
       display: none;
@@ -2753,7 +2821,7 @@
   <!-- TOP BAR -->
   <div class="topbar">
     <div class="topbar-left">
-      <button class="topbar-home" id="topbar-home" onclick="goHome()" aria-label="Ir al inicio"><img class="topbar-home-logo" src="assets/logo.webp" alt="" width="22" height="29"><span class="topbar-home-text">FIND MY COFFEE</span></button>
+      <button class="topbar-home" id="topbar-home" onclick="goHome()" aria-label="Ir al inicio"><img class="topbar-home-logo" src="assets/logo.webp" alt="" width="22" height="29" decoding="async"><span class="topbar-home-text">FIND MY COFFEE</span></button>
     </div>
     <div class="nav-tabs" id="regular-nav-tabs">
       <button class="nav-tab active" onclick="openMapFromNav(this)">Mapa</button>
@@ -2770,7 +2838,7 @@
       <button class="user-btn" id="user-btn" onclick="toggleDropdown()">
         <div class="account-character" id="account-character"></div>
         <div class="user-avatar-placeholder" id="user-avatar-placeholder" style="display:none">?</div>
-        <img class="user-avatar" id="user-avatar" src="" alt="" style="display:none"/>
+        <img class="user-avatar" id="user-avatar" src="" alt="" style="display:none" decoding="async">
         <span id="user-name-short">Usuario</span>
         <span class="sync-dot synced" id="sync-dot" title="Progreso guardado"></span>
       </button>
@@ -2967,13 +3035,13 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <h2 id="sheet-name">—</h2>
-        <span class="sheet-passport-badge" id="sheet-passport-badge" title="Pasaporte del café"><img src="assets/iconos/pasaporte.webp" alt="" style="display:block;width:100%;height:100%;object-fit:contain"></span>
+        <span class="sheet-passport-badge" id="sheet-passport-badge" title="Pasaporte del café"><img src="assets/iconos/pasaporte.webp" alt="" style="display:block;width:100%;height:100%;object-fit:contain" decoding="async"></span>
         <button class="sheet-close" onclick="closeOverlay()">✕</button>
       </div>
       <div class="sheet-address" id="sheet-address">📍 —</div>
       <a class="sheet-gmaps-link" id="sheet-gmaps-link" href="#" target="_blank" rel="noopener">🔎 Buscar en Google</a>
       <div class="sheet-google" id="sheet-google"></div>
-      <button class="postcard-open-btn" id="postcard-open-btn" onclick="openPostcardComposer()" title="Mandar postal a un amigo"><img src="assets/iconos/postal.webp" alt="" width="34" height="27"> Mandar postal</button>
+      <button class="postcard-open-btn" id="postcard-open-btn" onclick="openPostcardComposer()" title="Mandar postal a un amigo"><img src="assets/iconos/postal.webp" alt="" width="34" height="27" decoding="async"> Mandar postal</button>
       <div class="sheet-section-title">Especialidades</div>
       <div class="menu-tags" id="sheet-menu"></div>
       <div class="sheet-section-title">Horarios</div>
@@ -3046,7 +3114,7 @@
     </div>
   </div>
   <div class="overlay photo-view-overlay" id="photo-view-overlay" onclick="closePhotoView(event)">
-    <img id="photo-view-img" alt="Foto de recuerdo">
+    <img id="photo-view-img" alt="Foto de recuerdo" decoding="async">
   </div>
 
   <!-- USUARIOS REGISTRADOS (solo fundador) -->
@@ -3314,7 +3382,7 @@
         <div class="settings-title">Tema</div>
         <div class="settings-desc">Elige cómo se ve la app.</div>
         <div class="theme-choice">
-          <button type="button" class="theme-option" data-theme="classic" onclick="applyAppTheme('classic', true)"><span class="theme-swatch classic"></span>Clásico</button>
+          <button type="button" class="theme-option" data-theme="classic" onclick="applyAppTheme('classic', true)"><span class="theme-swatch classic"></span>Pasaporte 2</button>
           <button type="button" class="theme-option" data-theme="p3" onclick="applyAppTheme('p3', true)"><span class="theme-swatch p3"></span>Pasaporte 3</button>
         </div>
       </div>
@@ -5047,7 +5115,7 @@ const STAMP_SVGS = {
         const rewardData = agapeVisitData();
         const rewardState = agapeRewardState(rewardData);
         const unlocked = !item.store || ownsItem(item.id);
-        const preview = FX_ANIMS[item.id] ? fxPreview(item.id) : `<img src="assets/animaciones/${['cup_fill','green_bean_rain'].includes(item.preview) ? item.preview : 'none'}.webp" alt="" width="52" height="52" style="object-fit:contain" loading="lazy">`;
+        const preview = FX_ANIMS[item.id] ? fxPreview(item.id) : `<img src="assets/animaciones/${['cup_fill','green_bean_rain'].includes(item.preview) ? item.preview : 'none'}.webp" alt="" width="52" height="52" style="object-fit:contain" loading="lazy" decoding="async">`;
         return `<div class="animation-option ${selectedStampAnimation === item.id ? 'selected' : ''} ${unlocked?'reward-unlocked':'reward-locked'}" onclick="${unlocked?`selectStampAnimation('${item.id}')`:`openStoreForStamp('${item.id}')`}">
           <div class="animation-option-icon">${preview}</div>
           <div class="animation-option-info">
@@ -6466,13 +6534,13 @@ const STAMP_SVGS = {
 
       const cafeIcon = L.divIcon({
         className:'',
-        html:'<img src="assets/iconos/pin.webp" alt="" width="34" height="44" style="display:block;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.22));">',
+        html:'<img src="assets/iconos/pin.webp" alt="" width="34" height="44" style="display:block;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.22));" decoding="async">',
         iconSize:[34,44], iconAnchor:[17,43], popupAnchor:[0,-42]
       });
 
       const visitedIcon = L.divIcon({
         className:'',
-        html:'<img src="assets/iconos/pin-visitado.webp" alt="" width="34" height="44" style="display:block;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.22));">',
+        html:'<img src="assets/iconos/pin-visitado.webp" alt="" width="34" height="44" style="display:block;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.22));" decoding="async">',
         iconSize:[34,44], iconAnchor:[17,43], popupAnchor:[0,-42]
       });
 
@@ -6926,7 +6994,7 @@ window.doCheckin = async function() {
     // ──────────────────────────────────────────────
     // PASSPORT
     // ──────────────────────────────────────────────
-    const PASSPORT_MINI = '<img src="assets/iconos/pasaporte.webp" alt="" style="display:block;width:100%;height:100%;object-fit:contain">';
+    const PASSPORT_MINI = '<img src="assets/iconos/pasaporte.webp" alt="" style="display:block;width:100%;height:100%;object-fit:contain" decoding="async">';
     function renderCoffeePointsCard() {
       const el = document.getElementById('coffeepoints-card'); if (!el) return;
       const left = postcardsLeftToday();
@@ -7048,7 +7116,7 @@ window.doCheckin = async function() {
         try{ if(window.saveUserPrefs) await window.saveUserPrefs({coffeePoints,postcardDay,postcardsToday}); }catch(e){console.error(e);}
         renderCoffeePointsCard();
         document.getElementById('postcard-draft-card')?.classList.add('flying');
-        setTimeout(()=>{ closePostcardComposer(); showToast(`Postal enviada a ${friend?.displayName||'tu amigo'} ✈️ · +${POSTCARD_POINTS} CoffeePoints`); },850);
+        setTimeout(()=>showPostcardSent(d, friend), 850);
       }catch(e){ console.error(e); btn.disabled=false; btn.textContent='Enviar postal ✈️'; showToast(e.code==='permission-denied'?'Faltan permisos en Firestore para postales':'No se pudo enviar la postal'); }
     }
 
@@ -7063,6 +7131,40 @@ window.doCheckin = async function() {
       catch(e){ console.error(e); showToast('No se pudo responder la postal'); }
     }
     function postcardAlbumsList(){ return [...new Set((window.postcardsState||[]).filter(p=>p.status==='accepted'&&p.album).map(p=>p.album))].sort((a,b)=>a.localeCompare(b,'es')); }
+    // Después de mandar la postal: opción de llevar la opinión a Google (opcional y sin puntos, por las reglas de Google).
+    function postcardReviewText(d){
+      const fmt=v=>String(v).replace('.5','½');
+      return `Sabor: ${pcCaption('flavor',d.flavor)}. Ambiente: ${fmt(d.ambience)} de 5 · ${pcCaption('ambience',d.ambience)}. Precio: ${pcCaption('price',d.price)}. ${d.level}.`;
+    }
+    function googleReviewUrl(cafe){
+      if(cafe.placeId) return 'https://search.google.com/local/writereview?placeid='+encodeURIComponent(cafe.placeId);
+      const city=/sonora|son\./i.test(cafe.address||'')?'':', Hermosillo, Sonora';
+      return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(cafe.name+', '+(cafe.address||'')+city);
+    }
+    function showPostcardSent(d, friend){
+      window._lastPostcardDraft=d;
+      document.getElementById('postcard-composer').innerHTML=`
+        <div class="pc-sent">
+          <div class="pc-sent-icon">✈️</div>
+          <h3>¡Postal enviada${friend?.displayName?` a ${escHtml(friend.displayName)}`:''}!</h3>
+          <div class="pc-sent-points">+${POSTCARD_POINTS} ☕ CoffeePoints</div>
+          <p>¿Quieres compartir tu opinión de <b>${escHtml(d.cafe.name)}</b> en Google? Copiamos el texto de tu postal para que solo lo pegues.</p>
+          <div class="pc-sent-quote">${escHtml(postcardReviewText(d))}</div>
+          <button class="pc-google" onclick="publishPostcardOnGoogle()"><span class="g">G</span> Publicar también en Google</button>
+          <small>Opcional. No da puntos extra.</small>
+          <button class="pc-done" onclick="closePostcardComposer()">Listo</button>
+        </div>`;
+    }
+    async function publishPostcardOnGoogle(){
+      const d=window._lastPostcardDraft; if(!d) return;
+      const url=googleReviewUrl(d.cafe);
+      let copied=false;
+      try{ await navigator.clipboard.writeText(postcardReviewText(d)); copied=true; }catch(e){}
+      window.open(url,'_blank','noopener');
+      showToast(copied?(d.cafe.placeId?'Texto copiado 📋 · pégalo en tu reseña':'Texto copiado 📋 · en Google toca «Escribir una reseña» y pégalo'):'Abre Google y escribe tu reseña ⭐');
+    }
+    window.publishPostcardOnGoogle=publishPostcardOnGoogle;
+
     function openPostcardView(id){
       const pc=(window.postcardsState||[]).find(p=>p.id===id); if(!pc) return;
       const albums=postcardAlbumsList();
@@ -7497,8 +7599,7 @@ function fmcMejoras(){
       postcardDraft = null;
       renderCoffeePointsCard();
       document.getElementById('postcard-draft-card')?.classList.add('flying');
-      setTimeout(() => { closePostcardComposer();
-        showToast(`Postal enviada a ${friend?.displayName || 'tu amigo'} ✈️ · +${POSTCARD_POINTS} CoffeePoints`); }, 850);
+      setTimeout(() => showPostcardSent(d, friend), 850);
     } catch (e) {
       console.error(e);
       btn.disabled = false; btn.textContent = 'Reintentar envío ✈️';
@@ -7998,7 +8099,7 @@ else window.addEventListener('load', fmcMejoras2);
     document.querySelectorAll('.theme-option').forEach(b => b.classList.toggle('selected', b.dataset.theme === theme));
     if (save) {
       Promise.resolve(window.saveUserPrefs && window.saveUserPrefs({ appTheme: theme }))
-        .then(() => showToast(theme === 'p3' ? 'Tema Pasaporte 3 activado' : 'Tema Clásico activado'))
+        .then(() => showToast(theme === 'p3' ? 'Tema Pasaporte 3 activado' : 'Tema Pasaporte 2 activado'))
         .catch(e => { console.error(e); showToast('No se pudo guardar el tema'); });
     }
   };
@@ -8041,7 +8142,7 @@ else window.addEventListener('load', fmcMejoras2);
     const arg = jsArg(cafe.name);
     const ph = v.photo || {};
     el.innerHTML = ph.id || ph.url
-      ? `<div class="memory-photo"><img ${ph.id ? `data-photo-id="${esc(ph.id)}"` : `src="${esc(ph.url)}"`} alt="Foto de recuerdo en ${esc(cafe.name)}" onclick="openPhotoView(this.src)"><div><div class="memory-label">Tu recuerdo</div><button class="memory-change" onclick="openPhotoPrompt('${arg}')">Cambiar foto</button></div></div>`
+      ? `<div class="memory-photo"><img ${ph.id ? `data-photo-id="${esc(ph.id)}"` : `src="${esc(ph.url)}"`} alt="Foto de recuerdo en ${esc(cafe.name)}" onclick="openPhotoView(this.src)" decoding="async"><div><div class="memory-label">Tu recuerdo</div><button class="memory-change" onclick="openPhotoPrompt('${arg}')">Cambiar foto</button></div></div>`
       : `<button class="memory-add" onclick="openPhotoPrompt('${arg}')">📷 Agregar foto de recuerdo</button>`;
     window.hydratePhotos(el);
   };
@@ -8141,7 +8242,7 @@ else window.addEventListener('load', fmcMejoras2);
     if (list.length === 1) return window.openPassportBook(list[0].id);
     document.getElementById('closed-list').innerHTML = list.map(p => `
       <button class="closed-cover" onclick="openPassportBook('${jsArg(p.id)}')">
-        <img src="assets/iconos/pasaporte.webp" alt="">
+        <img src="assets/iconos/pasaporte.webp" alt="" decoding="async">
         <div><div class="closed-name">${esc(p.name)}</div><div class="closed-meta">${p.count} sellos · cerrado el ${new Date(p.closedAt).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}</div></div>
       </button>`).join('') || '<div class="owner-empty">Aún no tienes pasaportes cerrados.</div>';
     document.getElementById('closed-overlay').classList.add('open');
@@ -8154,16 +8255,16 @@ else window.addEventListener('load', fmcMejoras2);
     const stampSrc = `assets/sellos/${['gold_star_stamp','coffee_bean_stamp','lightning_stamp'].includes(p.stampStyle) ? p.stampStyle : 'coffee'}.webp`;
     const date = iso => iso ? new Date(iso).toLocaleDateString('es-MX', { day:'numeric', month:'long', year:'numeric' }) : '';
     const pages = [];
-    pages.push(`<div class="bk-page bk-cover" data-density="hard"><div class="bk-cover-inner"><div class="bk-crest"><img src="assets/iconos/pasaporte.webp" alt=""></div><div class="bk-cover-kicker">FIND MY COFFEE · HERMOSILLO</div><div class="bk-cover-title">PASAPORTE</div><div class="bk-cover-sub">${esc(p.name)}</div></div></div>`);
+    pages.push(`<div class="bk-page bk-cover" data-density="hard"><div class="bk-cover-inner"><div class="bk-crest"><img src="assets/iconos/pasaporte.webp" alt="" decoding="async"></div><div class="bk-cover-kicker">FIND MY COFFEE · HERMOSILLO</div><div class="bk-cover-title">PASAPORTE</div><div class="bk-cover-sub">${esc(p.name)}</div></div></div>`);
     pages.push(`<div class="bk-page"><div class="bk-id"><div class="bk-id-head">DATOS DEL TITULAR</div><div class="bk-id-photo">${avatarSvg(p.avatar || 'classic', false, false, { cosmetic: '', pet: '' })}</div><div class="bk-id-row"><span>Nombre</span><b>${esc(p.holder || '—')}</b></div><div class="bk-id-row"><span>Temporada</span><b>${esc(p.season || '')}</b></div><div class="bk-id-row"><span>Sellos</span><b>${p.count}</b></div><div class="bk-id-row"><span>Cerrado</span><b>${esc(date(p.closedAt))}</b></div><div class="bk-mrz">P&lt;HMO&lt;FINDMYCOFFEE&lt;&lt;${esc(String(p.id).toUpperCase())}&lt;&lt;&lt;</div></div></div>`);
     stamps.forEach(([name, st], i) => {
       const rot = ((i * 37) % 17) - 8;
       pages.push(`<div class="bk-page"><div class="bk-visa"><div class="bk-visa-num">${String(i + 1).padStart(2,'0')}</div>
         <div class="bk-stamp" style="transform:rotate(${rot}deg)">${stampImg(p.stampStyle || 'coffee', 104)}<div class="bk-stamp-name">${esc(name)}</div><div class="bk-stamp-date">${esc(st.label || date(st.timestamp))}</div></div>
-        ${st.photo && (st.photo.id || st.photo.url) ? `<div class="bk-polaroid" style="transform:rotate(${-rot / 2}deg)"><img ${st.photo.id ? `data-photo-id="${esc(st.photo.id)}"` : `src="${esc(st.photo.url)}"`} alt="Recuerdo en ${esc(name)}"></div>` : '<div class="bk-nophoto">Sin foto de este día</div>'}
+        ${st.photo && (st.photo.id || st.photo.url) ? `<div class="bk-polaroid" style="transform:rotate(${-rot / 2}deg)"><img ${st.photo.id ? `data-photo-id="${esc(st.photo.id)}"` : `src="${esc(st.photo.url)}"`} alt="Recuerdo en ${esc(name)}" decoding="async"></div>` : '<div class="bk-nophoto">Sin foto de este día</div>'}
       </div></div>`);
     });
-    pages.push(`<div class="bk-page"><div class="bk-end"><img src="assets/iconos/pasaporte.webp" alt=""><div>Fin del ${esc(p.name)}</div><small>${p.count} cafés sellados</small></div></div>`);
+    pages.push(`<div class="bk-page"><div class="bk-end"><img src="assets/iconos/pasaporte.webp" alt="" decoding="async"><div>Fin del ${esc(p.name)}</div><small>${p.count} cafés sellados</small></div></div>`);
     if (pages.length % 2) pages.push('<div class="bk-page"><div class="bk-blank"></div></div>');
     pages.push('<div class="bk-page bk-cover bk-back" data-density="hard"><div class="bk-cover-inner"><div class="bk-cover-kicker">FIND MY COFFEE</div></div></div>');
     return pages;
@@ -8302,7 +8403,7 @@ else window.addEventListener('load', fmcMejoras2);
         <div><span>Postales enviadas / recibidas</span><b>${u.sent ?? '—'} / ${u.received ?? '—'}</b></div>
         <div class="admin-detail-full"><span>Medallas</span><div class="admin-medals">${Object.keys(u.medals || {}).filter(window.medalInfo).map(id => `<span class="am">🏅 ${esc(window.medalInfo(id).name)}</span>`).join('') || '<b>Ninguna</b>'}
           <button class="admin-grant ${u.brownieGranted ? 'on' : ''}" onclick="event.stopPropagation(); adminToggleBrownie('${esc(u.uid)}')">🍫 ${u.brownieGranted ? 'Brownie Lover otorgada · quitar' : 'Otorgar Brownie Lover'}</button></div></div>
-        <div><span>Tema</span><b>${u.theme === 'p3' ? 'Pasaporte 3' : 'Clásico'}</b></div>
+        <div><span>Tema</span><b>${u.theme === 'p3' ? 'Pasaporte 3' : 'Pasaporte 2'}</b></div>
         ${u.funFact ? `<div class="admin-detail-full"><span>Dato curioso</span><b>${esc(u.funFact)}</b></div>` : ''}
       </div>` : ''}</div>`;
     }).join('') || '<div class="owner-empty">Sin resultados.</div>';

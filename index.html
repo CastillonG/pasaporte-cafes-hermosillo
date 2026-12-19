@@ -4547,6 +4547,7 @@
         equippedCosmetic,
         selectedPet,
         visitedCount: window.stampedCount ? window.stampedCount() : Object.keys(visited || {}).length,
+        visitedSeason: window.currentSeasonNumber ? window.currentSeasonNumber() : 3,
         medals: window.getEarnedMedals ? window.getEarnedMedals() : {},
         updatedAt: new Date().toISOString()
       });
@@ -6019,7 +6020,25 @@ const STAMP_SVGS = {
 <circle cx="49" cy="40" r="2.2" fill="#3E2210"/><circle cx="61" cy="42" r="2.2" fill="#3E2210"/><circle cx="71" cy="38" r="2.2" fill="#3E2210"/>
 <path d="M60 18 l1.8 4 4 1.8 -4 1.8 -1.8 4 -1.8 -4 -4 -1.8 4 -1.8z" fill="#F2B53A" stroke="#3E2210" stroke-width="1.5"/><path d="M90 34 l1.3 2.8 2.8 1.3 -2.8 1.3 -1.3 2.8 -1.3 -2.8 -2.8 -1.3 2.8 -1.3z" fill="#F2B53A"/><path d="M29 36 l1.1 2.4 2.4 1.1 -2.4 1.1 -1.1 2.4 -1.1 -2.4 -2.4 -1.1 2.4 -1.1z" fill="#F2B53A"/></svg>`;
     }
+    // Sellos de un amigo en la edición vigente: si su perfil público es de antes del reinicio, cuenta 0.
+    window.seasonVisits = function(p){
+      const n = Math.max(0, Number(p && p.visitedCount) || 0);
+      const cur = window.currentSeasonNumber ? window.currentSeasonNumber() : 3;
+      if (Number(p && p.visitedSeason) === cur) return n;
+      const start = window.P3_SEASON && cur === window.P3_SEASON.newSeason ? window.P3_SEASON.closeAt.getTime() : 0;
+      return start && (Date.parse(p && p.updatedAt || '') || 0) >= start ? n : (start ? 0 : n);
+    };
+    function participantMedalSvg(year) {
+      return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="56" fill="#FFF4E2" stroke="#3E2210" stroke-width="4"/><circle cx="60" cy="60" r="49" fill="none" stroke="#E2C6A0" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M30 30 l10 22 M90 30 l-10 22" stroke="#2F6B45" stroke-width="9" stroke-linecap="round"/><path d="M30 30 l10 22 M90 30 l-10 22" stroke="#7FB58E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="60" cy="70" r="26" fill="#C98A3E" stroke="#3E2210" stroke-width="4"/><circle cx="60" cy="70" r="20" fill="none" stroke="#FFE08A" stroke-width="2"/>
+<path d="M48 62 h20 v8 a10 10 0 0 1 -20 0z" fill="#FFF4E2" stroke="#3E2210" stroke-width="3" stroke-linejoin="round"/><path d="M68 64 a4 4 0 0 1 0 8" fill="none" stroke="#3E2210" stroke-width="3"/>
+<path d="M54 52 q3 4 0 7 M60 51 q3 4 0 7" fill="none" stroke="#3E2210" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="38" y="88" width="44" height="17" rx="4" fill="#D33A2C" stroke="#3E2210" stroke-width="3"/><text x="60" y="101" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="12" fill="#FFF4E2">${year}</text></svg>`;
+    }
     function medalInfo(id) {
+      const pt = /^participant_(\d{4})$/.exec(id || '');
+      if (pt) return { name:'Participante ' + pt[1], desc:`Registraste al menos un café en tu pasaporte durante ${pt[1]}. Se gana una por cada año en que participes.`, art:participantMedalSvg(pt[1]) };
       if (id === 'complete_first') return { name:'100%', desc:'Llenaste tu pasaporte por primera vez. Esta se gana una sola vez.', art:passportMedalSvg('COMPLETE') };
       const y = /^complete_(\d{4})$/.exec(id || '');
       if (y) return { name:'100% · ' + y[1], desc:`Llenaste tu pasaporte en ${y[1]}. Se gana una por cada año en que lo completes.`, art:passportMedalSvg(y[1]) };
@@ -6053,6 +6072,12 @@ const STAMP_SVGS = {
         }
       });
       if (passportIsComplete()) { const at = new Date().toISOString(); give('complete_first', at); give('complete_' + new Date().getFullYear(), at); }
+      // Participante del año: al menos un café sellado ese año (cuenta también los pasaportes cerrados).
+      const firstByYear = {};
+      const note = ts => { const t = Date.parse(ts || ''); if (isNaN(t)) return; const y = new Date(t).getFullYear(); if (!firstByYear[y] || t < firstByYear[y]) firstByYear[y] = t; };
+      Object.values(visited || {}).forEach(v => { const st = stampOf(v); if (st) note(st.timestamp || (typeof v === 'object' && v.timestamp)); });
+      Object.values(window.closedPassports || {}).forEach(cp => Object.values((cp && cp.stamps) || {}).forEach(st => note(st && st.timestamp)));
+      Object.entries(firstByYear).forEach(([y, t]) => { if (Number(y) >= 2026) give('participant_' + y, new Date(t).toISOString()); });
       if (Object.keys(add).length) awardMedals(add);
     }
     window.evaluateMedals = evaluateMedals;
@@ -6091,6 +6116,7 @@ const STAMP_SVGS = {
       const goals = [
         ['complete_first', 'Llena tu pasaporte: sella todos los cafés.'],
         ['complete_' + year, `Llena tu pasaporte durante ${year}.`],
+        ['participant_' + year, `Sella al menos un café de tu pasaporte durante ${year}.`],
         ['brownie_lover', 'Haz una compra por medio de la app.']
       ].filter(([id]) => !earnedMedals[id]);
       list.innerHTML = html
@@ -7658,7 +7684,7 @@ window.doCheckin = async function() {
       for(let i=0;i<capacity;i++){
         const f=friends[i];
         if(!f){ slots+=`<div class="friend-slot"><span>Espacio para amigo</span></div>`; continue; }
-        const visits=Math.max(0,Number(f.visitedCount)||0);
+        const visits=window.seasonVisits?window.seasonVisits(f):Math.max(0,Number(f.visitedCount)||0);
         const pct=Math.max(0,Math.min(100,Math.round((visits/cafes.length)*100)));
         const age=f.profile?.birthYear?Math.max(0,new Date().getFullYear()-Number(f.profile.birthYear)):'—';
         const bgClass=f.selectedPassportBackground&&f.selectedPassportBackground!=='empty'?'bg-'+String(f.selectedPassportBackground).replace(/_/g,'-'):'';
@@ -7711,7 +7737,7 @@ window.doCheckin = async function() {
         window.currentFriendProfile=p;
         const age=p.profile?.birthYear?Math.max(0,new Date().getFullYear()-Number(p.profile.birthYear)):'—';
         const gender=p.profile?.gender||p.profile?.genero||'—';
-        const visits=Math.max(0,Number(p.visitedCount)||0);
+        const visits=window.seasonVisits?window.seasonVisits(p):Math.max(0,Number(p.visitedCount)||0);
         const pct=Math.max(0,Math.min(100,Math.round((visits/cafes.length)*100)));
         const bgClass=p.selectedPassportBackground&&p.selectedPassportBackground!=='empty'?'bg-'+String(p.selectedPassportBackground).replace(/_/g,'-'):'';
         document.getElementById('friend-passport-content').innerHTML=`

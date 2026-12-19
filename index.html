@@ -364,6 +364,7 @@
     .pr-req-info { display:flex; flex-direction:column; gap:2px; font-size:12.5px; color:var(--dark); min-width:0; }
     .pr-req-info b { font-family:monospace; font-size:15px; letter-spacing:.08em; }
     .pr-req-info span { opacity:.8; overflow-wrap:anywhere; }
+    .pr-dup { color:#b8322a; font-weight:800; opacity:1 !important; }
     .pr-req-actions { display:flex; gap:8px; margin-top:6px; }
     .pr-req-actions button { padding:8px 12px; border-radius:10px; border:1.5px solid rgba(122,63,37,.3); background:transparent; color:var(--dark); font:inherit; font-weight:800; cursor:pointer; }
     .pr-req-actions button.ok { background:#2f6b45; border-color:#2f6b45; color:#fff; }
@@ -3298,7 +3299,7 @@
         <div class="admin-current" id="notice-current"></div>
       </div>
       <div class="admin-pane" id="admin-pane-passports" hidden>
-        <p class="admin-help">Registros de pasaporte en revisión. Revisa que el folio de la foto coincida. Al aprobar se desbloquea y se sella el café de compra la próxima vez que el usuario abra la app. Rechazar libera el folio.</p>
+        <p class="admin-help">Registros de pasaporte en revisión. Revisa que el folio de la foto coincida. Al aprobar se desbloquea y se sella el café de compra la próxima vez que el usuario abra la app. Si un folio aparece repetido te lo marcamos.</p>
         <div id="passports-box">Cargando…</div>
       </div>
       <div class="admin-pane" id="admin-pane-emails" hidden>
@@ -4357,6 +4358,9 @@
     // Registro del pasaporte físico. El folio es único por edición (passportFolios/<edición>-<folio>)
     // y queda "en revisión" hasta que la cuenta fundadora lo aprueba.
     const PASSPORT_REVIEW_EMAIL = 'angelcastillong@outlook.com';
+    // En espera: pásalo a true cuando publiques la regla de passportFolios en Firestore.
+    // Mientras tanto la solicitud vive en users/<uid>.passport y la aprobación en medalGrants/<uid>.passport.
+    const PASSPORT_FOLIO_UNIQUE = false;
     const folioDocId = (edition, folio) => `${edition}-${folio}`;
     function notifyPassportReview(d) {
       // FormSubmit (gratis, sin servidor). El primer correo pide activar la dirección una sola vez.
@@ -4378,6 +4382,9 @@
         let taken = {}; try { taken = JSON.parse(localStorage.getItem('cafeFolios') || '{}'); } catch (e) {}
         if (taken[folioDocId(edition, folio)]) throw new Error('taken');
         taken[folioDocId(edition, folio)] = 'local'; localStorage.setItem('cafeFolios', JSON.stringify(taken));
+      } else if (!PASSPORT_FOLIO_UNIQUE) {
+        await setDoc(doc(db, 'users', currentUser.uid), { passport: { ...data, photo, holder, email: currentUser.email || '' } }, { merge: true });
+        notifyPassportReview({ ...data, holder, email: currentUser.email });
       } else {
         const ref = doc(db, 'passportFolios', folioDocId(edition, folio));
         try {
@@ -4403,8 +4410,23 @@
       const p = data && data.passport;
       if (!p || !p.folio || p.status !== 'pending') return;
       try {
-        const snap = await getDoc(doc(db, 'passportFolios', folioDocId(p.edition, p.folio)));
         let next = null;
+        if (!PASSPORT_FOLIO_UNIQUE) {
+          const g = await getDoc(doc(db, 'medalGrants', currentUser.uid));
+          const r = g.exists() && g.data().passport;
+          if (!r || r.folio !== p.folio || Number(r.edition) !== Number(p.edition) || String(r.reviewedAt || '') < String(p.requestedAt || '')) return;
+          const clean = { ...p }; delete clean.photo;
+          next = r.status === 'approved' ? { ...clean, status: 'approved', approvedAt: r.reviewedAt || new Date().toISOString() } : r.status === 'rejected' ? { ...clean, status: 'rejected' } : null;
+          if (!next) return;
+          await updateDoc(doc(db, 'users', currentUser.uid), { passport: next });   // también borra la foto
+          window.myPassport = next;
+          if (next.status === 'approved' && window.autoStampPurchaseCafe) await window.autoStampPurchaseCafe(next.cafe);
+          if (window.applyPassportOwnership) window.applyPassportOwnership();
+          if (window.renderPassport) window.renderPassport();
+          if (window.showToast) window.showToast(next.status === 'approved' ? '¡Tu pasaporte fue aprobado! 🛂 Ya puedes sellar.' : 'Tu registro de pasaporte no se aprobó. Revisa la foto e intenta de nuevo.');
+          return;
+        }
+        const snap = await getDoc(doc(db, 'passportFolios', folioDocId(p.edition, p.folio)));
         if (snap.exists() && snap.data().uid === currentUser.uid && snap.data().status === 'approved') next = { ...p, status: 'approved', approvedAt: snap.data().reviewedAt || new Date().toISOString() };
         else if (!snap.exists() || snap.data().uid !== currentUser.uid) next = { ...p, status: 'rejected' };
         if (!next) return;
@@ -4836,11 +4858,24 @@
       },
       passportRequests: async () => {
         if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        if (!PASSPORT_FOLIO_UNIQUE) {
+          const [users, grantsSnap] = await Promise.all([getDocs(collection(db, 'users')), getDocs(collection(db, 'medalGrants')).catch(() => ({ docs: [] }))]);
+          const grants = {}; grantsSnap.docs.forEach(d => grants[d.id] = d.data().passport);
+          const all = users.docs.map(d => ({ uid: d.id, p: d.data().passport })).filter(x => x.p && x.p.folio);
+          const count = {}; all.forEach(x => { const k = x.p.edition + '-' + x.p.folio; count[k] = (count[k] || 0) + 1; });
+          return all.filter(x => x.p.status === 'pending' && !(grants[x.uid] && grants[x.uid].folio === x.p.folio && Number(grants[x.uid].edition) === Number(x.p.edition) && String(grants[x.uid].reviewedAt || '') >= String(x.p.requestedAt || '')))
+            .map(x => ({ id: x.uid, uid: x.uid, ...x.p, createdAt: x.p.requestedAt, duplicate: count[x.p.edition + '-' + x.p.folio] > 1 }))
+            .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
+        }
         const snap = await getDocs(query(collection(db, 'passportFolios'), where('status', '==', 'pending')));
         return snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
       },
-      reviewPassport: async (id, approve) => {
+      reviewPassport: async (id, approve, req) => {
         if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        if (!PASSPORT_FOLIO_UNIQUE) {
+          await setDoc(doc(db, 'medalGrants', id), { passport: { folio: req.folio, edition: req.edition, status: approve ? 'approved' : 'rejected', reviewedAt: new Date().toISOString(), by: currentUser.email } }, { merge: true });
+          return;
+        }
         const ref = doc(db, 'passportFolios', id);
         if (approve) await updateDoc(ref, { status: 'approved', reviewedAt: new Date().toISOString(), reviewedBy: currentUser.email, photo: deleteField() });
         else await deleteDoc(ref);   // libera el folio para que lo vuelvan a intentar
@@ -8953,10 +8988,10 @@ else window.addEventListener('load', fmcMejoras2);
       const list = await window.adminApi.passportRequests();
       box.innerHTML = list.length ? list.map(r => `<div class="pr-req" id="pr-req-${esc(r.id)}">
         <a href="#" onclick="viewPassportPhoto('${esc(r.id)}');return false;" class="pr-req-photo">${r.photo ? `<img src="${r.photo}" alt="Hoja del folio">` : '📷'}</a>
-        <div class="pr-req-info"><b>Folio ${esc(r.folio)}</b><span>${esc(r.holder || 'Sin nombre')} · ${esc(r.email || '')}</span><span>Compró en ${esc(r.cafe)} · Ed. ${esc(r.edition)}</span><span>${esc(new Date(r.createdAt).toLocaleString('es-MX'))}</span>
+        <div class="pr-req-info"><b>Folio ${esc(r.folio)}</b>${r.duplicate ? '<span class="pr-dup">⚠️ Otro usuario también registró este folio</span>' : ''}<span>${esc(r.holder || 'Sin nombre')} · ${esc(r.email || '')}</span><span>Compró en ${esc(r.cafe)} · Ed. ${esc(r.edition)}</span><span>${esc(new Date(r.createdAt).toLocaleString('es-MX'))}</span>
         <div class="pr-req-actions"><button class="ok" onclick="reviewPassport('${esc(r.id)}',true)">Aprobar</button><button onclick="reviewPassport('${esc(r.id)}',false)">Rechazar</button></div></div></div>`).join('') : '<div class="owner-empty">No hay pasaportes por revisar 🎉</div>';
       window._passportReqs = list;
-    } catch (e) { console.error(e); box.innerHTML = '<div class="owner-empty">No se pudieron cargar. Revisa las reglas de Firestore (passportFolios).</div>'; }
+    } catch (e) { console.error(e); box.innerHTML = '<div class="owner-empty">No se pudieron cargar. Revisa las reglas de Firestore.</div>'; }
   }
   window.viewPassportPhoto = function(id){
     const r = (window._passportReqs || []).find(x => x.id === id); if (!r || !r.photo) return;
@@ -8964,7 +8999,7 @@ else window.addEventListener('load', fmcMejoras2);
   };
   window.reviewPassport = async function(id, approve){
     if (!approve && !confirmReject(id)) return;
-    try { await window.adminApi.reviewPassport(id, approve); document.getElementById('pr-req-' + id)?.remove(); showToast(approve ? 'Pasaporte aprobado ✅' : 'Registro rechazado'); if (!document.querySelector('.pr-req')) loadPassportRequests(); }
+    try { await window.adminApi.reviewPassport(id, approve, (window._passportReqs || []).find(x => x.id === id)); document.getElementById('pr-req-' + id)?.remove(); showToast(approve ? 'Pasaporte aprobado ✅' : 'Registro rechazado'); if (!document.querySelector('.pr-req')) loadPassportRequests(); }
     catch (e) { console.error(e); showToast('No se pudo guardar la revisión'); }
   };
   const confirmReject = id => { const b = document.querySelector(`#pr-req-${CSS.escape(id)} .pr-req-actions button:last-child`); if (b && b.dataset.sure) return true; if (b) { b.dataset.sure = '1'; b.textContent = '¿Seguro? Toca otra vez'; } return false; };

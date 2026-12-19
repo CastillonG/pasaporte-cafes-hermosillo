@@ -328,6 +328,40 @@
     .bk-nophoto { font-size:12px; color:rgba(122,63,37,.6); font-style:italic; }
     .bk-end { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#7a3f25; font-family:Georgia,serif; font-size:18px; text-align:center; }
     .bk-end img { width:54px; opacity:.7; }
+/* ── Sin pasaporte registrado ── */
+    .passport-locked { display:none; position:relative; width:calc(100% - 32px); max-width:668px; margin:14px auto 0; padding:22px 18px 20px; border-radius:20px; text-align:center; background:var(--card,#fffaf3); border:1.5px dashed rgba(122,63,37,.3); }
+    html.no-passport .passport-locked { display:block; }
+    html.no-passport .passport-cover, html.no-passport #open-passport-btn, html.no-passport .stamps-section { display:none !important; }
+    .pl-title { font-family:Georgia,serif; font-size:24px; font-weight:700; color:#3e1f0e; }
+    .pl-sub { font-size:13.5px; line-height:1.45; color:#6b4a35; margin:6px auto 16px; max-width:340px; }
+    .pl-book { width:150px; height:205px; margin:0 auto; border-radius:6px 12px 12px 6px; background:#262a25; opacity:.38; box-shadow:inset 8px 0 0 rgba(0,0,0,.35),0 14px 26px rgba(0,0,0,.25); transform:perspective(500px) rotateY(-14deg) rotateX(6deg); }
+    .pl-book-inner { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:#e8892b; font-family:Georgia,serif; }
+    .pl-book-inner b { font-size:19px; letter-spacing:.04em; }
+    .pl-book-inner small { font-size:10px; letter-spacing:.14em; }
+    .pl-sun { width:44px; height:44px; border-radius:50%; background:#e8892b; margin:14px 0; }
+    .pl-add { display:flex; align-items:center; justify-content:center; width:58px; height:58px; margin:18px auto 6px; border-radius:50%; border:0; background:#e8892b; color:#fff; box-shadow:0 8px 18px rgba(232,137,43,.45); cursor:pointer; }
+    .pl-add span { font-size:34px; line-height:1; font-weight:300; margin-top:-3px; }
+    .pl-add-label { font-weight:800; font-size:14px; color:#3e1f0e; }
+    html.theme-p3 .passport-locked { background:#1d140e; border-color:rgba(255,138,31,.35); }
+    html.theme-p3 .pl-title, html.theme-p3 .pl-add-label { color:#ffe6c7; }
+    html.theme-p3 .pl-sub { color:#e2c9ac; }
+    html.theme-p3 .pl-book { opacity:.55; }
+    .passport-cover { position:relative; }
+    .passport-folio-tag { position:absolute; top:12px; right:14px; font-family:monospace; font-size:11px; letter-spacing:.1em; color:#f3d9a4; border:1px solid rgba(243,217,164,.5); border-radius:4px; padding:2px 7px; }
+    .passport-folio-tag:empty { display:none; }
+    .passport-cover:has(.passport-folio-tag:not(:empty)) h2 { margin-top:16px; }
+    #pr-submit { width:100%; background:#e8892b; color:#fff; border:0; }
+    #pr-submit:disabled { opacity:.7; }
+    .pr-label { display:block; font-weight:800; font-size:13px; color:var(--dark); margin:14px 0 6px; }
+    .pr-input { width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px; border:1.5px solid rgba(122,63,37,.25); background:#fff; color:#2a1a10; font:inherit; font-size:16px; }
+    #pr-folio { font-family:monospace; letter-spacing:.14em; text-transform:uppercase; }
+    .pr-hint { font-size:12px; color:#6b4a35; margin-top:6px; line-height:1.4; }
+    .pr-error { min-height:18px; font-size:13px; font-weight:700; color:#b8322a; margin:10px 0 4px; }
+    html.theme-p3 .pr-label { color:#ffe6c7; } html.theme-p3 .pr-hint { color:#e2c9ac; } html.theme-p3 .pr-error { color:#ff8a7a; }
+    html.theme-p3 .pr-input { background:#2a1d14; color:#fff3e3; border-color:rgba(255,138,31,.35); }
+    .photo-prompt-prize { font-size:13px; font-weight:700; line-height:1.4; color:#7a3f25; background:rgba(232,137,43,.14); border-radius:10px; padding:8px 10px; margin:-6px 0 14px; }
+    html.theme-p3 .photo-prompt-prize { color:#ffd9a8; }
+    .pp-folio { position:absolute; left:18px; top:16px; font-family:monospace; font-size:10px; letter-spacing:.12em; color:#d9b98f; }
     /* ── Pasaporte en 3D ── */
     .open-passport-btn { display:flex; align-items:center; gap:14px; width:calc(100% - 32px); max-width:668px; margin:12px auto 0; padding:12px 16px; border-radius:16px; border:0; background:#262a25; color:#f0a44b; font:inherit; text-align:left; cursor:pointer; box-shadow:0 8px 18px rgba(0,0,0,.22); }
     .open-passport-btn b { display:block; font-size:15px; color:#f6b25c; }
@@ -3013,7 +3047,16 @@
 
     <div class="coffeepoints-card" id="coffeepoints-card"></div>
 
+    <div class="passport-locked" id="passport-locked">
+      <div class="pl-title">Compra tu pasaporte</div>
+      <div class="pl-sub">Consíguelo en cualquier café participante y regístralo aquí para empezar a sellar.</div>
+      <div class="pl-book" aria-hidden="true"><div class="pl-book-inner"><b>PASAPORTE</b><small>DE CAFÉS</small><span class="pl-sun"></span><b>DESIERTO</b></div></div>
+      <button class="pl-add" onclick="openPassportRegister()" aria-label="Ya compré mi pasaporte"><span>+</span></button>
+      <div class="pl-add-label">Ya compré un pasaporte</div>
+    </div>
+
     <div class="passport-cover">
+      <div class="passport-folio-tag" id="passport-folio-tag"></div>
       <h2>MI RUTA CAFETERA</h2>
       <div class="subtitle">HERMOSILLO, SONORA</div>
       <div class="passport-stats">
@@ -3185,10 +3228,24 @@
   </div>
 
   <!-- FOTO DE RECUERDO -->
+  <div class="overlay" id="passport-register-overlay" onclick="closePassportRegister(event)">
+    <div class="cafe-sheet modal-sheet passport-register">
+      <div class="sheet-header"><div><h2>Registrar mi pasaporte</h2><div class="sheet-address" style="margin:5px 0 0;">Pasaporte de cafés del desierto · 3ra edición</div></div><button class="sheet-close" onclick="closePassportRegister()">✕</button></div>
+      <label class="pr-label" for="pr-cafe">¿En qué café lo compraste?</label>
+      <select id="pr-cafe" class="pr-input"></select>
+      <label class="pr-label" for="pr-folio">Folio de tu pasaporte</label>
+      <input id="pr-folio" class="pr-input" inputmode="text" autocomplete="off" maxlength="12" placeholder="Ej. 0123">
+      <div class="pr-hint">Lo encuentras impreso en tu pasaporte. Cada folio solo se puede registrar una vez.</div>
+      <div class="pr-error" id="pr-error"></div>
+      <button class="checkin-btn pr-submit" id="pr-submit" onclick="submitPassportRegister()">Desbloquear pasaporte</button>
+    </div>
+  </div>
+
   <div class="overlay" id="photo-prompt-overlay" onclick="closePhotoPrompt(event)">
     <div class="cafe-sheet modal-sheet photo-prompt">
       <div class="sheet-header"><div><h2>Foto de recuerdo</h2><div class="sheet-address" id="photo-prompt-cafe" style="margin:5px 0 0;">—</div></div><button class="sheet-close" onclick="closePhotoPrompt()">✕</button></div>
       <p class="photo-prompt-text">Guárdala en este café. Aparecerá en tu pasaporte cuando se cierre la temporada.</p>
+      <p class="photo-prompt-prize">🏆 Para participar en el premio, muestra el sello en tu foto.</p>
       <div class="photo-prompt-actions">
         <label class="photo-btn primary">📷 Tomar foto<input type="file" accept="image/*" capture="environment" onchange="handleMemoryPhoto(this)"></label>
         <label class="photo-btn">🖼️ Subir foto<input type="file" accept="image/*" onchange="handleMemoryPhoto(this)"></label>
@@ -4268,6 +4325,32 @@
     };
 
     // ── Firestore: medallas ──
+    // Registro del pasaporte físico: el folio es único (passportFolios/<folio> solo se puede crear una vez).
+    window.registerPassportFolio = async function(folio, cafeName) {
+      const data = { folio, cafe: cafeName, edition: 3, registeredAt: new Date().toISOString() };
+      if (!CONFIGURED || !currentUser) {
+        let taken = {}; try { taken = JSON.parse(localStorage.getItem('cafeFolios') || '{}'); } catch (e) {}
+        if (taken[folio]) throw new Error('taken');
+        taken[folio] = 'local'; localStorage.setItem('cafeFolios', JSON.stringify(taken));
+      } else {
+        const ref = doc(db, 'passportFolios', folio);
+        try {
+          await runTransaction(db, async tx => {
+            const snap = await tx.get(ref);
+            if (snap.exists() && snap.data().uid !== currentUser.uid) throw new Error('taken');
+            if (!snap.exists()) tx.set(ref, { uid: currentUser.uid, cafe: cafeName, edition: 3, createdAt: data.registeredAt });
+          });
+        } catch (e) {
+          if (e.message === 'taken' || e.code === 'permission-denied') throw new Error('taken');
+          throw e;
+        }
+        await setDoc(doc(db, 'users', currentUser.uid), { passport: data }, { merge: true });
+      }
+      window.myPassport = data;
+      try { const c = JSON.parse(localStorage.getItem('cafeCoffeeData') || '{}'); c.passport = data; localStorage.setItem('cafeCoffeeData', JSON.stringify(c)); } catch (e) {}
+      return data;
+    };
+
     // Lo que calificaste en tu última postal de cada café (se muestra en su sello y en su ficha).
     window.saveMyRating = async function(cafeName, r) {
       window.myRatings = { ...(window.myRatings || {}), [cafeName]: r };
@@ -5097,6 +5180,8 @@ const STAMP_SVGS = {
       postcardDay = d.postcardDay || '';
       postcardsToday = Number(d.postcardsToday) || 0;
       passportModeEnabled = d.passportModeEnabled === true;
+      window.myPassport = d.passport && d.passport.folio ? d.passport : null;
+      if (window.applyPassportOwnership) window.applyPassportOwnership();
       window.closedPassports = d.closedPassports && typeof d.closedPassports === 'object' ? d.closedPassports : {};
       applyMedalsData(d);
       window.myRatings = d.myRatings && typeof d.myRatings === 'object' ? d.myRatings : {};
@@ -7137,6 +7222,42 @@ window.doCheckin = async function() {
       el.innerHTML = `<div class="cp-coin">☕</div><div class="cp-main"><div class="cp-value">${coffeePoints}</div><div class="cp-label">CoffeePoints</div><div class="cp-sub">+${POSTCARD_POINTS} por postal · ${left ? `Te queda ${left} postal hoy` : 'Ya mandaste tu postal de hoy'}</div></div><button class="cp-btn" onclick="openStore()">Canjear</button>`;
     }
     window.renderCoffeePointsCard = renderCoffeePointsCard;
+    // ── Pasaporte físico: sin pasaporte registrado no hay sellos en el perfil ──
+    window.hasPassport = () => !!(window.myPassport && window.myPassport.folio);
+    window.applyPassportOwnership = function(){
+      const has = window.hasPassport();
+      document.documentElement.classList.toggle('no-passport', !has);
+      const tag = document.getElementById('passport-folio-tag');
+      if (tag) tag.textContent = has ? 'FOLIO ' + window.myPassport.folio : '';
+    };
+    const normFolio = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+    window.openPassportRegister = function(){
+      const sel = document.getElementById('pr-cafe');
+      sel.innerHTML = '<option value="">Elige el café…</option>' + cafes.filter(isPassportCafe).map(c => c.name).sort((a, b) => a.localeCompare(b, 'es', { sensitivity:'base' })).map(n => `<option>${escHtml(n)}</option>`).join('');
+      document.getElementById('pr-folio').value = '';
+      document.getElementById('pr-error').textContent = '';
+      document.getElementById('passport-register-overlay').classList.add('open');
+    };
+    window.closePassportRegister = function(e){ if (!e || e.target === document.getElementById('passport-register-overlay')) document.getElementById('passport-register-overlay').classList.remove('open'); };
+    window.submitPassportRegister = async function(){
+      const cafe = document.getElementById('pr-cafe').value;
+      const folio = normFolio(document.getElementById('pr-folio').value);
+      const err = document.getElementById('pr-error'), btn = document.getElementById('pr-submit');
+      if (!cafe) { err.textContent = 'Elige el café donde compraste tu pasaporte.'; return; }
+      if (!folio) { err.textContent = 'Escribe el folio de tu pasaporte.'; return; }
+      if (!window.registerPassportFolio) { err.textContent = 'La app aún está cargando, intenta en un momento.'; return; }
+      btn.disabled = true; btn.textContent = 'Revisando folio…'; err.textContent = '';
+      try {
+        await window.registerPassportFolio(folio, cafe);
+        window.applyPassportOwnership(); renderPassport();
+        document.getElementById('passport-register-overlay').classList.remove('open');
+        showToast(`¡Pasaporte desbloqueado! Folio ${folio} 🛂`);
+      } catch (e) {
+        err.textContent = e.message === 'taken' ? 'Ese folio ya está registrado por otra persona. Revisa que esté bien escrito.' : 'No se pudo registrar. Revisa tu conexión e intenta de nuevo.';
+        if (e.message !== 'taken') console.error(e);
+      } finally { btn.disabled = false; btn.textContent = 'Desbloquear pasaporte'; }
+    };
+
     function myRatingChip(name){
       const r = (window.myRatings || {})[name]; if (!r) return '';
       const n = v => String(v).replace('.5','½');
@@ -7155,6 +7276,7 @@ window.doCheckin = async function() {
     }
     window.renderMyRatingSheet = renderMyRatingSheet;
     function renderPassport() {
+      if (window.applyPassportOwnership) window.applyPassportOwnership();
       updatePassportIdCard();
       updateStampAnimationSummary();
 
@@ -7610,6 +7732,12 @@ function fmcMejoras(){
 
   window.doCheckin = async function(){
     if (!currentCafe) return;
+    if (window.hasPassport && !window.hasPassport() && !isStamped(visited[currentCafe.name])) {
+      closeOverlay(); document.querySelectorAll('#regular-nav-tabs .nav-tab')[1]?.click();
+      showToast('Primero registra tu pasaporte para poder sellar 🛂');
+      setTimeout(() => window.openPassportRegister && window.openPassportRegister(), 350);
+      return;
+    }
     const cafe = currentCafe, name = cafe.name, prev = { ...visited };
     const removing = isStamped(visited[name]);
     const btn = document.getElementById('checkin-btn');
@@ -8422,8 +8550,8 @@ else window.addEventListener('load', fmcMejoras2);
   const bkDate = iso => iso ? new Date(iso).toLocaleDateString('es-MX', { day:'numeric', month:'short', year:'numeric' }) : '';
   const dots = v => { const n = Math.round(Number(v) || 0); return '●'.repeat(n) + '<i>' + '●'.repeat(Math.max(0, 5 - n)) + '</i>'; };
   const DESERT_SVG = `<svg viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="120" cy="52" r="26" fill="currentColor" stroke="none" opacity=".9"/><path d="M8 118 L58 72 L84 96 L112 70 L150 104 L192 80"/><path d="M40 140 V62 a8 8 0 0 1 16 0 V140 M40 98 H28 V78 M56 90 H68 V70"/><path d="M150 64 l6-8 4 6 6-2 -2 8 6 6 -8 0 -4 8"/><path d="M98 132 h34 a0 0 0 0 1 0 0 c0 9 -8 14 -17 14 s-17-5 -17-14z M132 134 c7 0 7 9 0 9"/></svg>`;
-  function coverHtml(edition, sub){
-    return `<div class="bk-page pp-cover" data-density="hard"><div class="pp-cover-inner">
+  function coverHtml(edition, sub, folio){
+    return `<div class="bk-page pp-cover" data-density="hard"><div class="pp-cover-inner">${folio ? `<div class="pp-folio">FOLIO ${esc(folio)}</div>` : ''}
       <div class="pp-cover-title">PASAPORTE<small>DE CAFÉS</small></div>
       <div class="pp-cover-art">${DESERT_SVG}</div>
       <div class="pp-cover-title pp-cover-bottom"><small>DEL</small>DESIERTO</div>
@@ -8447,7 +8575,7 @@ else window.addEventListener('load', fmcMejoras2);
     return `<div class="bk-page pp-page"><div class="pp-cafe">
       <div class="pp-top">
         <div class="pp-dots">${r ? `<div><span>Sabor</span>${dots(r.flavor)}</div><div><span>Ambiente</span>${dots(r.ambience)}</div><div><span>Precio</span>${dots(r.price)}</div>` : '<div class="pp-dots-empty"><span>Sabor</span><i>●●●●●</i></div><div class="pp-dots-empty"><span>Ambiente</span><i>●●●●●</i></div><div class="pp-dots-empty"><span>Precio</span><i>●●●●●</i></div>'}</div>
-        <div class="pp-num">N° ${String(i + 1).padStart(2,'0')}/${total}${cafe.isNew ? '<b>NUEVO</b>' : ''}</div>
+        <div class="pp-num">${o.folio ? `FOLIO ${esc(o.folio)}<br>` : ''}N° ${String(i + 1).padStart(2,'0')}/${total}${cafe.isNew ? '<b>NUEVO</b>' : ''}</div>
       </div>
       <div class="pp-logo ${style}">${esc(name)}</div>
       <div class="pp-stamp-box">${st ? `<div class="pp-stamp" style="transform:rotate(${rot}deg)">${stampImg(o.stampStyle || 'coffee', 92)}<div class="pp-stamp-date">${esc(st.label || bkDate(st.timestamp))}</div></div>` : '<span>Espacio para tu sello</span>'}</div>
@@ -8475,8 +8603,8 @@ else window.addEventListener('load', fmcMejoras2);
     const list = (typeof visibleCafes === 'function' ? visibleCafes() : []).slice().sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity:'base' }));
     const v = typeof visited !== 'undefined' ? visited : {};
     const style = typeof selectedStampStyle !== 'undefined' ? selectedStampStyle : 'coffee';
-    const pages = [coverHtml(3, ''), guideHtml()];
-    list.forEach((c, i) => { const raw = v[c.name]; const has = typeof stampOf === 'function' ? stampOf(raw) : raw; pages.push(cafePageHtml(c.name, i, list.length, { stamp: has ? (typeof raw === 'object' ? raw : { label: String(raw) }) : null, stampStyle: style })); });
+    const pages = [coverHtml(3, '', window.myPassport && window.myPassport.folio), guideHtml()];
+    list.forEach((c, i) => { const raw = v[c.name]; const has = typeof stampOf === 'function' ? stampOf(raw) : raw; pages.push(cafePageHtml(c.name, i, list.length, { stamp: has ? (typeof raw === 'object' ? raw : { label: String(raw) }) : null, stampStyle: style, folio: window.myPassport && window.myPassport.folio })); });
     const n = list.filter(c => typeof stampOf === 'function' ? stampOf(v[c.name]) : v[c.name]).length;
     return finish(pages, `${n} de ${list.length} cafés sellados`);
   }

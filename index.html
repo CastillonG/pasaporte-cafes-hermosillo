@@ -1973,6 +1973,19 @@
     .admin-medals .am { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; background:#f3e3cf; color:#6b4423; border-radius:99px; padding:3px 9px; }
     .admin-grant { border:1.5px solid #c9a27a; background:#fffaf0; color:#6b4423; border-radius:10px; padding:7px 10px; font-weight:800; font-size:12px; cursor:pointer; }
     .admin-grant.on { background:#6b3a1e; color:#fff; border-color:#6b3a1e; }
+    .my-rating-chip { margin-top:4px; font-size:9.5px; font-weight:800; line-height:1.2; color:#6b3a1e; background:rgba(201,138,62,.16); border-radius:99px; padding:2px 6px; white-space:nowrap; }
+    html.theme-p3 .my-rating-chip { color:#ffd9a8; background:rgba(255,138,31,.16); }
+    .stamp-item.stamped .my-rating-chip { color:#fff3df; background:rgba(255,255,255,.2); }
+    .sheet-my-rating:empty { display:none; }
+    .sheet-my-rating { margin:10px 0 4px; padding:12px 14px; border-radius:16px; background:rgba(201,138,62,.1); border:1.5px dashed rgba(var(--esp-rgb),.25); }
+    .smr-title { font-weight:800; font-size:13px; color:var(--dark); margin-bottom:6px; }
+    .smr-title small { font-weight:600; opacity:.7; margin-left:4px; }
+    .smr-row { display:flex; justify-content:space-between; font-size:13px; padding:3px 0; color:var(--dark); }
+    .smr-row span { opacity:.85; }
+    .smr-level { margin-top:6px; font-size:12.5px; font-weight:800; color:#2f6b45; }
+    html.theme-p3 .sheet-my-rating { background:rgba(255,138,31,.07); border-color:rgba(255,138,31,.3); }
+    html.theme-p3 .smr-title, html.theme-p3 .smr-row { color:#f6e6d4; }
+    html.theme-p3 .smr-level { color:#7fd49a; }
     /* ── Bloqueo del fondo: con cualquier menú o ventana abierta, lo de atrás no se mueve ni se toca ── */
     html.ui-locked, html.ui-locked body { overflow:hidden!important; overscroll-behavior:none; }
     html.ui-locked body { position:fixed; left:0; right:0; width:100%; }
@@ -3050,6 +3063,7 @@
       <div class="sheet-address" id="sheet-address">📍 —</div>
       <a class="sheet-gmaps-link" id="sheet-gmaps-link" href="#" target="_blank" rel="noopener">🔎 Buscar en Google</a>
       <div class="sheet-google" id="sheet-google"></div>
+      <div class="sheet-my-rating" id="sheet-my-rating"></div>
       <button class="postcard-open-btn" id="postcard-open-btn" onclick="openPostcardComposer()" title="Mandar postal a un amigo"><img src="assets/iconos/postal.webp" alt="" width="34" height="27" decoding="async"> Mandar postal</button>
       <div class="sheet-section-title">Especialidades</div>
       <div class="menu-tags" id="sheet-menu"></div>
@@ -3751,6 +3765,7 @@
         if (window.p3Api) window.p3Api.closeSeasonIfNeeded().catch(e => console.error('Cierre de temporada:', e));
         recordActivity(ref, snap.exists() ? snap.data() : {});
         syncMedalGrants(snap.exists() ? snap.data() : {});
+        backfillMyRatings(snap.exists() ? snap.data() : {});
         const tutorialShown = window.maybeShowTutorial ? window.maybeShowTutorial(snap.exists() ? snap.data().tutorialSeen : '') : false;
         if (window.maybeShowAnnouncement && !tutorialShown) window.maybeShowAnnouncement(snap.exists() ? snap.data().announcementSeen : '');
         if (window.updateStampAnimationSummary) window.updateStampAnimationSummary();
@@ -4193,6 +4208,26 @@
     };
 
     // ── Firestore: medallas ──
+    // Lo que calificaste en tu última postal de cada café (se muestra en su sello y en su ficha).
+    window.saveMyRating = async function(cafeName, r) {
+      window.myRatings = { ...(window.myRatings || {}), [cafeName]: r };
+      try {
+        if (CONFIGURED && currentUser) await setDoc(doc(db, 'users', currentUser.uid), { myRatings: { [cafeName]: r } }, { merge:true });
+        else localStorage.setItem('cafeMyRatings', JSON.stringify(window.myRatings));
+      } catch (e) { console.warn('Calificación no guardada', e); }
+    };
+    async function backfillMyRatings(data) {
+      if (data && data.myRatings) return;
+      try {
+        const list = await window.p3Api.loadSentPostcards();   // ya viene de la más nueva a la más vieja
+        const out = {};
+        list.forEach(p => { if (p.cafeName && !out[p.cafeName]) out[p.cafeName] = { flavor:p.flavor, ambience:p.ambience, price:p.price, level:p.level, at:p.createdAt || '' }; });
+        window.myRatings = out;
+        await setDoc(doc(db, 'users', currentUser.uid), { myRatings: out }, { merge:true });
+        if (window.renderPassport) window.renderPassport();
+      } catch (e) { console.warn('No se pudieron recuperar tus calificaciones', e && e.code); }
+    }
+
     window.saveMedals = async function(add) {
       if (CONFIGURED && currentUser) {
         await setDoc(doc(db, 'users', currentUser.uid), { medals: add }, { merge:true });
@@ -4354,6 +4389,7 @@
       selectedStampAnimation = localStorage.getItem('cafeStampAnimation') || 'cup_fill';
       ownedStoreItems = JSON.parse(localStorage.getItem('cafeOwnedStoreItems') || '{}');
       try { applyMedalsData({ medals: JSON.parse(localStorage.getItem('cafeMedals') || '{}') }); } catch (e) { applyMedalsData({}); }
+      try { window.myRatings = JSON.parse(localStorage.getItem('cafeMyRatings') || '{}'); } catch (e) { window.myRatings = {}; }
       equippedCosmetic = localStorage.getItem('cafeEquippedCosmetic') || '';
       selectedPet = localStorage.getItem('cafeSelectedPet') || '';
       selectedStampStyle = localStorage.getItem('cafeSelectedStampStyle') || 'coffee';
@@ -5003,6 +5039,7 @@ const STAMP_SVGS = {
       passportModeEnabled = d.passportModeEnabled === true;
       window.closedPassports = d.closedPassports && typeof d.closedPassports === 'object' ? d.closedPassports : {};
       applyMedalsData(d);
+      window.myRatings = d.myRatings && typeof d.myRatings === 'object' ? d.myRatings : {};
       if (d.appTheme && window.applyAppTheme) window.applyAppTheme(d.appTheme, false);
       if (window.renderClosedPassportsButton) window.renderClosedPassportsButton();
     }
@@ -6945,6 +6982,7 @@ const STAMP_SVGS = {
 
       document.getElementById('sheet-menu').innerHTML =
         cafe.menu.map(m => `<span class="menu-tag">${m}</span>`).join('');
+      renderMyRatingSheet(cafe);
 
       const dayNames = { lun:'Lun', mar:'Mar', mie:'Mié', jue:'Jue', vie:'Vie', sab:'Sáb', dom:'Dom' };
       document.getElementById('sheet-hours').innerHTML =
@@ -7039,6 +7077,23 @@ window.doCheckin = async function() {
       el.innerHTML = `<div class="cp-coin">☕</div><div class="cp-main"><div class="cp-value">${coffeePoints}</div><div class="cp-label">CoffeePoints</div><div class="cp-sub">+${POSTCARD_POINTS} por postal · ${left ? `Te queda ${left} postal hoy` : 'Ya mandaste tu postal de hoy'}</div></div><button class="cp-btn" onclick="openStore()">Canjear</button>`;
     }
     window.renderCoffeePointsCard = renderCoffeePointsCard;
+    function myRatingChip(name){
+      const r = (window.myRatings || {})[name]; if (!r) return '';
+      const n = v => String(v).replace('.5','½');
+      return `<div class="my-rating-chip" title="Tu calificación: sabor ${n(r.flavor)}, ambiente ${n(r.ambience)}">☕${n(r.flavor)} 🪑${n(r.ambience)}</div>`;
+    }
+    function renderMyRatingSheet(cafe){
+      const el = document.getElementById('sheet-my-rating'); if (!el) return;
+      const r = (window.myRatings || {})[cafe.name];
+      if (!r) { el.innerHTML = ''; return; }
+      const n = v => String(v).replace('.5','½');
+      el.innerHTML = `<div class="smr-title">✉️ Tu calificación <small>de tu última postal</small></div>
+        <div class="smr-row"><span>☕ Sabor</span><b>${n(r.flavor)} / 5</b></div>
+        <div class="smr-row"><span>🪑 Ambiente</span><b>${n(r.ambience)} / 5</b></div>
+        <div class="smr-row"><span>💸 Precio</span><b>${escHtml(pcCaption('price', r.price))}</b></div>
+        ${r.level ? `<div class="smr-level">${escHtml(r.level)}</div>` : ''}`;
+    }
+    window.renderMyRatingSheet = renderMyRatingSheet;
     function renderPassport() {
       updatePassportIdCard();
       updateStampAnimationSummary();
@@ -7057,13 +7112,14 @@ window.doCheckin = async function() {
       evaluateMedals();
 
       renderCoffeePointsCard();
-      document.getElementById('stamps-grid').innerHTML = routeCafes.map(c => {
+      document.getElementById('stamps-grid').innerHTML = [...routeCafes].sort((a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'})).map(c => {
         const v = stampOf(visited[c.name]);
         return `
           <div class="stamp-item ${v ? 'stamped' : ''}" onclick="openCafeSheet('${encodeURIComponent(c.name)}')">
             ${isPassportCafe(c) && !passportModeEnabled ? '<span style="position:absolute;top:4px;right:5px;width:13px;height:16px;">'+PASSPORT_MINI+'</span>' : ''}<span class="stamp-emoji">${v ? stampImg(selectedStampStyle, 40) : '○'}</span>
             ${c.isNew ? '<span class="new-badge">Nuevo</span>' : ''}<div class="stamp-name">${c.name}</div>
             ${v ? `<div class="stamp-date">${getVisitLabel(v)}</div>` : ''}
+            ${myRatingChip(c.name)}
           </div>`;
       }).join('');
     }
@@ -7637,6 +7693,7 @@ function fmcMejoras(){
       postcardDraft = null;
       renderCoffeePointsCard();
       document.getElementById('postcard-draft-card')?.classList.add('flying');
+      if (window.saveMyRating) window.saveMyRating(d.cafe.name, { flavor:d.flavor, ambience:d.ambience, price:d.price, level:d.level, at:new Date().toISOString() }).then(() => window.renderPassport && window.renderPassport());
       setTimeout(() => showPostcardSent(d, friend), 850);
     } catch (e) {
       console.error(e);
@@ -8242,8 +8299,17 @@ else window.addEventListener('load', fmcMejoras2);
     if (g.businessStatus && g.businessStatus !== 'OPERATIONAL') parts.push(`<span class="g-warn">${g.businessStatus === 'CLOSED_PERMANENTLY' ? 'Cerrado permanentemente' : 'Cerrado temporalmente'}</span>`);
     el.innerHTML = parts.length ? `<a class="g-row" href="${esc(g.googleMapsUri || '#')}" target="_blank" rel="noopener">${parts.join('<span class="g-dot">·</span>')}<span class="g-attr">Google Maps</span></a>` : '';
   }
+  // Calificación y gasto por persona tomados de la lista oficial en Google Maps (dic 2026). Se usan mientras no haya clave de Places.
+  const GOOGLE_SNAPSHOT = {"Ágape Café":[4.8,54,100,200],"Aletto Café":[4.8,81,1,200],"Café Central":[4.6,890,100,200],"Cafelita":[5.0,7,100,200],"ROOCÖ Café":[4.9,59,100,200],"Flor del Desierto Café":[4.6,103,100,200],"Clarity - Brew Bar":[4.7,59,1,100],"Colibrí Café":[4.7,687,200,300],"Dante y Nova Café":[4.6,390,100,200],"Dos Raíces Casa Tostadora":[4.5,163,100,200],"El Chapucero | Café":[4.7,164,100,200],"El Idilio Café":[4.9,53,100,200],"Enclave Libros y Café":[4.6,124,100,200],"Griegos Cafe Grand Kino":[4.8,206,100,200],"HORIZON COFFEE HOUSE":[4.6,105,100,200],"Josefina Cafe":[4.7,180,100,200],"MASALA CAFÉ":[4.6,224,100,200],"Café Modular":[4.8,54,100,200],"Órbita Anticafé":[4.8,123,100,200],"Perséfone Café":[4.8,106,100,200],"Pura Vida - Cafeteria & Brunch":[4.3,54,100,200],"Renacer Café":[4.6,214,100,200],"Social Café":[4.8,44,100,200],"Sonora Classic Rock Café":[4.8,342,100,200],"Tertulia Café":[4.9,44,100,200],"Tomomi Café":[4.8,93,100,200],"zanati coffee and tea house":[4.4,29,100,200],"Contempla Café":[4.9,133,100,200],"Mattina Coffee":[4.7,51,100,200],"Phantoma Coffee & Matcha":[4.9,90,100,200],"Sobremesa Coffee & Community":[4.9,126,100,200],"Sora.Coffee":[5.0,23,100,200],"the moon club café":[4.6,92,100,200],"Marea Cafetería y Postres":[5.0,16,1,200],"AOME":[4.9,26,100,200],"Claiton Coffee":[5.0,41,100,200],"COFFEEPOINT Suc. Benito Juárez":[4.6,838,100,200],"Casazul coffee and bakery":[4.8,100,100,200],"Meri Meri Coffee Community":[4.6,816,100,200],"PALOMINA COFFEE SHOP":[4.5,146,200,300]};
+  function snapshotFor(cafe){
+    const g = GOOGLE_SNAPSHOT[cafe.name]; if (!g) return null;
+    const city = /sonora|son\./i.test(cafe.address||'') ? '' : ', Hermosillo, Sonora';
+    return { rating:g[0], userRatingCount:g[1], priceRange:{ startPrice:{units:g[2]}, endPrice:{units:g[3]} },
+      googleMapsUri:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(cafe.name+', '+(cafe.address||'')+city) };
+  }
+  window.cafeGoogleSnapshot = snapshotFor;
   window.loadGoogleLive = async function(cafe){
-    if (!GOOGLE_PLACES_API_KEY) { renderGoogle(cafe, null); return; }
+    if (!GOOGLE_PLACES_API_KEY) { renderGoogle(cafe, snapshotFor(cafe)); return; }
     const hit = gCache.get(cafe.name);
     if (hit && Date.now() - hit.at < G_TTL) { renderGoogle(cafe, hit.data); return; }
     if (hit && hit.loading) return;

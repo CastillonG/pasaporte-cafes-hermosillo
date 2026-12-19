@@ -1973,6 +1973,14 @@
     .admin-medals .am { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; background:#f3e3cf; color:#6b4423; border-radius:99px; padding:3px 9px; }
     .admin-grant { border:1.5px solid #c9a27a; background:#fffaf0; color:#6b4423; border-radius:10px; padding:7px 10px; font-weight:800; font-size:12px; cursor:pointer; }
     .admin-grant.on { background:#6b3a1e; color:#fff; border-color:#6b3a1e; }
+    /* ── Bloqueo del fondo: con cualquier menú o ventana abierta, lo de atrás no se mueve ni se toca ── */
+    html.ui-locked, html.ui-locked body { overflow:hidden!important; overscroll-behavior:none; }
+    html.ui-locked body { position:fixed; left:0; right:0; width:100%; }
+    html.ui-locked .friends-fab { opacity:0; pointer-events:none; }
+    .overlay, .friends-drawer-backdrop, .survey-popup { overscroll-behavior:contain; }
+    .overlay .cafe-sheet, .overlay .modal-sheet, .main-menu { overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+    #ui-shield { position:fixed; inset:0; z-index:1445; background:rgba(35,18,9,.32); opacity:0; pointer-events:none; transition:opacity .22s; -webkit-tap-highlight-color:transparent; }
+    html.menu-shield #ui-shield { opacity:1; pointer-events:auto; }
     .pc-sent { text-align:center; padding:18px 6px 6px; animation:pcSentIn .35s ease-out both; }
     @keyframes pcSentIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
     .pc-sent-icon { font-size:42px; }
@@ -2846,6 +2854,7 @@
   </div>
 
 
+  <div id="ui-shield" aria-hidden="true"></div>
   <button class="friends-fab" id="friends-fab" onclick="openFriendsDrawer()" aria-label="Amigos">👥<span class="friends-count" id="friends-count">0</span></button>
 
   <div class="friends-drawer-backdrop" id="friends-drawer-backdrop" onclick="closeFriendsDrawer(event)">
@@ -5448,6 +5457,37 @@ const STAMP_SVGS = {
     }
     function closeMainMenu() { document.getElementById('main-menu').classList.remove('open'); }
     window.toggleMainMenu = toggleMainMenu;
+
+    // Bloquea el fondo mientras haya un menú, panel o ventana abierta (cosméticos, tienda, postales, todo).
+    (function lockBackgroundWhenOpen(){
+      const OPEN = '.overlay.open, .friends-drawer-backdrop.open, .survey-popup.show, #main-menu.open, #user-dropdown.open';
+      const MENUS = '#main-menu.open, #user-dropdown.open';
+      const html = document.documentElement;
+      let locked = false, savedY = 0, queued = false;
+      function update(){
+        queued = false;
+        const any = !!document.querySelector(OPEN);
+        html.classList.toggle('menu-shield', !!document.querySelector(MENUS) && !document.querySelector('.overlay.open, .friends-drawer-backdrop.open'));
+        if (any === locked) return;
+        locked = any;
+        if (any) { savedY = window.scrollY || 0; document.body.style.top = (-savedY) + 'px'; html.classList.add('ui-locked'); }
+        else { html.classList.remove('ui-locked'); document.body.style.top = ''; window.scrollTo({ top: savedY, behavior: 'instant' }); }
+      }
+      const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      new MutationObserver(schedule).observe(document.body, { subtree:true, attributes:true, attributeFilter:['class'] });
+      document.getElementById('ui-shield')?.addEventListener('click', e => {
+        e.stopPropagation(); closeMainMenu();
+        document.getElementById('user-dropdown')?.classList.remove('open');
+      });
+      // Evita que el gesto "pase" al fondo en iPhone cuando se arrastra sobre el oscurecido.
+      document.addEventListener('touchmove', e => {
+        if (!locked) return;
+        const t = e.target;
+        if (t.closest && (t.closest('.cafe-sheet, .modal-sheet, .main-menu, .friends-drawer, .survey-popup-card, .ip-card, .md-card, .postcard-view, .leaflet-container, [data-scroll]'))) return;
+        let el = t; while (el && el !== document.body) { const cs = getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)) return; el = el.parentElement; }
+        e.preventDefault();
+      }, { passive:false });
+    })();
 
     function openStore() { if (isOwnerAccount()) { closeMainMenu(); return; } closeMainMenu(); renderStore(); document.getElementById('store-overlay').classList.add('open'); }
     function closeStore(e) { if (!e || e.target === document.getElementById('store-overlay')) document.getElementById('store-overlay').classList.remove('open'); }

@@ -328,6 +328,65 @@
     .bk-nophoto { font-size:12px; color:rgba(122,63,37,.6); font-style:italic; }
     .bk-end { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#7a3f25; font-family:Georgia,serif; font-size:18px; text-align:center; }
     .bk-end img { width:54px; opacity:.7; }
+    /* ── Pasaporte en 3D ── */
+    .open-passport-btn { display:flex; align-items:center; gap:14px; width:calc(100% - 32px); max-width:668px; margin:12px auto 0; padding:12px 16px; border-radius:16px; border:0; background:#262a25; color:#f0a44b; font:inherit; text-align:left; cursor:pointer; box-shadow:0 8px 18px rgba(0,0,0,.22); }
+    .open-passport-btn b { display:block; font-size:15px; color:#f6b25c; }
+    .open-passport-btn small { display:block; font-size:12px; color:#e9d6bd; margin-top:2px; }
+    .open-passport-btn .opb-arrow { margin-left:auto; font-size:26px; color:#f6b25c; }
+    .opb-mini { width:34px; height:46px; flex:none; border-radius:3px 6px 6px 3px; background:linear-gradient(90deg,#1b1e1a 0 4px,#2f342e 4px); box-shadow:inset -2px 0 0 rgba(255,255,255,.06),2px 3px 6px rgba(0,0,0,.4); position:relative; transform:perspective(120px) rotateY(-18deg); }
+    .opb-mini::after { content:''; position:absolute; left:10px; top:13px; width:16px; height:16px; border-radius:50%; background:#e8892b; }
+    .book-stage { perspective:1800px; --bk-rx:16deg; --bk-ry:0deg; }
+    #passport-book { transform:rotateX(var(--bk-rx)) rotateY(var(--bk-ry)); transform-style:preserve-3d; transition:transform .35s ease-out; filter:drop-shadow(0 28px 26px rgba(0,0,0,.55)) drop-shadow(0 4px 3px rgba(0,0,0,.35)); }
+    .book-overlay.bk-opened #passport-book { animation:bkIntro .9s cubic-bezier(.2,.8,.2,1); }
+    @keyframes bkIntro { from { transform:rotateX(55deg) rotateZ(-8deg) translateY(60px) scale(.8); opacity:0; } to { transform:rotateX(var(--bk-rx)) rotateY(var(--bk-ry)); opacity:1; } }
+    .book-overlay { background:radial-gradient(ellipse at 50% 35%,#5b3a22 0%,#2a1910 55%,#0d0805 100%); }
+    .book-overlay::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(92deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),repeating-linear-gradient(88deg,rgba(0,0,0,.08) 0 1px,transparent 1px 23px); pointer-events:none; }
+    .pp-cover { background:#262a25; color:#e8892b; background-image:radial-gradient(circle at 30% 20%,rgba(255,255,255,.06),transparent 55%),repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px); box-shadow:inset 8px 0 14px rgba(0,0,0,.45),inset -2px 0 0 rgba(255,255,255,.05); }
+    .pp-cover-inner { position:relative; height:100%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px 22px; text-align:center; }
+    .pp-cover-title { font-family:Georgia,'Times New Roman',serif; font-weight:700; font-size:34px; letter-spacing:.04em; line-height:1; text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,200,120,.25); }
+    .pp-cover-title small { display:block; font-size:15px; letter-spacing:.12em; margin-top:4px; }
+    .pp-cover-bottom small { margin:0 0 2px; }
+    .pp-cover-bottom { font-size:40px; }
+    .pp-cover-art { width:72%; margin:12px 0; color:#e8892b; filter:drop-shadow(0 1px 0 rgba(0,0,0,.6)); }
+    .pp-cover-art svg { width:100%; display:block; }
+    .pp-edition { position:absolute; right:18px; top:18px; width:54px; height:54px; border:2px solid #e8892b; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(-14deg); }
+    .pp-edition span { font-family:Georgia,serif; font-size:22px; font-weight:700; line-height:1; }
+    .pp-edition small { font-size:7px; letter-spacing:.1em; }
+    .pp-cover-sub { position:absolute; bottom:18px; left:0; right:0; font-size:11px; letter-spacing:.14em; color:#d9b98f; }
+    .pp-back-art { width:40%; opacity:.5; }
+    .pp-back-label { font-size:11px; letter-spacing:.24em; color:#d9b98f; }
+    .pp-page { background:#f4f1e8; color:#2a2622; background-image:linear-gradient(90deg,rgba(0,0,0,.06),transparent 7%,transparent 93%,rgba(0,0,0,.05)),radial-gradient(circle at 70% 30%,rgba(255,255,255,.6),transparent 60%); box-shadow:none; }
+    .pp-cafe { position:relative; height:100%; box-sizing:border-box; padding:18px 18px 14px; display:flex; flex-direction:column; align-items:center; }
+    .pp-top { width:100%; display:flex; justify-content:space-between; align-items:flex-start; }
+    .pp-dots { display:grid; gap:2px; font-size:9px; letter-spacing:.06em; color:#3b3530; }
+    .pp-dots div { display:flex; gap:6px; align-items:center; }
+    .pp-dots span { width:52px; font-size:8.5px; text-transform:uppercase; color:#6f655b; }
+    .pp-dots i { font-style:normal; color:#cfc6b8; }
+    .pp-num { font-family:monospace; font-size:10px; color:#8a7f73; text-align:right; }
+    .pp-num b { display:block; margin-top:4px; font-family:inherit; font-size:9px; color:#fff; background:#c9341f; border-radius:99px; padding:2px 7px; letter-spacing:.08em; }
+    .pp-logo { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; padding:8px 4px; color:#1f1b18; line-height:1.05; max-height:38%; }
+    .pp-logo-serif { font-family:Georgia,serif; font-size:30px; font-weight:400; letter-spacing:.06em; }
+    .pp-logo-sans { font-family:'DM Sans',system-ui,sans-serif; font-weight:800; font-size:28px; text-transform:uppercase; letter-spacing:.02em; }
+    .pp-logo-script { font-family:'Brush Script MT','Segoe Script','Snell Roundhand',cursive; font-size:36px; font-style:italic; }
+    .pp-logo-mono { font-family:'Courier New',monospace; font-size:24px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    .pp-logo-wide { font-family:'DM Sans',system-ui,sans-serif; font-weight:400; font-size:20px; letter-spacing:.32em; text-transform:uppercase; }
+    .pp-stamp-box { width:78%; min-height:120px; border:1.5px dashed #cfc6b8; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:11px; color:#a99e90; letter-spacing:.08em; text-transform:uppercase; }
+    .pp-stamp { display:flex; flex-direction:column; align-items:center; mix-blend-mode:multiply; }
+    .pp-stamp img, .pp-stamp .stamp-svg { width:92px !important; height:92px !important; opacity:.9; filter:contrast(1.1); }
+    .pp-stamp-date { font-family:monospace; font-size:11px; color:#a0332a; border:1.5px solid #a0332a; padding:1px 7px; border-radius:4px; margin-top:3px; text-transform:none; letter-spacing:0; }
+    .pp-photo { position:absolute; right:14px; top:46%; padding:4px 4px 14px; }
+    .pp-photo img { width:62px; height:62px; }
+    .pp-bottom { width:100%; display:flex; gap:10px; align-items:flex-end; margin-top:auto; padding-top:10px; }
+    .pp-qr { flex:none; width:34px; height:34px; background:conic-gradient(#3b3530 25%,transparent 0 50%,#3b3530 0 75%,transparent 0) 0 0/8px 8px; border:3px solid #3b3530; border-radius:2px; opacity:.75; }
+    .pp-promo { flex:1; font-size:9.5px; line-height:1.35; color:#4c443d; text-align:right; }
+    .pp-promo b { display:block; font-size:8.5px; letter-spacing:.12em; color:#2a2622; }
+    .pp-promo em { color:#a99e90; }
+    .pp-guide { height:100%; box-sizing:border-box; padding:28px 24px; display:flex; flex-direction:column; }
+    .pp-guide-title { font-family:Georgia,serif; font-weight:700; color:#c9341f; letter-spacing:.14em; font-size:18px; margin-bottom:14px; }
+    .pp-guide ol { margin:0; padding-left:18px; display:grid; gap:10px; font-size:13px; line-height:1.4; color:#3b3530; }
+    .pp-guide-foot { margin-top:auto; font-size:10px; letter-spacing:.2em; color:#8a7f73; }
+    .pp-page .bk-id-head, .pp-page .bk-id-row span, .pp-page .bk-mrz { color:#6f655b; }
+    .pp-page .bk-end { color:#3b3530; font-size:15px; padding:20px; }
     .bk-fallback { display:grid; gap:12px; max-height:70vh; overflow:auto; }
     .bk-fallback .bk-page { min-height:420px; border-radius:6px; }
 
@@ -2978,6 +3037,7 @@
         <div class="progress-label" id="progress-label">0 de 32 sellos</div>
       </div>
     </div>
+    <button class="open-passport-btn" id="open-passport-btn" onclick="openCurrentPassportBook()"><span class="opb-mini" aria-hidden="true"></span><span><b>Abrir mi pasaporte</b><small>Hojéalo en 3D, página por página</small></span><span class="opb-arrow">›</span></button>
     <button class="closed-passports-btn" id="closed-passports-btn" onclick="openClosedPassports()" style="display:none">📕 Pasaportes cerrados <span id="closed-passports-count"></span></button>
     <div class="passport-actions">
       <button class="medals-btn" onclick="openMedalsModal()">
@@ -8354,45 +8414,113 @@ else window.addEventListener('load', fmcMejoras2);
   window.closeClosedPassports = function(e){ if (!e || e.target === document.getElementById('closed-overlay')) document.getElementById('closed-overlay').classList.remove('open'); };
 
   let book = null;
-  function bookPages(p){
-    const stamps = Object.entries(p.stamps || {}).sort((a, b) => String(a[1].timestamp).localeCompare(String(b[1].timestamp)));
-    const stampSrc = `assets/sellos/${['gold_star_stamp','coffee_bean_stamp','lightning_stamp'].includes(p.stampStyle) ? p.stampStyle : 'coffee'}.webp`;
-    const date = iso => iso ? new Date(iso).toLocaleDateString('es-MX', { day:'numeric', month:'long', year:'numeric' }) : '';
-    const pages = [];
-    pages.push(`<div class="bk-page bk-cover" data-density="hard"><div class="bk-cover-inner"><div class="bk-crest"><img src="assets/iconos/pasaporte.webp" alt="" decoding="async"></div><div class="bk-cover-kicker">FIND MY COFFEE · HERMOSILLO</div><div class="bk-cover-title">PASAPORTE</div><div class="bk-cover-sub">${esc(p.name)}</div></div></div>`);
-    pages.push(`<div class="bk-page"><div class="bk-id"><div class="bk-id-head">DATOS DEL TITULAR</div><div class="bk-id-photo">${avatarSvg(p.avatar || 'classic', false, false, { cosmetic: '', pet: '' })}</div><div class="bk-id-row"><span>Nombre</span><b>${esc(p.holder || '—')}</b></div><div class="bk-id-row"><span>Temporada</span><b>${esc(p.season || '')}</b></div><div class="bk-id-row"><span>Sellos</span><b>${p.count}</b></div><div class="bk-id-row"><span>Cerrado</span><b>${esc(date(p.closedAt))}</b></div><div class="bk-mrz">P&lt;HMO&lt;FINDMYCOFFEE&lt;&lt;${esc(String(p.id).toUpperCase())}&lt;&lt;&lt;</div></div></div>`);
-    stamps.forEach(([name, st], i) => {
-      const rot = ((i * 37) % 17) - 8;
-      pages.push(`<div class="bk-page"><div class="bk-visa"><div class="bk-visa-num">${String(i + 1).padStart(2,'0')}</div>
-        <div class="bk-stamp" style="transform:rotate(${rot}deg)">${stampImg(p.stampStyle || 'coffee', 104)}<div class="bk-stamp-name">${esc(name)}</div><div class="bk-stamp-date">${esc(st.label || date(st.timestamp))}</div></div>
-        ${st.photo && (st.photo.id || st.photo.url) ? `<div class="bk-polaroid" style="transform:rotate(${-rot / 2}deg)"><img ${st.photo.id ? `data-photo-id="${esc(st.photo.id)}"` : `src="${esc(st.photo.url)}"`} alt="Recuerdo en ${esc(name)}" decoding="async"></div>` : '<div class="bk-nophoto">Sin foto de este día</div>'}
-      </div></div>`);
-    });
-    pages.push(`<div class="bk-page"><div class="bk-end"><img src="assets/iconos/pasaporte.webp" alt="" decoding="async"><div>Fin del ${esc(p.name)}</div><small>${p.count} cafés sellados</small></div></div>`);
-    if (pages.length % 2) pages.push('<div class="bk-page"><div class="bk-blank"></div></div>');
-    pages.push('<div class="bk-page bk-cover bk-back" data-density="hard"><div class="bk-cover-inner"><div class="bk-cover-kicker">FIND MY COFFEE</div></div></div>');
+  // Promociones exclusivas del pasaporte por café (texto tal cual viene impreso). Vacío = "por confirmar".
+  const PASSPORT_PROMOS = {};
+  window.PASSPORT_PROMOS = PASSPORT_PROMOS;
+  const LOGO_STYLES = ['pp-logo-serif','pp-logo-sans','pp-logo-script','pp-logo-mono','pp-logo-wide'];
+  const hash = t => [...String(t)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const bkDate = iso => iso ? new Date(iso).toLocaleDateString('es-MX', { day:'numeric', month:'short', year:'numeric' }) : '';
+  const dots = v => { const n = Math.round(Number(v) || 0); return '●'.repeat(n) + '<i>' + '●'.repeat(Math.max(0, 5 - n)) + '</i>'; };
+  const DESERT_SVG = `<svg viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="120" cy="52" r="26" fill="currentColor" stroke="none" opacity=".9"/><path d="M8 118 L58 72 L84 96 L112 70 L150 104 L192 80"/><path d="M40 140 V62 a8 8 0 0 1 16 0 V140 M40 98 H28 V78 M56 90 H68 V70"/><path d="M150 64 l6-8 4 6 6-2 -2 8 6 6 -8 0 -4 8"/><path d="M98 132 h34 a0 0 0 0 1 0 0 c0 9 -8 14 -17 14 s-17-5 -17-14z M132 134 c7 0 7 9 0 9"/></svg>`;
+  function coverHtml(edition, sub){
+    return `<div class="bk-page pp-cover" data-density="hard"><div class="pp-cover-inner">
+      <div class="pp-cover-title">PASAPORTE<small>DE CAFÉS</small></div>
+      <div class="pp-cover-art">${DESERT_SVG}</div>
+      <div class="pp-cover-title pp-cover-bottom"><small>DEL</small>DESIERTO</div>
+      <div class="pp-edition"><span>${edition}</span><small>EDICIÓN</small></div>
+      ${sub ? `<div class="pp-cover-sub">${esc(sub)}</div>` : ''}
+    </div></div>`;
+  }
+  function guideHtml(){
+    return `<div class="bk-page pp-page"><div class="pp-guide"><div class="pp-guide-title">GUÍA DE USO</div>
+      <ol><li>Visita cualquier café de este pasaporte.</li><li>Pide tu sello en la app al pagar.</li><li>Califica sabor, ambiente y precio con una postal.</li><li>Aprovecha la promoción exclusiva de cada página.</li><li>Llena las 40 páginas y gana tu medalla 100%.</li></ol>
+      <div class="pp-guide-foot">FIND MY COFFEE · HERMOSILLO</div></div></div>`;
+  }
+  // Una página por café, como el pasaporte impreso.
+  function cafePageHtml(name, i, total, o){
+    const cafe = (typeof cafes !== 'undefined' ? cafes : []).find(c => c.name === name) || { name };
+    const r = (window.myRatings || {})[name];
+    const promo = PASSPORT_PROMOS[name];
+    const rot = ((hash(name) % 19) - 9);
+    const style = LOGO_STYLES[hash(name) % LOGO_STYLES.length];
+    const st = o.stamp;
+    return `<div class="bk-page pp-page"><div class="pp-cafe">
+      <div class="pp-top">
+        <div class="pp-dots">${r ? `<div><span>Sabor</span>${dots(r.flavor)}</div><div><span>Ambiente</span>${dots(r.ambience)}</div><div><span>Precio</span>${dots(r.price)}</div>` : '<div class="pp-dots-empty"><span>Sabor</span><i>●●●●●</i></div><div class="pp-dots-empty"><span>Ambiente</span><i>●●●●●</i></div><div class="pp-dots-empty"><span>Precio</span><i>●●●●●</i></div>'}</div>
+        <div class="pp-num">N° ${String(i + 1).padStart(2,'0')}/${total}${cafe.isNew ? '<b>NUEVO</b>' : ''}</div>
+      </div>
+      <div class="pp-logo ${style}">${esc(name)}</div>
+      <div class="pp-stamp-box">${st ? `<div class="pp-stamp" style="transform:rotate(${rot}deg)">${stampImg(o.stampStyle || 'coffee', 92)}<div class="pp-stamp-date">${esc(st.label || bkDate(st.timestamp))}</div></div>` : '<span>Espacio para tu sello</span>'}</div>
+      ${st && st.photo && (st.photo.id || st.photo.url) ? `<div class="bk-polaroid pp-photo" style="transform:rotate(${-rot / 2}deg)"><img ${st.photo.id ? `data-photo-id="${esc(st.photo.id)}"` : `src="${esc(st.photo.url)}"`} alt="Recuerdo en ${esc(name)}" decoding="async"></div>` : ''}
+      <div class="pp-bottom"><div class="pp-qr" aria-hidden="true"></div>
+        <div class="pp-promo"><b>PROMOCIÓN PASAPORTE</b>${promo ? esc(promo) : '<em>Por confirmar</em>'}</div></div>
+    </div></div>`;
+  }
+  function finish(pages, label){
+    pages.push(`<div class="bk-page pp-page"><div class="bk-end"><img src="assets/iconos/pasaporte.webp" alt="" decoding="async"><div>${esc(label)}</div></div></div>`);
+    if (pages.length % 2) pages.push('<div class="bk-page pp-page"><div class="bk-blank"></div></div>');
+    pages.push(`<div class="bk-page pp-cover pp-back" data-density="hard"><div class="pp-cover-inner"><div class="pp-cover-art pp-back-art">${DESERT_SVG}</div><div class="pp-back-label">FIND MY COFFEE</div></div></div>`);
     return pages;
+  }
+  // Pasaporte viejo (cerrado): solo los cafés que sí sellaste.
+  function bookPages(p){
+    const stamps = Object.entries(p.stamps || {}).sort((a, b) => a[0].localeCompare(b[0], 'es', { sensitivity:'base' }));
+    const pages = [coverHtml(p.season === 3 ? 3 : 2, p.name)];
+    pages.push(`<div class="bk-page pp-page"><div class="bk-id"><div class="bk-id-head">DATOS DEL TITULAR</div><div class="bk-id-photo">${avatarSvg(p.avatar || 'classic', false, false, { cosmetic: '', pet: '' })}</div><div class="bk-id-row"><span>Nombre</span><b>${esc(p.holder || '—')}</b></div><div class="bk-id-row"><span>Temporada</span><b>${esc(p.season || '')}</b></div><div class="bk-id-row"><span>Sellos</span><b>${p.count}</b></div><div class="bk-id-row"><span>Cerrado</span><b>${esc(bkDate(p.closedAt))}</b></div><div class="bk-mrz">P&lt;HMO&lt;FINDMYCOFFEE&lt;&lt;${esc(String(p.id).toUpperCase())}&lt;&lt;&lt;</div></div></div>`);
+    stamps.forEach(([name, st], i) => pages.push(cafePageHtml(name, i, stamps.length, { stamp: st, stampStyle: p.stampStyle })));
+    return finish(pages, `Fin del ${p.name} · ${p.count} cafés sellados`);
+  }
+  // Pasaporte actual (3ra edición): todas las páginas, selladas o no.
+  function currentPages(){
+    const list = (typeof visibleCafes === 'function' ? visibleCafes() : []).slice().sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity:'base' }));
+    const v = typeof visited !== 'undefined' ? visited : {};
+    const style = typeof selectedStampStyle !== 'undefined' ? selectedStampStyle : 'coffee';
+    const pages = [coverHtml(3, ''), guideHtml()];
+    list.forEach((c, i) => { const raw = v[c.name]; const has = typeof stampOf === 'function' ? stampOf(raw) : raw; pages.push(cafePageHtml(c.name, i, list.length, { stamp: has ? (typeof raw === 'object' ? raw : { label: String(raw) }) : null, stampStyle: style })); });
+    const n = list.filter(c => typeof stampOf === 'function' ? stampOf(v[c.name]) : v[c.name]).length;
+    return finish(pages, `${n} de ${list.length} cafés sellados`);
+  }
+  async function openBook(pages){
+    const ov = document.getElementById('book-overlay'); ov.classList.add('open');
+    const host = document.getElementById('passport-book');
+    if (book) { try { book.destroy(); } catch (e) {} book = null; }
+    host.innerHTML = '';
+    const el = document.createElement('div'); el.className = 'bk-root'; el.innerHTML = pages.join(''); host.appendChild(el);
+    window.hydratePhotos(el);
+    ov.classList.remove('bk-opened'); void ov.offsetWidth; ov.classList.add('bk-opened');
+    try {
+      await loadScript(PAGEFLIP_SRC);
+      book = new St.PageFlip(el, { width: 320, height: 460, size: 'stretch', minWidth: 240, maxWidth: 460, minHeight: 340, maxHeight: 660, showCover: true, usePortrait: true, mobileScrollSupport: false, maxShadowOpacity: 0.6, flippingTime: 800, drawShadow: true });
+      book.loadFromHTML(el.querySelectorAll('.bk-page'));
+      const label = () => {
+        const i = book.getCurrentPageIndex();
+        document.getElementById('book-page-label').textContent = `${i + 1} / ${book.getPageCount()}`;
+        ov.classList.toggle('bk-closed', i === 0 || i === book.getPageCount() - 1);
+      };
+      book.on('flip', label); label();
+    } catch (e) {
+      console.error(e); el.classList.add('bk-fallback');   // sin librería: páginas en scroll
+    }
   }
   window.openPassportBook = async function(id){
     id = decodeURIComponent(id);
     const p = (window.closedPassports || {})[id]; if (!p) return;
     window.closeClosedPassports();
-    const ov = document.getElementById('book-overlay'); ov.classList.add('open');
-    const host = document.getElementById('passport-book');
-    if (book) { try { book.destroy(); } catch (e) {} book = null; }
-    host.innerHTML = '';
-    const el = document.createElement('div'); el.className = 'bk-root'; el.innerHTML = bookPages(p).join(''); host.appendChild(el);
-    window.hydratePhotos(el);
-    try {
-      await loadScript(PAGEFLIP_SRC);
-      book = new St.PageFlip(el, { width: 320, height: 460, size: 'stretch', minWidth: 240, maxWidth: 460, minHeight: 340, maxHeight: 660, showCover: true, usePortrait: true, mobileScrollSupport: false, maxShadowOpacity: 0.45, flippingTime: 700 });
-      book.loadFromHTML(el.querySelectorAll('.bk-page'));
-      const label = () => { document.getElementById('book-page-label').textContent = `${book.getCurrentPageIndex() + 1} / ${book.getPageCount()}`; };
-      book.on('flip', label); label();
-    } catch (e) {
-      console.error(e); el.classList.add('bk-fallback');   // sin librería: páginas en scroll
-    }
+    await openBook(bookPages(p));
   };
+  window.openCurrentPassportBook = () => openBook(currentPages());
+  // Inclinación 3D siguiendo el dedo o el mouse (sin estorbar al pasar hoja).
+  (function(){
+    const ov = document.getElementById('book-overlay'); if (!ov) return;
+    const stage = ov.querySelector('.book-stage');
+    let raf = 0;
+    const tilt = (x, y) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      const rx = 16 - y * 8, ry = x * 10;
+      stage.style.setProperty('--bk-rx', rx.toFixed(1) + 'deg'); stage.style.setProperty('--bk-ry', ry.toFixed(1) + 'deg');
+    }); };
+    ov.addEventListener('pointermove', e => { if (e.buttons) return; tilt(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5); });
+    ov.addEventListener('pointerleave', () => tilt(0, 0));
+  })();
   window.bookFlip = d => { if (book) d > 0 ? book.flipNext() : book.flipPrev(); };
   window.closePassportBook = function(){
     document.getElementById('book-overlay').classList.remove('open');

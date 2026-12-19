@@ -364,6 +364,11 @@
     .pr-req-info { display:flex; flex-direction:column; gap:2px; font-size:12.5px; color:var(--dark); min-width:0; }
     .pr-req-info b { font-family:monospace; font-size:15px; letter-spacing:.08em; }
     .pr-req-info span { opacity:.8; overflow-wrap:anywhere; }
+    .pr-photo-viewer { position:fixed; inset:0; z-index:6000; display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(10,6,3,.92); padding:60px 14px 20px; }
+    .pr-photo-viewer.open { display:flex; }
+    .pr-photo-viewer img { max-width:100%; max-height:calc(100dvh - 110px); object-fit:contain; border-radius:10px; }
+    .pr-pv-title { color:#f3e2cf; font-family:monospace; font-size:14px; letter-spacing:.08em; }
+    .pr-pv-close { position:absolute; top:14px; right:14px; width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.18); color:#fff; font-size:20px; cursor:pointer; }
     .pr-dup { color:#b8322a; font-weight:800; opacity:1 !important; }
     .pr-req-actions { display:flex; gap:8px; margin-top:6px; }
     .pr-req-actions button { padding:8px 12px; border-radius:10px; border:1.5px solid rgba(122,63,37,.3); background:transparent; color:var(--dark); font:inherit; font-weight:800; cursor:pointer; }
@@ -8995,7 +9000,16 @@ else window.addEventListener('load', fmcMejoras2);
   }
   window.viewPassportPhoto = function(id){
     const r = (window._passportReqs || []).find(x => x.id === id); if (!r || !r.photo) return;
-    const w = window.open(''); if (w) w.document.write(`<title>Folio ${esc(r.folio)}</title><body style="margin:0;background:#111;display:flex;justify-content:center"><img src="${r.photo}" style="max-width:100%;height:auto">`);
+    let ov = document.getElementById('pr-photo-viewer');
+    if (!ov) {
+      ov = document.createElement('div'); ov.id = 'pr-photo-viewer'; ov.className = 'pr-photo-viewer';
+      ov.innerHTML = '<button class="pr-pv-close" aria-label="Cerrar foto">✕</button><div class="pr-pv-title"></div><img alt="Hoja del folio">';
+      ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.pr-pv-close')) ov.classList.remove('open'); });
+      document.body.appendChild(ov);
+    }
+    ov.querySelector('img').src = r.photo;
+    ov.querySelector('.pr-pv-title').textContent = `Folio ${r.folio} · ${r.cafe}`;
+    ov.classList.add('open');
   };
   window.reviewPassport = async function(id, approve){
     if (!approve && !confirmReject(id)) return;

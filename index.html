@@ -2715,7 +2715,7 @@
 
     /* Friends floating button and drawer */
     .friends-fab {
-      position:fixed; left:16px; top:70px; z-index:1340; width:48px; height:48px;
+      position:fixed; left:16px; top:auto; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:1340; width:52px; height:52px;
       border-radius:50%; border:2px solid rgba(var(--esp-rgb),.16); background:var(--foam);
       color:#8f8984; font-size:22px; display:flex; align-items:center; justify-content:center;
       cursor:pointer; box-shadow:0 8px 24px rgba(62,31,14,.18);
@@ -3302,7 +3302,7 @@
 
   <div class="overlay" id="passport-register-overlay" onclick="closePassportRegister(event)">
     <div class="cafe-sheet modal-sheet passport-register">
-      <div class="sheet-header"><div><h2>Registrar mi pasaporte</h2><div class="sheet-address" style="margin:5px 0 0;">Pasaporte de cafés del desierto · 3ra edición</div></div><button class="sheet-close" onclick="closePassportRegister()">✕</button></div>
+      <div class="sheet-header"><div><h2>Registrar mi pasaporte</h2><div class="sheet-address" style="margin:5px 0 0;">Para sellar necesitas registrar tu pasaporte · 3ra edición</div></div><button class="sheet-close" onclick="closePassportRegister()">✕</button></div>
       <label class="pr-label" for="pr-cafe">¿En qué café lo compraste?</label>
       <select id="pr-cafe" class="pr-input"></select>
       <label class="pr-label" for="pr-folio">Folio de tu pasaporte</label>
@@ -4494,7 +4494,7 @@
           if (next.status === 'approved' && window.autoStampPurchaseCafe) await window.autoStampPurchaseCafe(next.cafe);
           if (window.applyPassportOwnership) window.applyPassportOwnership();
           if (window.renderPassport) window.renderPassport();
-          if (window.showToast) window.showToast(next.status === 'approved' ? '¡Tu pasaporte fue aprobado! 🛂 Ya puedes sellar.' : 'Tu registro de pasaporte no se aprobó. Revisa la foto e intenta de nuevo.');
+          if (window.showAppNotice) window.showAppNotice(next.status === 'approved' ? '¡Tu pasaporte fue aprobado! 🛂' : 'Tu registro no se aprobó', next.status === 'approved' ? `Ya puedes sellar. Te sellamos ${next.cafe}, donde lo compraste. ¡A llenarlo!` : 'Revisa que la foto muestre bien la hoja de tu folio e inténtalo de nuevo desde Mi Perfil.');
           return;
         }
         const snap = await getDoc(doc(db, 'passportFolios', folioDocId(p.edition, p.folio)));
@@ -5841,8 +5841,10 @@ const STAMP_SVGS = {
       const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
       return 2 * R * Math.asin(Math.sqrt(a));
     }
-    function maybeShowNearestCafePopup() {
+    function maybeShowNearestCafePopup(tries = 0) {
       if (nearestCafeOfferAttempted || !nearestCafeEnabled) return;
+      // No encimarse al perfil inicial, al tutorial ni a otra ventana: se reintenta después.
+      if (window.uiBusy && window.uiBusy()) { if (tries < 40) setTimeout(() => maybeShowNearestCafePopup(tries + 1), 3000); return; }
       const email = (window.currentUserEmail || '').toLowerCase();
       const isOwnerAccount = cafes.some(c => (c.ownerEmail || '').toLowerCase() === email);
       if (isOwnerAccount) return;
@@ -6106,7 +6108,11 @@ const STAMP_SVGS = {
     let earnedMedals = {};
     let medalsLoaded = false;
     const celebrateQueue = [];
-    function nextCelebration() { const id = celebrateQueue.shift(); if (id) openMedalDetail(id, true); }
+    function nextCelebration() {
+      if (!celebrateQueue.length) return;
+      if (window.uiBusy && window.uiBusy() && !document.getElementById('medal-detail-overlay').classList.contains('open')) { setTimeout(nextCelebration, 2500); return; }
+      const id = celebrateQueue.shift(); if (id) openMedalDetail(id, true);
+    }
     function passportMedalSvg(label) {
       const isYear = /^\d{4}$/.test(label);
       return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="56" fill="#FFF4E2" stroke="#3E2210" stroke-width="4"/><circle cx="60" cy="60" r="49" fill="none" stroke="#E2C6A0" stroke-width="2" stroke-dasharray="4 5"/>
@@ -6258,7 +6264,7 @@ const STAMP_SVGS = {
       finally { btn.disabled = false; btn.textContent = 'Enviar idea'; }
     };
     // Catálogo de medallas que existen: las que faltan se ven en gris para que se sepa qué se puede ganar.
-    function medalCatalog() { const y = new Date().getFullYear(); return ['complete_first', 'complete_' + y, 'participant_' + y, 'pioneer', 'brownie_lover']; }
+    function medalCatalog() { const y = new Date().getFullYear(); return ['complete_first', 'complete_' + y, 'participant_' + y, 'brownie_lover']; }
     function medalSlotsHtml(m, clickFn) {
       const ids = sortedMedalIds(m);
       const missing = medalCatalog().filter(id => !(m || {})[id] && !ids.includes(id));
@@ -6891,10 +6897,14 @@ const STAMP_SVGS = {
     // ──────────────────────────────────────────────
     // PAGE NAVIGATION
     // ──────────────────────────────────────────────
+    // ¿Hay algo importante en pantalla? (tutorial, perfil inicial, ventanas, pasaporte 3D)
+    window.uiBusy = function(){
+      return !!((window.tutorialActive && window.tutorialActive()) || document.querySelector('#profile-screen.show, .overlay.open, .book-overlay.open, .friends-drawer-backdrop.open, .survey-popup.show, #main-menu.open, .pr-photo-viewer.open'));
+    };
     function openMapFromNav(btn) {
       switchPage('map', btn);
-      // Esta probabilidad se evalua exclusivamente al pulsar el boton Mapa.
-      if (Math.random() < 0.05) setTimeout(showRandomMapAd, 180);
+      // Esta probabilidad se evalua exclusivamente al pulsar el boton Mapa. Nunca encima del tutorial u otra ventana.
+      if (Math.random() < 0.05) setTimeout(() => { if (!window.uiBusy()) showRandomMapAd(); }, 180);
     }
 
     function showRandomMapAd() {
@@ -7543,6 +7553,13 @@ window.doCheckin = async function() {
     // Solo cuenta el pasaporte aprobado de la edición vigente: al cambiar de edición se vuelve a pedir.
     window.hasPassport = () => { const p = window.myPassport; return !!(p && p.folio && p.status === 'approved' && Number(p.edition) === curEdition()); };
     window.passportPending = () => { const p = window.myPassport; return !!(p && p.status === 'pending' && Number(p.edition) === curEdition()); };
+    // Aviso importante en ventana (espera a que no haya tutorial ni otra ventana abierta).
+    window.showAppNotice = function(title, body, tries = 0){
+      if (window.uiBusy && window.uiBusy()) { if (tries < 60) setTimeout(() => window.showAppNotice(title, body, tries + 1), 2000); return; }
+      const t = document.getElementById('announce-title'), b = document.getElementById('announce-body'), o = document.getElementById('announce-overlay');
+      if (!t || !b || !o) { showToast(title); return; }
+      t.textContent = title; b.textContent = body; o.classList.add('open');
+    };
     window.autoStampPurchaseCafe = async function(name){
       if (!name || !cafes.some(c => c.name === name) || isStamped(visited[name])) return;
       stampVisit(name);
@@ -7562,6 +7579,8 @@ window.doCheckin = async function() {
     window.openPassportRegister = function(){
       const sel = document.getElementById('pr-cafe');
       sel.innerHTML = '<option value="">Elige el café…</option>' + cafes.filter(isPassportCafe).map(c => c.name).sort((a, b) => a.localeCompare(b, 'es', { sensitivity:'base' })).map(n => `<option>${escHtml(n)}</option>`).join('');
+      if (currentCafe && isPassportCafe(currentCafe) && document.getElementById('overlay').classList.contains('open')) sel.value = currentCafe.name;
+      document.getElementById('toast')?.classList.remove('show');
       document.getElementById('pr-folio').value = '';
       document.getElementById('pr-error').textContent = '';
       prFile = null; document.getElementById('pr-photo').value = ''; document.getElementById('pr-photo-preview').innerHTML = '<span>📷</span><b>Toma o sube la foto</b><small>Primera hoja, donde se ve tu folio</small>';
@@ -8085,10 +8104,9 @@ function fmcMejoras(){
   window.doCheckin = async function(){
     if (!currentCafe) return;
     if (window.hasPassport && !window.hasPassport() && !isStamped(visited[currentCafe.name])) {
-      closeOverlay(); document.querySelectorAll('#regular-nav-tabs .nav-tab')[1]?.click();
       if (window.passportPending && window.passportPending()) { showToast('Tu pasaporte sigue en revisión ⏳ En cuanto se apruebe podrás sellar.'); return; }
-      showToast('Primero registra tu pasaporte para poder sellar 🛂');
-      setTimeout(() => window.openPassportRegister && window.openPassportRegister(), 350);
+      window.openPassportRegister && window.openPassportRegister();
+      closeOverlay(); document.querySelectorAll('#regular-nav-tabs .nav-tab')[1]?.click();
       return;
     }
     const cafe = currentCafe, name = cafe.name, prev = { ...visited };
@@ -9349,7 +9367,7 @@ else window.addEventListener('load', fmcMejoras2);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const mapTab = () => document.querySelector('#regular-nav-tabs .nav-tab');
   const profileTab = () => document.querySelectorAll('#regular-nav-tabs .nav-tab')[1];
-  const goMap = () => { closeOverlay && closeOverlay(); closeMainMenu && closeMainMenu(); if (mapTab()) openMapFromNav(mapTab()); };
+  const goMap = () => { closeOverlay && closeOverlay(); closeMainMenu && closeMainMenu(); if (mapTab()) switchPage('map', mapTab()); };
   const goProfile = () => { closeOverlay && closeOverlay(); closeMainMenu && closeMainMenu(); if (profileTab()) switchPage('passport', profileTab()); };
   const openMenu = () => { const m = $('#main-menu'); if (m && !m.classList.contains('open')) m.classList.add('open'); };
   let demoCafe = null;
@@ -9379,12 +9397,12 @@ else window.addEventListener('load', fmcMejoras2);
     { target:'.searchbar', title:'Buscar un café', text:'Escribe el nombre de un café y elígelo de la lista para ir directo a él.' },
     { target:'#nearest-cafe-banner.show', title:'El café más cercano', text:'Aquí te sugerimos el café que tienes <b>más cerca</b>.<br>Si no lo quieres, se desactiva en <b>☰ → Configuraciones</b>.', skipIfMissing:true },
     { target:'#overlay .cafe-sheet', title:'La ficha del café', text:'Al tocar un café se abre su ficha: dirección, horario, si está abierto, menú y botón para buscarlo en Google.', before: openDemoCafe, pad:4 },
-    { target:'#checkin-btn', title:'Llena tu pasaporte', text:'Cuando estés en el café toca <b>Registrar visita</b> para ganar su sello. Después puedes guardar una <b>📷 foto de recuerdo</b>.', tap:'Toca aquí cuando estés en el café', before: async () => { if (!$('#overlay.open')) await openDemoCafe(); } },
+    { target:'#checkin-btn', title:'Llena tu pasaporte', text:() => 'Cuando estés en el café toca <b>Registrar visita</b> para ganar su sello. Después puedes guardar una <b>📷 foto de recuerdo</b>.' + ((window.hasPassport && !window.hasPassport()) ? '<br>Primero registra tu pasaporte desde <b>Mi Perfil</b>.' : ''), tap:'Toca aquí cuando estés en el café', before: async () => { if (!$('#overlay.open')) await openDemoCafe(); } },
     { target:'#postcard-open-btn', title:'Mandar una postal', text:'¿Te gustó? Recomiéndalo a un amigo con una postal: calificas sabor, ambiente y precio. Tienes <b>1 al día</b> y cada una te da <b>CoffeePoints</b>.', tap:'Toca aquí para mandar una postal', skipIfMissing:true },
     { target:'#friends-fab', title:'Amigos', text:'Busca a tus amigos por nombre o correo, mándales solicitud y mira sus perfiles y sellos.', tap:'Toca aquí', before: () => { closeOverlay && closeOverlay(); } },
     { target:() => profileTab(), title:'Mi Perfil', text:'Aquí está tu pasaporte con tus sellos, tus números y tu personaje.', tap:'Toca aquí', before: goMap },
     { target:'#coffeepoints-card', title:'Tus CoffeePoints', text:'Los ganas mandando postales y los canjeas en la tienda.', before: goProfile, skipIfMissing:true },
-    { target:'.passport-cover', title:'Tus números', text:'Cuántos cafés llevas, tu progreso y tu ruta cafetera.', before: goProfile },
+    { target:() => (window.hasPassport && !window.hasPassport()) ? $('#passport-locked') : $('.passport-cover'), title:() => (window.hasPassport && !window.hasPassport()) ? 'Tu pasaporte' : 'Tus números', text:() => (window.hasPassport && !window.hasPassport()) ? 'Compra tu pasaporte en un café participante y regístralo con el <b>+</b> (folio y foto de la primera hoja). En cuanto se apruebe, empiezas a sellar.' : 'Cuántos cafés llevas, tu progreso y tu ruta cafetera.', before: goProfile },
     { target:'#passport-character', title:'Tu personaje', text:'Cámbialo y ponle <b>cosméticos</b> y <b>mascota</b>. ¡Tienes <b>regalos gratis</b> para equipar!', tap:'Toca tu personaje', before: goProfile },
     { target:'.passport-effects-btn', title:'Efectos del sello', text:'Elige el estilo y la animación de tus sellos.', tap:'Toca aquí', before: goProfile, skipIfMissing:true },
     { target:'#closed-passports-btn', title:'Pasaportes cerrados', text:'Cada temporada guardamos tus sellos y fotos aquí, para hojearlos como un pasaporte de verdad.', before: goProfile, skipIfMissing:true, visibleOnly:true },
@@ -9431,13 +9449,14 @@ else window.addEventListener('load', fmcMejoras2);
     if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(380); el = resolve(st) || el; }
     curEl = el;
     $('#tour-step').textContent = `Paso ${i + 1} de ${STEPS.length}`;
-    $('#tour-title').textContent = st.title;
-    $('#tour-text').innerHTML = st.text + (st.tap && el ? '<br>' + TAP(st.tap) : '');
+    $('#tour-title').textContent = typeof st.title === 'function' ? st.title() : st.title;
+    $('#tour-text').innerHTML = (typeof st.text === 'function' ? st.text() : st.text) + (st.tap && el ? '<br>' + TAP(st.tap) : '');
     $('#tour-back').style.visibility = i === 0 ? 'hidden' : 'visible';
     $('#tour-next').textContent = i === STEPS.length - 1 ? '¡Empezar!' : 'Siguiente';
     show('tour-tip', true); show('tour-shade', true);
     requestAnimationFrame(place);
   }
+  window.tutorialActive = () => active;
   window.openTutorial = function(){
     if (typeof closeMainMenu === 'function') closeMainMenu();
     i = 0; active = true; render(1);
@@ -9457,7 +9476,9 @@ else window.addEventListener('load', fmcMejoras2);
     let seenLocal = ''; try { seenLocal = localStorage.getItem('fmcTutorialSeen') || ''; } catch (e) {}
     if (seenRemote === TUTORIAL_VERSION || seenLocal === TUTORIAL_VERSION) return false;
     if (typeof isOwnerAccount === 'function' && isOwnerAccount()) return false;
-    setTimeout(window.openTutorial, 1200);
+    // Espera a que termine de llenar su perfil (y a que no haya otra ventana abierta)
+    const start = (tries = 0) => { if (document.querySelector('#profile-screen.show, .overlay.open') && tries < 200) return setTimeout(() => start(tries + 1), 1000); window.openTutorial(); };
+    setTimeout(start, 1200);
     return true;
   };
 })();

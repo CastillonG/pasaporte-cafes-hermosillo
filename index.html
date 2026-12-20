@@ -389,6 +389,12 @@
     .medal-slot.locked-art { position:relative; padding:0; border:0; background:none; cursor:pointer; }
     .medal-slot.locked-art svg { width:100%; height:100%; display:block; filter:grayscale(1) opacity(.35); }
     .medal-lock { position:absolute; right:2px; bottom:2px; font-size:16px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+        .sheet-passport-link { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:8px 0 16px; padding:12px 14px; border-radius:14px; border:0; background:#262a25; color:#f6b25c; font:inherit; font-weight:800; font-size:14.5px; cursor:pointer; box-shadow:0 5px 12px rgba(0,0,0,.18); }
+    .sheet-passport-link[hidden] { display:none; }
+    .pp-dcasa { height:100%; box-sizing:border-box; padding:18px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+    .pp-dcasa img { width:100%; max-height:42%; object-fit:cover; border-radius:10px; margin-top:6px; }
+    .pp-dcasa-title { font-family:Georgia,serif; font-size:22px; font-weight:700; color:#3e1f0e; }
+    .pp-dcasa-text { font-size:13px; line-height:1.4; color:#4c443d; }
     .md-perks { display:grid; gap:4px; text-align:left; margin:12px 0 4px; padding:10px 12px; border-radius:12px; background:rgba(232,137,43,.12); font-size:13px; color:#3e1f0e; }
     .md-perks b { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#7a3f25; }
     .md-showcase { background:#3e1f0e !important; }
@@ -2911,6 +2917,7 @@
     document.getElementById('dcasa-route').href = `https://www.google.com/maps/dir/?api=1&destination=${p.coords[0]},${p.coords[1]}`;
     document.getElementById('dcasa-menu').innerHTML = DCASA_MENU.map(m => `<li>🍫 ${esc(m)}</li>`).join('');
     document.getElementById('dcasa-wa').href = waLink(`Hola D’Casa 👋 Vi en Find My Coffee que venden brownies en ${p.name}. Quiero hacer un pedido 🍫`);
+    const pl = document.getElementById('dcasa-passport-link'); if (pl) pl.hidden = !(window.hasPassport && window.hasPassport());
     document.getElementById('dcasa-overlay').classList.add('open');
   };
   window.closeDcasa = function(e){ if (!e || e.target === document.getElementById('dcasa-overlay')) document.getElementById('dcasa-overlay').classList.remove('open'); };
@@ -3219,6 +3226,7 @@
       <div class="sheet-google" id="sheet-google"></div>
       <div class="sheet-my-rating" id="sheet-my-rating"></div>
       <button class="postcard-open-btn" id="postcard-open-btn" onclick="openPostcardComposer()" title="Mandar postal a un amigo"><img src="assets/iconos/postal.webp" alt="" width="34" height="27" decoding="async"> Mandar postal</button>
+      <button class="sheet-passport-link" id="sheet-passport-link" onclick="currentCafe && openPassportAt(currentCafe.name)">📖 Ver en mi pasaporte</button>
       <div class="sheet-section-title">Especialidades</div>
       <div class="menu-tags" id="sheet-menu"></div>
       <div class="sheet-section-title">Horarios</div>
@@ -3395,6 +3403,7 @@
       <div class="sheet-header"><div><div class="dcasa-kicker">🍫 Punto de venta D’Casa</div><h2 id="dcasa-name">—</h2><div class="sheet-address" id="dcasa-address" style="margin:5px 0 0;"></div></div><button class="sheet-close" onclick="closeDcasa()">✕</button></div>
       <div id="dcasa-note" class="dcasa-note"></div>
       <a class="dcasa-btn dcasa-route" id="dcasa-route" href="#" target="_blank" rel="noopener">🧭 Cómo llegar</a>
+      <button class="sheet-passport-link" id="dcasa-passport-link" onclick="openPassportAt('__dcasa')">📖 Ver en mi pasaporte</button>
       <div class="dcasa-section"><h3>Menú de sabores</h3><ul class="dcasa-menu" id="dcasa-menu"></ul><small>La disponibilidad cambia según el punto y el día.</small></div>
       <div class="dcasa-section"><h3>¿Qué es D’Casa?</h3><p>D’Casa Angel’s Bakery es repostería artesanal de Hermosillo: brownies y postres hechos en casa con receta familiar. Misma pasión, nueva imagen.</p></div>
       <a class="dcasa-btn dcasa-wa" id="dcasa-wa" href="#" target="_blank" rel="noopener">💬 Pedir por WhatsApp · 662 355 1121</a>
@@ -7429,6 +7438,7 @@ const STAMP_SVGS = {
       document.getElementById('sheet-menu').innerHTML =
         cafe.menu.map(m => `<span class="menu-tag">${m}</span>`).join('');
       renderMyRatingSheet(cafe);
+      const pl = document.getElementById('sheet-passport-link'); if (pl) pl.hidden = !(window.hasPassport && window.hasPassport() && isPassportCafe(cafe));
 
       const dayNames = { lun:'Lun', mar:'Mar', mie:'Mié', jue:'Jue', vie:'Vie', sab:'Sáb', dom:'Dom' };
       document.getElementById('sheet-hours').innerHTML =
@@ -8894,6 +8904,16 @@ else window.addEventListener('load', fmcMejoras2);
       ${sub ? `<div class="pp-cover-sub">${esc(sub)}</div>` : ''}
     </div></div>`;
   }
+  let bookIndex = {};
+  function dcasaPageHtml(){
+    return `<div class="bk-page pp-page"><div class="pp-dcasa">
+      <div class="pp-num" style="align-self:flex-end">PATROCINADOR</div>
+      <img src="assets/publicidad-dcasa.webp" alt="D’Casa Angel’s Bakery" decoding="async">
+      <div class="pp-dcasa-title">D’Casa Angel’s Bakery</div>
+      <div class="pp-dcasa-text">Brownies y postres artesanales de Hermosillo. Encuéntralos en sus puntos de venta del mapa.</div>
+      <div class="pp-bottom"><div class="pp-qr" aria-hidden="true"></div><div class="pp-promo"><b>PEDIDOS</b>WhatsApp 662 355 1121</div></div>
+    </div></div>`;
+  }
   function guideHtml(){
     return `<div class="bk-page pp-page"><div class="pp-guide"><div class="pp-guide-title">GUÍA DE USO</div>
       <ol><li>Visita cualquier café de este pasaporte.</li><li>Pide tu sello en la app al pagar.</li><li>Califica sabor, ambiente y precio con una postal.</li><li>Aprovecha la promoción exclusiva de cada página.</li><li>Llena las 40 páginas y gana tu medalla 100%.</li></ol>
@@ -8938,7 +8958,9 @@ else window.addEventListener('load', fmcMejoras2);
     const list = (typeof visibleCafes === 'function' ? visibleCafes() : []).slice().sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity:'base' }));
     const v = typeof visited !== 'undefined' ? visited : {};
     const style = typeof selectedStampStyle !== 'undefined' ? selectedStampStyle : 'coffee';
-    const pages = [coverHtml(3, '', window.myPassport && window.myPassport.folio).replace('bk-page pp-cover', 'bk-page pp-cover' + (window.hasGoldPassport && window.hasGoldPassport() ? ' pp-gold' : '')), guideHtml()];
+    const pages = [coverHtml(3, '', window.myPassport && window.myPassport.folio).replace('bk-page pp-cover', 'bk-page pp-cover' + (window.hasGoldPassport && window.hasGoldPassport() ? ' pp-gold' : '')), guideHtml(), dcasaPageHtml()];
+    bookIndex = { __dcasa: 2 };
+    list.forEach((c, i) => bookIndex[c.name] = pages.length + i);
     list.forEach((c, i) => { const raw = v[c.name]; const has = typeof stampOf === 'function' ? stampOf(raw) : raw; pages.push(cafePageHtml(c.name, i, list.length, { stamp: has ? (typeof raw === 'object' ? raw : { label: String(raw) }) : null, stampStyle: style, folio: window.myPassport && window.myPassport.folio })); });
     const n = list.filter(c => typeof stampOf === 'function' ? stampOf(v[c.name]) : v[c.name]).length;
     return finish(pages, `${n} de ${list.length} cafés sellados`);
@@ -8972,6 +8994,15 @@ else window.addEventListener('load', fmcMejoras2);
     await openBook(bookPages(p));
   };
   window.openCurrentPassportBook = () => openBook(currentPages());
+  // Abre el pasaporte directo en la página de un café (o de D'Casa)
+  window.openPassportAt = async function(name){
+    if (window.hasPassport && !window.hasPassport()) { if (window.showToast) window.showToast('Registra tu pasaporte para verlo 🛂'); return; }
+    document.getElementById('overlay')?.classList.remove('open');
+    document.getElementById('dcasa-overlay')?.classList.remove('open');
+    await openBook(currentPages());
+    const i = bookIndex[name];
+    if (book && i != null) { try { book.turnToPage(i); const l = document.getElementById('book-page-label'); if (l) l.textContent = `${i + 1} / ${book.getPageCount()}`; document.getElementById('book-overlay').classList.remove('bk-closed'); } catch (e) { console.warn(e); } }
+  };
   // Inclinación 3D siguiendo el dedo o el mouse (sin estorbar al pasar hoja).
   (function(){
     const ov = document.getElementById('book-overlay'); if (!ov) return;

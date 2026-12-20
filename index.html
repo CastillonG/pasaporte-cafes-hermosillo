@@ -386,6 +386,29 @@
     .photo-prompt-prize { font-size:13px; font-weight:700; line-height:1.4; color:#7a3f25; background:rgba(232,137,43,.14); border-radius:10px; padding:8px 10px; margin:-6px 0 14px; }
     html.theme-p3 .photo-prompt-prize { color:#ffd9a8; }
     .pp-folio { position:absolute; left:18px; top:16px; font-family:monospace; font-size:10px; letter-spacing:.12em; color:#d9b98f; }
+.md-perks { display:grid; gap:4px; text-align:left; margin:12px 0 4px; padding:10px 12px; border-radius:12px; background:rgba(232,137,43,.12); font-size:13px; color:#3e1f0e; }
+    .md-perks b { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#7a3f25; }
+    .md-showcase { background:#3e1f0e !important; }
+    .md-showcase.on { background:#2f6b45 !important; }
+    html.theme-p3 .md-perks { color:#ffe6c7; background:rgba(255,138,31,.12); } html.theme-p3 .md-perks b { color:#ffb52e; }
+    .showcase-badge { display:inline-block; width:20px; height:20px; vertical-align:-4px; margin-left:6px; }
+    .showcase-badge svg { width:100%; height:100%; display:block; }
+    .id-showcase { position:absolute; left:14px; bottom:12px; width:44px; height:44px; padding:0; border:0; background:none; cursor:pointer; filter:drop-shadow(0 3px 5px rgba(0,0,0,.25)); }
+    .id-showcase svg { width:100%; height:100%; display:block; }
+    .passport-id-card.gold-holder { box-shadow:0 0 0 3px #e2b44b, 0 0 22px rgba(226,180,75,.45); }
+    .idea-cta { display:flex; align-items:center; gap:12px; width:100%; text-align:left; margin:0 0 14px; padding:12px 14px; border-radius:14px; border:0; background:linear-gradient(135deg,#f6d27a,#e2a33b); color:#3e1f0e; font:inherit; font-size:22px; cursor:pointer; box-shadow:0 6px 14px rgba(226,163,59,.35); }
+    .idea-cta b { display:block; font-size:14px; } .idea-cta small { display:block; font-size:12px; opacity:.85; }
+    #idea-text { resize:vertical; font-size:15px; line-height:1.4; }
+    .raffle-winner { margin-top:14px; padding:16px; border-radius:16px; text-align:center; background:linear-gradient(135deg,#fff1d6,#f6d27a); color:#3e1f0e; display:grid; gap:4px; }
+    .raffle-winner span { font-size:12px; letter-spacing:.14em; text-transform:uppercase; } .raffle-winner b { font-size:20px; }
+    .idea-item { padding:10px 0; border-bottom:1px solid rgba(122,63,37,.15); font-size:13px; color:var(--dark); }
+    .idea-meta { font-size:11.5px; opacity:.75; margin-bottom:4px; overflow-wrap:anywhere; } .idea-text { white-space:pre-wrap; line-height:1.4; }
+    .bk-page.pp-cover.pp-gold { background:#1c1a14; color:#e9c25a; background-image:radial-gradient(circle at 30% 20%,rgba(255,230,160,.14),transparent 55%),repeating-linear-gradient(45deg,rgba(255,215,120,.025) 0 2px,transparent 2px 4px); box-shadow:inset 8px 0 14px rgba(0,0,0,.5),inset 0 0 0 6px #1c1a14,inset 0 0 0 8px rgba(233,194,90,.7); }
+    .pp-gold .pp-cover-title, .pp-gold .pp-cover-art, .pp-gold .pp-edition, .pp-gold .pp-folio { color:#f2cf6b; background:linear-gradient(110deg,#b8862b 0%,#ffe9a3 22%,#c9952f 40%,#fff1bf 55%,#b8862b 75%); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:ppGold 3.2s linear infinite; }
+    .pp-gold .pp-cover-art { -webkit-text-fill-color:initial; color:#e9c25a; filter:drop-shadow(0 0 6px rgba(255,214,120,.45)); }
+    .pp-gold .pp-edition { border-color:#e9c25a; }
+    .pp-gold .pp-cover-inner::after { content:'EDICIÓN DORADA'; position:absolute; left:0; right:0; bottom:16px; font-size:10px; letter-spacing:.3em; color:#e9c25a; }
+    @keyframes ppGold { from { background-position:100% 0; } to { background-position:-150% 0; } }
     /* ── Pasaporte en 3D ── */
     .open-passport-btn { display:flex; align-items:center; gap:14px; width:calc(100% - 32px); max-width:668px; margin:12px auto 0; padding:12px 16px; border-radius:16px; border:0; background:#262a25; color:#f0a44b; font:inherit; text-align:left; cursor:pointer; box-shadow:0 8px 18px rgba(0,0,0,.22); }
     .open-passport-btn b { display:block; font-size:15px; color:#f6b25c; }
@@ -3253,6 +3276,16 @@
   </div>
 
   <!-- FOTO DE RECUERDO -->
+  <div class="overlay" id="idea-overlay" onclick="closeIdeaComposer(event)">
+    <div class="cafe-sheet modal-sheet">
+      <div class="sheet-header"><div><h2>💡 Idea para el pasaporte</h2><div class="sheet-address" style="margin:5px 0 0;">Beneficio por llenar tu pasaporte al 100%</div></div><button class="sheet-close" onclick="closeIdeaComposer()">✕</button></div>
+      <textarea id="idea-text" class="pr-input" rows="5" maxlength="600" placeholder="Un café que debería entrar, una medalla nueva, una promoción, un reto…"></textarea>
+      <div class="pr-hint">Le llega directo a la cuenta fundadora de Find My Coffee.</div>
+      <div class="pr-error" id="idea-error"></div>
+      <button class="checkin-btn pr-submit" id="idea-send" onclick="submitFounderIdea()">Enviar idea</button>
+    </div>
+  </div>
+
   <div class="overlay" id="passport-register-overlay" onclick="closePassportRegister(event)">
     <div class="cafe-sheet modal-sheet passport-register">
       <div class="sheet-header"><div><h2>Registrar mi pasaporte</h2><div class="sheet-address" style="margin:5px 0 0;">Pasaporte de cafés del desierto · 3ra edición</div></div><button class="sheet-close" onclick="closePassportRegister()">✕</button></div>
@@ -3295,6 +3328,8 @@
         <button data-t="notice" onclick="adminTab('notice')">📣 Aviso</button>
         <button data-t="emails" onclick="adminTab('emails')">✉️ Correos</button>
         <button data-t="passports" onclick="adminTab('passports')">🛂 Pasaportes</button>
+        <button data-t="raffle" onclick="adminTab('raffle')">🎁 Sorteo</button>
+        <button data-t="ideas" onclick="adminTab('ideas')">💡 Ideas</button>
       </div>
       <div class="admin-pane" id="admin-pane-notice" hidden>
         <p class="admin-help">Aparece como ventana a cada usuario la próxima vez que abra la app (una sola vez por aviso).</p>
@@ -3302,6 +3337,20 @@
         <textarea class="admin-search" id="notice-body" rows="4" maxlength="400" placeholder="Mensaje"></textarea>
         <div class="admin-actions"><button onclick="previewNotice()">Vista previa</button><button class="primary-notice" id="notice-send" onclick="sendNotice()">Publicar aviso</button></div>
         <div class="admin-current" id="notice-current"></div>
+      </div>
+      <div class="admin-pane" id="admin-pane-raffle" hidden>
+        <p class="admin-help">Elige qué medalla da derecho a participar y saca un ganador al azar. El premio lo entregas tú (brownies o tarjeta de regalo).</p>
+        <select class="admin-search" id="raffle-medal" onchange="raffleCount()"></select>
+        <div class="admin-current" id="raffle-info">—</div>
+        <div class="admin-actions"><button class="primary-notice" onclick="drawRaffle()">🎲 Sortear ganador</button></div>
+        <div id="raffle-winner"></div>
+        <hr style="border:0;border-top:1px solid rgba(122,63,37,.2);margin:18px 0">
+        <p class="admin-help"><b>Medalla Pionero:</b> se la da a los primeros 100 usuarios registrados (sin contar tu cuenta). Se puede volver a correr; no la duplica.</p>
+        <div class="admin-actions"><button onclick="grantPioneers()">🥇 Otorgar Pionero a los primeros 100</button></div>
+      </div>
+      <div class="admin-pane" id="admin-pane-ideas" hidden>
+        <p class="admin-help">Ideas que mandan quienes llenaron su pasaporte al 100%. También te llegan por correo.</p>
+        <div id="ideas-box">Cargando…</div>
       </div>
       <div class="admin-pane" id="admin-pane-passports" hidden>
         <p class="admin-help">Registros de pasaporte en revisión. Revisa que el folio de la foto coincida. Al aprobar se desbloquea y se sella el café de compra la próxima vez que el usuario abra la app. Si un folio aparece repetido te lo marcamos.</p>
@@ -4445,6 +4494,22 @@
       } catch (e) { console.warn('Estado del pasaporte no disponible', e && e.code); }
     }
 
+    // Ideas para el pasaporte (solo quienes llenaron su pasaporte al 100%).
+    window.sendFounderIdea = async function(text) {
+      const holder = window.currentDisplayName || (currentUser && currentUser.displayName) || '';
+      const data = { uid: currentUser ? currentUser.uid : 'local', name: holder, email: (currentUser && currentUser.email) || '', text, createdAt: new Date().toISOString() };
+      let saved = false;
+      if (CONFIGURED && currentUser) { try { await addDoc(collection(db, 'founderIdeas'), data); saved = true; } catch (e) { console.warn('Idea no guardada en Firestore', e && e.code); } }
+      let mailed = false;
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/' + PASSPORT_REVIEW_EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: `💡 Idea para el pasaporte · ${holder || 'usuario'}`, _template: 'table', _captcha: 'false', Usuario: holder || '—', Correo: data.email || '—', Idea: text }) });
+        mailed = r.ok;
+      } catch (e) {}
+      if (!saved && !mailed) throw new Error('send');
+      return true;
+    };
+
     // Lo que calificaste en tu última postal de cada café (se muestra en su sello y en su ficha).
     window.saveMyRating = async function(cafeName, r) {
       window.myRatings = { ...(window.myRatings || {}), [cafeName]: r };
@@ -4477,9 +4542,16 @@
     // Medallas que otorga el fundador (Brownie Lover) viven en medalGrants/<uid>. Se revisa una vez al entrar.
     async function syncMedalGrants(data) {
       try {
-        const g = await getDoc(doc(db, 'medalGrants', currentUser.uid));
-        const grants = g.exists() ? g.data() : {};
+        const [g, alt] = await Promise.all([
+          getDoc(doc(db, 'medalGrants', currentUser.uid)).catch(() => null),
+          getDoc(doc(db, 'announcements', 'medalGrants')).catch(() => null)
+        ]);
+        const grants = { ...((alt && alt.exists() && alt.data()[currentUser.uid]) || {}), ...((g && g.exists()) ? g.data() : {}) };
         const mine = (data && data.medals) || {};
+        // Medallas otorgadas por el fundador (p. ej. Pionero)
+        const extra = {};
+        Object.keys(grants).forEach(id => { if (id !== 'brownie_lover' && id !== 'passport' && grants[id] && window.medalInfo && window.medalInfo(id) && !mine[id]) extra[id] = { earnedAt: grants[id].grantedAt || new Date().toISOString(), granted: true }; });
+        if (Object.keys(extra).length && window.awardMedals) window.awardMedals(extra);
         if (grants.brownie_lover && !mine.brownie_lover && window.awardMedals) {
           window.awardMedals({ brownie_lover: { earnedAt: grants.brownie_lover.grantedAt || new Date().toISOString(), granted: true } });
         } else if (!grants.brownie_lover && mine.brownie_lover && mine.brownie_lover.granted) {
@@ -4549,6 +4621,7 @@
         visitedCount: window.stampedCount ? window.stampedCount() : Object.keys(visited || {}).length,
         visitedSeason: window.currentSeasonNumber ? window.currentSeasonNumber() : 3,
         medals: window.getEarnedMedals ? window.getEarnedMedals() : {},
+        showcaseMedal: window.showcaseMedal || '',
         updatedAt: new Date().toISOString()
       });
       await setDoc(doc(db,'publicProfiles',currentUser.uid), publicData, {merge:true});
@@ -4893,6 +4966,20 @@
         const ref = doc(db, 'passportFolios', id);
         if (approve) await updateDoc(ref, { status: 'approved', reviewedAt: new Date().toISOString(), reviewedBy: currentUser.email, photo: deleteField() });
         else await deleteDoc(ref);   // libera el folio para que lo vuelvan a intentar
+      },
+      grantMedalToMany: async (uids, medalId) => {
+        if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        const rec = { grantedAt: new Date().toISOString(), by: currentUser.email };
+        try { for (const uid of uids) await setDoc(doc(db, 'medalGrants', uid), { [medalId]: rec }, { merge: true }); }
+        catch (e) {
+          if (e.code !== 'permission-denied') throw e;
+          await setDoc(doc(db, 'announcements', 'medalGrants'), Object.fromEntries(uids.map(uid => [uid, { [medalId]: rec }])), { merge: true });
+        }
+      },
+      listIdeas: async () => {
+        if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        const snap = await getDocs(collection(db, 'founderIdeas'));
+        return snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
       },
       setBrownieGrant: async (uid, on) => {
         if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
@@ -5311,6 +5398,7 @@ const STAMP_SVGS = {
       window.closedPassports = d.closedPassports && typeof d.closedPassports === 'object' ? d.closedPassports : {};
       applyMedalsData(d);
       window.myRatings = d.myRatings && typeof d.myRatings === 'object' ? d.myRatings : {};
+      window.showcaseMedal = typeof d.showcaseMedal === 'string' ? d.showcaseMedal : '';
       if (d.appTheme && window.applyAppTheme) window.applyAppTheme(d.appTheme, false);
       if (window.renderClosedPassportsButton) window.renderClosedPassportsButton();
     }
@@ -6036,7 +6124,25 @@ const STAMP_SVGS = {
 <path d="M54 52 q3 4 0 7 M60 51 q3 4 0 7" fill="none" stroke="#3E2210" stroke-width="2.4" stroke-linecap="round"/>
 <rect x="38" y="88" width="44" height="17" rx="4" fill="#D33A2C" stroke="#3E2210" stroke-width="3"/><text x="60" y="101" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="12" fill="#FFF4E2">${year}</text></svg>`;
     }
+    function pioneerMedalSvg() {
+      return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="56" fill="#FFF4E2" stroke="#3E2210" stroke-width="4"/><circle cx="60" cy="60" r="49" fill="none" stroke="#E2C6A0" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M34 86 C20 70 22 46 36 32 M86 86 C100 70 98 46 84 32" fill="none" stroke="#2F6B45" stroke-width="4" stroke-linecap="round"/>
+<g fill="#7FB58E" stroke="#2F6B45" stroke-width="1.6"><ellipse cx="29" cy="74" rx="7" ry="3.4" transform="rotate(-50 29 74)"/><ellipse cx="26" cy="58" rx="7" ry="3.4" transform="rotate(-80 26 58)"/><ellipse cx="30" cy="43" rx="7" ry="3.4" transform="rotate(-115 30 43)"/><ellipse cx="91" cy="74" rx="7" ry="3.4" transform="rotate(50 91 74)"/><ellipse cx="94" cy="58" rx="7" ry="3.4" transform="rotate(80 94 58)"/><ellipse cx="90" cy="43" rx="7" ry="3.4" transform="rotate(115 90 43)"/></g>
+<path d="M60 24 l8 16 18 2.6 -13 12.6 3 17.8 -16 -8.4 -16 8.4 3 -17.8 -13 -12.6 18 -2.6z" fill="#F2B53A" stroke="#3E2210" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="36" y="82" width="48" height="18" rx="4" fill="#3E2210"/><text x="60" y="95.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="11" fill="#F2B53A">TOP 100</text></svg>`;
+    }
+    // Beneficios reales de cada medalla (además de presumirla).
+    function medalPerks(id) {
+      if (id === 'complete_first' || /^complete_\d{4}$/.test(id)) return ['🟡 Pasaporte de oro en 3D', '🎁 Entras al sorteo de fin de año (brownies o tarjeta de regalo)', '💡 Puedes proponer ideas oficiales al fundador'];
+      if (/^participant_\d{4}$/.test(id)) return ['🎁 Entras al sorteo de participantes del año'];
+      if (id === 'pioneer') return ['🥇 Insignia de pionero para siempre', '🎁 Entras a los sorteos de pioneros'];
+      if (id === 'brownie_lover') return ['🍫 Entras a los sorteos de brownies'];
+      return [];
+    }
+    window.medalPerks = medalPerks;
+    window.hasGoldPassport = () => Object.keys(earnedMedals || {}).some(id => id === 'complete_first' || /^complete_\d{4}$/.test(id));
     function medalInfo(id) {
+      if (id === 'pioneer') return { name:'Pionero', desc:'Fuiste de los primeros 100 en unirte a Find My Coffee. Nunca se volverá a dar.', art:pioneerMedalSvg() };
       const pt = /^participant_(\d{4})$/.exec(id || '');
       if (pt) return { name:'Participante ' + pt[1], desc:`Registraste al menos un café en tu pasaporte durante ${pt[1]}. Se gana una por cada año en que participes.`, art:participantMedalSvg(pt[1]) };
       if (id === 'complete_first') return { name:'100%', desc:'Llenaste tu pasaporte por primera vez. Esta se gana una sola vez.', art:passportMedalSvg('COMPLETE') };
@@ -6092,6 +6198,8 @@ const STAMP_SVGS = {
         <div class="md-name">${info.name}</div>
         <div class="md-desc">${info.desc}</div>
         ${m && m.earnedAt ? `<div class="md-date">${medalDateLabel(m.earnedAt)}</div>` : ''}
+        ${medalPerks(id).length ? `<div class="md-perks"><b>${m ? 'Te da' : 'Al ganarla'}</b>${medalPerks(id).map(x => `<span>${x}</span>`).join('')}</div>` : ''}
+        ${m && !data ? `<button class="md-btn md-showcase ${window.showcaseMedal === id ? 'on' : ''}" onclick="setShowcaseMedal('${id}')">${window.showcaseMedal === id ? '✓ Se muestra en tu perfil' : 'Mostrar en mi perfil'}</button>` : ''}
         ${celebrate ? `<button class="md-btn" onclick="closeMedalDetail();openMedalsModal()">Ver mis medallas</button>` : ''}
         <button class="md-close" onclick="closeMedalDetail()">${celebrate ? '¡Genial!' : 'Cerrar'}</button>`;
       ov.classList.toggle('celebrate', !!celebrate);
@@ -6100,6 +6208,39 @@ const STAMP_SVGS = {
     }
     function closeMedalDetail(e) { const o = document.getElementById('medal-detail-overlay'); if (!e || e.target === o) { o.classList.remove('open', 'celebrate'); if (celebrateQueue.length) setTimeout(nextCelebration, 350); } }
     window.openMedalDetail = openMedalDetail; window.closeMedalDetail = closeMedalDetail;
+    window.setShowcaseMedal = async function(id){
+      window.showcaseMedal = window.showcaseMedal === id ? '' : id;
+      try { if (window.saveUserPrefs) await window.saveUserPrefs({ showcaseMedal: window.showcaseMedal }); } catch (e) { console.warn(e); }
+      try { const c = JSON.parse(localStorage.getItem('cafeCoffeeData') || '{}'); c.showcaseMedal = window.showcaseMedal; localStorage.setItem('cafeCoffeeData', JSON.stringify(c)); } catch (e) {}
+      if (window.schedulePublicProfileSync) window.schedulePublicProfileSync();
+      renderShowcaseBadge(); openMedalDetail(id);
+      showToast(window.showcaseMedal ? 'Medalla visible en tu perfil 🏅' : 'Medalla quitada de tu perfil');
+    };
+    // Medalla elegida, junto al nombre (propio y de amigos)
+    window.showcaseBadgeHtml = function(id){ const i = id && medalInfo(id); return i ? `<span class="showcase-badge" title="${i.name}">${i.art}</span>` : ''; };
+    function renderShowcaseBadge(){
+      const card = document.getElementById('passport-id-card'); if (!card) return;
+      let b = document.getElementById('id-showcase'); if (!b) { b = document.createElement('button'); b.id = 'id-showcase'; b.className = 'id-showcase'; b.onclick = () => window.showcaseMedal && openMedalDetail(window.showcaseMedal); card.appendChild(b); }
+      const has = window.showcaseMedal && earnedMedals[window.showcaseMedal];
+      b.innerHTML = has ? medalInfo(window.showcaseMedal).art : ''; b.hidden = !has;
+      card.classList.toggle('gold-holder', window.hasGoldPassport());
+    }
+    window.renderShowcaseBadge = renderShowcaseBadge;
+    window.openIdeaComposer = function(){
+      document.getElementById('idea-text').value = ''; document.getElementById('idea-error').textContent = '';
+      document.getElementById('idea-overlay').classList.add('open');
+    };
+    window.closeIdeaComposer = function(e){ const o = document.getElementById('idea-overlay'); if (!e || e.target === o) o.classList.remove('open'); };
+    window.submitFounderIdea = async function(){
+      const text = document.getElementById('idea-text').value.trim(), err = document.getElementById('idea-error'), btn = document.getElementById('idea-send');
+      if (text.length < 10) { err.textContent = 'Cuéntanos un poco más (mínimo 10 letras).'; return; }
+      const day = new Date().toISOString().slice(0, 10); let log = {}; try { log = JSON.parse(localStorage.getItem('fmcIdeas') || '{}'); } catch (e) {}
+      if ((log[day] || 0) >= 3) { err.textContent = 'Puedes mandar hasta 3 ideas al día. ¡Gracias!'; return; }
+      btn.disabled = true; btn.textContent = 'Enviando…';
+      try { await window.sendFounderIdea(text); log = { [day]: (log[day] || 0) + 1 }; localStorage.setItem('fmcIdeas', JSON.stringify(log)); document.getElementById('idea-overlay').classList.remove('open'); showToast('¡Idea enviada al fundador! 💡'); }
+      catch (e) { err.textContent = 'No se pudo enviar. Intenta de nuevo.'; }
+      finally { btn.disabled = false; btn.textContent = 'Enviar idea'; }
+    };
     function medalSlotsHtml(m, clickFn) {
       const ids = sortedMedalIds(m);
       const slots = Array.from({ length: Math.max(20, Math.ceil(ids.length / 4) * 4) }, (_, i) => {
@@ -6119,7 +6260,8 @@ const STAMP_SVGS = {
         ['participant_' + year, `Sella al menos un café de tu pasaporte durante ${year}.`],
         ['brownie_lover', 'Haz una compra por medio de la app.']
       ].filter(([id]) => !earnedMedals[id]);
-      list.innerHTML = html
+      list.innerHTML = (window.hasGoldPassport() ? '<button class="idea-cta" onclick="openIdeaComposer()">💡 <span><b>Propón una idea para el pasaporte</b><small>Por llenar tu pasaporte al 100%, tus ideas le llegan directo al fundador.</small></span></button>' : '')
+        + html
         + (ids.length ? '' : '<div class="medals-help">Aún no tienes medallas. ¡Gana la primera!</div>')
         + (goals.length ? `<div class="medals-section-title">Por ganar</div>` + goals.map(([id, how]) => `<button class="medal-goal" onclick="openMedalDetail('${id}')">${medalInfo(id).art}<span><b>${medalInfo(id).name}</b><small>${how}</small></span></button>`).join('') : '')
         + '<div class="medals-help">Muy pronto habrá más medallas.</div>';
@@ -7449,6 +7591,7 @@ window.doCheckin = async function() {
     window.renderMyRatingSheet = renderMyRatingSheet;
     function renderPassport() {
       if (window.applyPassportOwnership) window.applyPassportOwnership();
+      renderShowcaseBadge();
       updatePassportIdCard();
       updateStampAnimationSummary();
 
@@ -7694,7 +7837,7 @@ window.doCheckin = async function() {
             <div class="friend-mini-body">
               <div class="friend-mini-avatar">${avatarSvg(f.selectedAvatar||'classic',true,false,{cosmetic:f.equippedCosmetic||'',pet:f.selectedPet||''})}</div>
               <div class="friend-mini-data">
-                <div class="friend-name">${f.displayName||'Usuario'}</div>
+                <div class="friend-name">${f.displayName||'Usuario'}${window.showcaseBadgeHtml?window.showcaseBadgeHtml(f.showcaseMedal):''}</div>
                 <div class="friend-mini-meta">Edad: ${age}</div>
                 <div class="friend-mini-meta">Cafés visitados: ${visits} de ${cafes.length}</div>
               </div>
@@ -7747,7 +7890,7 @@ window.doCheckin = async function() {
               <div class="friend-passport-body">
                 <div class="friend-passport-avatar">${avatarSvg(p.selectedAvatar||'classic',false,false,{cosmetic:p.equippedCosmetic||'',pet:p.selectedPet||''})}</div>
                 <div class="friend-passport-fields">
-                  <div><div class="friend-passport-label">Nombre</div><div class="friend-passport-value">${p.displayName||'Usuario'}</div></div>
+                  <div><div class="friend-passport-label">Nombre</div><div class="friend-passport-value">${p.displayName||'Usuario'}${window.showcaseBadgeHtml?window.showcaseBadgeHtml(p.showcaseMedal):''}</div></div>
                   <div><div class="friend-passport-label">Género</div><div class="friend-passport-value">${gender}</div></div>
                   <div><div class="friend-passport-label">Edad</div><div class="friend-passport-value">${age}</div></div>
                   <div><div class="friend-passport-label">Cafés visitados</div><div class="friend-passport-value">${visits} de ${cafes.length}</div></div>
@@ -8776,7 +8919,7 @@ else window.addEventListener('load', fmcMejoras2);
     const list = (typeof visibleCafes === 'function' ? visibleCafes() : []).slice().sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity:'base' }));
     const v = typeof visited !== 'undefined' ? visited : {};
     const style = typeof selectedStampStyle !== 'undefined' ? selectedStampStyle : 'coffee';
-    const pages = [coverHtml(3, '', window.myPassport && window.myPassport.folio), guideHtml()];
+    const pages = [coverHtml(3, '', window.myPassport && window.myPassport.folio).replace('bk-page pp-cover', 'bk-page pp-cover' + (window.hasGoldPassport && window.hasGoldPassport() ? ' pp-gold' : '')), guideHtml()];
     list.forEach((c, i) => { const raw = v[c.name]; const has = typeof stampOf === 'function' ? stampOf(raw) : raw; pages.push(cafePageHtml(c.name, i, list.length, { stamp: has ? (typeof raw === 'object' ? raw : { label: String(raw) }) : null, stampStyle: style, folio: window.myPassport && window.myPassport.folio })); });
     const n = list.filter(c => typeof stampOf === 'function' ? stampOf(v[c.name]) : v[c.name]).length;
     return finish(pages, `${n} de ${list.length} cafés sellados`);
@@ -9015,11 +9158,51 @@ else window.addEventListener('load', fmcMejoras2);
   // ── Panel del fundador ──
   window.adminTab = function(t){
     document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-    ['users','notice','emails','passports'].forEach(x => document.getElementById('admin-pane-' + x).hidden = x !== t);
+    ['users','notice','emails','passports','raffle','ideas'].forEach(x => document.getElementById('admin-pane-' + x).hidden = x !== t);
     if (t === 'passports') loadPassportRequests();
+    if (t === 'raffle') loadRaffle();
+    if (t === 'ideas') loadIdeas();
     if (t === 'notice') loadNotice();
     if (t === 'emails') loadEmails();
   };
+  let raffleUsers = null;
+  async function raffleData(){ if (!raffleUsers) raffleUsers = await window.adminApi.listUsers(); return raffleUsers; }
+  async function loadRaffle(){
+    const y = new Date().getFullYear();
+    const sel = document.getElementById('raffle-medal');
+    sel.innerHTML = [['complete_' + y, `100% · ${y}`], ['participant_' + y, `Participante ${y}`], ['complete_first', '100% (cualquier año)'], ['pioneer', 'Pionero'], ['brownie_lover', 'Brownie Lover']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+    raffleUsers = null; raffleCount();
+  }
+  const eligible = (list, id) => list.filter(u => u.medals && u.medals[id] && (u.email || '').toLowerCase() !== 'angelcastillongg@gmail.com');
+  window.raffleCount = async function(){
+    const info = document.getElementById('raffle-info'); info.textContent = 'Contando…';
+    try { const n = eligible(await raffleData(), document.getElementById('raffle-medal').value).length; info.innerHTML = `<b>${n}</b> ${n === 1 ? 'persona participa' : 'personas participan'}.`; }
+    catch (e) { console.error(e); info.textContent = 'No se pudo cargar la lista de usuarios.'; }
+  };
+  window.drawRaffle = async function(){
+    const box = document.getElementById('raffle-winner');
+    const list = eligible(await raffleData(), document.getElementById('raffle-medal').value);
+    if (!list.length) { box.innerHTML = '<div class="owner-empty">Nadie tiene esa medalla todavía.</div>'; return; }
+    const w = list[Math.floor(Math.random() * list.length)];
+    box.innerHTML = `<div class="raffle-winner"><span>🎉 Ganador</span><b>${esc(w.name || w.username || 'Usuario')}</b><small>${esc(w.username ? '@' + w.username + ' · ' : '')}${esc(w.email)}</small></div>`;
+    if (window.playFxAnimation) window.playFxAnimation('confetti', '');
+  };
+  window.grantPioneers = async function(){
+    try {
+      const list = (await raffleData()).filter(u => (u.email || '').toLowerCase() !== 'angelcastillongg@gmail.com' && u.createdAt).sort((a, b) => a.createdAt - b.createdAt).slice(0, 100);
+      const todo = list.filter(u => !(u.medals && u.medals.pioneer)).map(u => u.uid);
+      if (!todo.length) { showToast('Los primeros 100 ya tienen su medalla 🥇'); return; }
+      await window.adminApi.grantMedalToMany(todo, 'pioneer');
+      showToast(`Pionero otorgada a ${todo.length} usuarios 🥇 (les aparece al abrir la app)`);
+    } catch (e) { console.error(e); showToast('No se pudo otorgar (permisos de Firebase).'); }
+  };
+  async function loadIdeas(){
+    const box = document.getElementById('ideas-box'); box.innerHTML = '<div class="owner-empty">Cargando…</div>';
+    try {
+      const list = await window.adminApi.listIdeas();
+      box.innerHTML = list.length ? list.map(i => `<div class="idea-item"><div class="idea-meta"><b>${esc(i.name || 'Usuario')}</b> · ${esc(i.email || '')} · ${esc(new Date(i.createdAt).toLocaleString('es-MX'))}</div><div class="idea-text">${esc(i.text)}</div></div>`).join('') : '<div class="owner-empty">Aún no hay ideas.</div>';
+    } catch (e) { box.innerHTML = '<div class="owner-empty">No se pudieron leer aquí (falta la regla de founderIdeas). Igual te llegan por correo.</div>'; }
+  }
   async function loadPassportRequests(){
     const box = document.getElementById('passports-box');
     box.innerHTML = '<div class="owner-empty">Cargando…</div>';

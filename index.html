@@ -391,6 +391,7 @@
     .medal-lock { position:absolute; right:2px; bottom:2px; font-size:16px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
         .sheet-passport-link { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:8px 0 16px; padding:12px 14px; border-radius:14px; border:0; background:#262a25; color:#f6b25c; font:inherit; font-weight:800; font-size:14.5px; cursor:pointer; box-shadow:0 5px 12px rgba(0,0,0,.18); }
     .sheet-passport-link[hidden] { display:none; }
+    .sheet-ig-link { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; margin:10px 0 0; padding:11px 14px; border-radius:14px; text-decoration:none; color:#fff; font-weight:800; font-size:14.5px; background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888); box-shadow:0 5px 12px rgba(220,39,67,.25); }
     .pp-dcasa { height:100%; box-sizing:border-box; padding:18px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
     .pp-dcasa img { width:100%; max-height:42%; object-fit:cover; border-radius:10px; margin-top:6px; }
     .pp-dcasa-title { font-family:Georgia,serif; font-size:22px; font-weight:700; color:#3e1f0e; }
@@ -3226,6 +3227,7 @@
       <div class="sheet-google" id="sheet-google"></div>
       <div class="sheet-my-rating" id="sheet-my-rating"></div>
       <button class="postcard-open-btn" id="postcard-open-btn" onclick="openPostcardComposer()" title="Mandar postal a un amigo"><img src="assets/iconos/postal.webp" alt="" width="34" height="27" decoding="async"> Mandar postal</button>
+      <a class="sheet-ig-link" id="sheet-ig-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
       <button class="sheet-passport-link" id="sheet-passport-link" onclick="currentCafe && openPassportAt(currentCafe.name)">📖 Ver en mi pasaporte</button>
       <div class="sheet-section-title">Especialidades</div>
       <div class="menu-tags" id="sheet-menu"></div>
@@ -3403,6 +3405,7 @@
       <div class="sheet-header"><div><div class="dcasa-kicker">🍫 Punto de venta D’Casa</div><h2 id="dcasa-name">—</h2><div class="sheet-address" id="dcasa-address" style="margin:5px 0 0;"></div></div><button class="sheet-close" onclick="closeDcasa()">✕</button></div>
       <div id="dcasa-note" class="dcasa-note"></div>
       <a class="dcasa-btn dcasa-route" id="dcasa-route" href="#" target="_blank" rel="noopener">🧭 Cómo llegar</a>
+      <a class="sheet-ig-link" href="https://www.instagram.com/dcasaangels/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>@dcasaangels</span></a>
       <button class="sheet-passport-link" id="dcasa-passport-link" onclick="openPassportAt('__dcasa')">📖 Ver en mi pasaporte</button>
       <div class="dcasa-section"><h3>Menú de sabores</h3><ul class="dcasa-menu" id="dcasa-menu"></ul><small>La disponibilidad cambia según el punto y el día.</small></div>
       <div class="dcasa-section"><h3>¿Qué es D’Casa?</h3><p>D’Casa Angel’s Bakery es repostería artesanal de Hermosillo: brownies y postres hechos en casa con receta familiar. Misma pasión, nueva imagen.</p></div>
@@ -7438,6 +7441,7 @@ const STAMP_SVGS = {
       document.getElementById('sheet-menu').innerHTML =
         cafe.menu.map(m => `<span class="menu-tag">${m}</span>`).join('');
       renderMyRatingSheet(cafe);
+      const ig = document.getElementById('sheet-ig-link'); if (ig) { const h = window.cafeInstagram(cafe.name); ig.href = h ? 'https://www.instagram.com/' + h + '/' : 'https://www.google.com/search?q=' + encodeURIComponent(cafe.name + ' Hermosillo instagram'); ig.querySelector('span').textContent = h ? '@' + h : 'Buscar en Instagram'; }
       const pl = document.getElementById('sheet-passport-link'); if (pl) pl.hidden = !(window.hasPassport && window.hasPassport() && isPassportCafe(cafe));
 
       const dayNames = { lun:'Lun', mar:'Mar', mie:'Mié', jue:'Jue', vie:'Vie', sab:'Sáb', dom:'Dom' };
@@ -7601,6 +7605,9 @@ window.doCheckin = async function() {
       if (which === 'before') { const lim = Date.parse(beforeIso || '') || window.seasonStartMs(); return lim && at && at < lim ? r : null; }
       return at >= window.seasonStartMs() ? r : null;
     };
+    // Usuarios de Instagram por café (sin @). Los que falten abren una búsqueda.
+    const CAFE_INSTAGRAM = {};
+    window.cafeInstagram = name => CAFE_INSTAGRAM[name] || '';
     function myRatingChip(name){
       const r = window.ratingFor(name, 'current'); if (!r) return '';
       const n = v => String(v).replace('.5','½');
@@ -8911,7 +8918,7 @@ else window.addEventListener('load', fmcMejoras2);
       <img src="assets/publicidad-dcasa.webp" alt="D’Casa Angel’s Bakery" decoding="async">
       <div class="pp-dcasa-title">D’Casa Angel’s Bakery</div>
       <div class="pp-dcasa-text">Brownies y postres artesanales de Hermosillo. Encuéntralos en sus puntos de venta del mapa.</div>
-      <div class="pp-bottom"><div class="pp-qr" aria-hidden="true"></div><div class="pp-promo"><b>PEDIDOS</b>WhatsApp 662 355 1121</div></div>
+      <div class="pp-bottom"><div class="pp-qr" aria-hidden="true"></div><div class="pp-promo"><b>PEDIDOS</b>WhatsApp 662 355 1121<br>Instagram @dcasaangels</div></div>
     </div></div>`;
   }
   function guideHtml(){

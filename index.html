@@ -386,7 +386,10 @@
     .photo-prompt-prize { font-size:13px; font-weight:700; line-height:1.4; color:#7a3f25; background:rgba(232,137,43,.14); border-radius:10px; padding:8px 10px; margin:-6px 0 14px; }
     html.theme-p3 .photo-prompt-prize { color:#ffd9a8; }
     .pp-folio { position:absolute; left:18px; top:16px; font-family:monospace; font-size:10px; letter-spacing:.12em; color:#d9b98f; }
-.md-perks { display:grid; gap:4px; text-align:left; margin:12px 0 4px; padding:10px 12px; border-radius:12px; background:rgba(232,137,43,.12); font-size:13px; color:#3e1f0e; }
+    .medal-slot.locked-art { position:relative; padding:0; border:0; background:none; cursor:pointer; }
+    .medal-slot.locked-art svg { width:100%; height:100%; display:block; filter:grayscale(1) opacity(.35); }
+    .medal-lock { position:absolute; right:2px; bottom:2px; font-size:16px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+    .md-perks { display:grid; gap:4px; text-align:left; margin:12px 0 4px; padding:10px 12px; border-radius:12px; background:rgba(232,137,43,.12); font-size:13px; color:#3e1f0e; }
     .md-perks b { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#7a3f25; }
     .md-showcase { background:#3e1f0e !important; }
     .md-showcase.on { background:#2f6b45 !important; }
@@ -3345,7 +3348,7 @@
         <div class="admin-actions"><button class="primary-notice" onclick="drawRaffle()">🎲 Sortear ganador</button></div>
         <div id="raffle-winner"></div>
         <hr style="border:0;border-top:1px solid rgba(122,63,37,.2);margin:18px 0">
-        <p class="admin-help"><b>Medalla Pionero:</b> se la da a los primeros 100 usuarios registrados (sin contar tu cuenta). Se puede volver a correr; no la duplica.</p>
+        <p class="admin-help"><b>Medalla Pionero:</b> se la da a tu cuenta y a los primeros 100 usuarios registrados. Se puede volver a correr; no la duplica.</p>
         <div class="admin-actions"><button onclick="grantPioneers()">🥇 Otorgar Pionero a los primeros 100</button></div>
       </div>
       <div class="admin-pane" id="admin-pane-ideas" hidden>
@@ -6241,12 +6244,17 @@ const STAMP_SVGS = {
       catch (e) { err.textContent = 'No se pudo enviar. Intenta de nuevo.'; }
       finally { btn.disabled = false; btn.textContent = 'Enviar idea'; }
     };
+    // Catálogo de medallas que existen: las que faltan se ven en gris para que se sepa qué se puede ganar.
+    function medalCatalog() { const y = new Date().getFullYear(); return ['complete_first', 'complete_' + y, 'participant_' + y, 'pioneer', 'brownie_lover']; }
     function medalSlotsHtml(m, clickFn) {
       const ids = sortedMedalIds(m);
-      const slots = Array.from({ length: Math.max(20, Math.ceil(ids.length / 4) * 4) }, (_, i) => {
-        const id = ids[i];
-        if (!id) return `<div class="medal-slot locked" title="Espacio de medalla ${i + 1}"></div>`;
-        return `<button class="medal-slot earned" title="${medalInfo(id).name}" onclick="${clickFn}('${id}')">${medalInfo(id).art}</button>`;
+      const missing = medalCatalog().filter(id => !(m || {})[id] && !ids.includes(id));
+      const all = [...ids.map(id => ({ id, on: true })), ...missing.map(id => ({ id, on: false }))];
+      const slots = Array.from({ length: Math.max(20, Math.ceil(all.length / 4) * 4) }, (_, i) => {
+        const it = all[i];
+        if (!it) return `<div class="medal-slot locked" title="Espacio de medalla ${i + 1}"></div>`;
+        if (!it.on) return `<button class="medal-slot locked-art" title="${medalInfo(it.id).name} · por ganar" onclick="openMedalDetail('${it.id}', false, {})">${medalInfo(it.id).art}<span class="medal-lock">🔒</span></button>`;
+        return `<button class="medal-slot earned" title="${medalInfo(it.id).name}" onclick="${clickFn}('${it.id}')">${medalInfo(it.id).art}</button>`;
       }).join('');
       return { ids, html: `<div class="medals-slots">${slots}</div>` };
     }
@@ -7572,14 +7580,25 @@ window.doCheckin = async function() {
       } finally { btn.disabled = false; btn.textContent = 'Enviar a revisión'; }
     };
 
+    // Las calificaciones de postal son por edición: la nueva empieza en blanco y las viejas se quedan en el pasaporte cerrado.
+    window.seasonStartMs = function(){
+      const S = window.P3_SEASON; if (!S || !window.currentSeasonNumber) return 0;
+      return window.currentSeasonNumber() === S.newSeason ? S.closeAt.getTime() : 0;
+    };
+    window.ratingFor = function(name, which, beforeIso){
+      const r = (window.myRatings || {})[name]; if (!r) return null;
+      const at = Date.parse(r.at || '') || 0;
+      if (which === 'before') { const lim = Date.parse(beforeIso || '') || window.seasonStartMs(); return lim && at && at < lim ? r : null; }
+      return at >= window.seasonStartMs() ? r : null;
+    };
     function myRatingChip(name){
-      const r = (window.myRatings || {})[name]; if (!r) return '';
+      const r = window.ratingFor(name, 'current'); if (!r) return '';
       const n = v => String(v).replace('.5','½');
       return `<div class="my-rating-chip" title="Tu calificación: sabor ${n(r.flavor)}, ambiente ${n(r.ambience)}">☕${n(r.flavor)} 🪑${n(r.ambience)}</div>`;
     }
     function renderMyRatingSheet(cafe){
       const el = document.getElementById('sheet-my-rating'); if (!el) return;
-      const r = (window.myRatings || {})[cafe.name];
+      const r = window.ratingFor(cafe.name, 'current');
       if (!r) { el.innerHTML = ''; return; }
       const n = v => String(v).replace('.5','½');
       el.innerHTML = `<div class="smr-title">✉️ Tu calificación <small>de tu última postal</small></div>
@@ -8883,7 +8902,7 @@ else window.addEventListener('load', fmcMejoras2);
   // Una página por café, como el pasaporte impreso.
   function cafePageHtml(name, i, total, o){
     const cafe = (typeof cafes !== 'undefined' ? cafes : []).find(c => c.name === name) || { name };
-    const r = (window.myRatings || {})[name];
+    const r = o.rating === undefined ? window.ratingFor(name, 'current') : o.rating;
     const promo = PASSPORT_PROMOS[name];
     const rot = ((hash(name) % 19) - 9);
     const style = LOGO_STYLES[hash(name) % LOGO_STYLES.length];
@@ -8911,7 +8930,7 @@ else window.addEventListener('load', fmcMejoras2);
     const stamps = Object.entries(p.stamps || {}).sort((a, b) => a[0].localeCompare(b[0], 'es', { sensitivity:'base' }));
     const pages = [coverHtml(p.season === 3 ? 3 : 2, p.name)];
     pages.push(`<div class="bk-page pp-page"><div class="bk-id"><div class="bk-id-head">DATOS DEL TITULAR</div><div class="bk-id-photo">${avatarSvg(p.avatar || 'classic', false, false, { cosmetic: '', pet: '' })}</div><div class="bk-id-row"><span>Nombre</span><b>${esc(p.holder || '—')}</b></div><div class="bk-id-row"><span>Temporada</span><b>${esc(p.season || '')}</b></div><div class="bk-id-row"><span>Sellos</span><b>${p.count}</b></div><div class="bk-id-row"><span>Cerrado</span><b>${esc(bkDate(p.closedAt))}</b></div><div class="bk-mrz">P&lt;HMO&lt;FINDMYCOFFEE&lt;&lt;${esc(String(p.id).toUpperCase())}&lt;&lt;&lt;</div></div></div>`);
-    stamps.forEach(([name, st], i) => pages.push(cafePageHtml(name, i, stamps.length, { stamp: st, stampStyle: p.stampStyle })));
+    stamps.forEach(([name, st], i) => pages.push(cafePageHtml(name, i, stamps.length, { stamp: st, stampStyle: p.stampStyle, rating: window.ratingFor(name, 'before', p.closedAt) })));
     return finish(pages, `Fin del ${p.name} · ${p.count} cafés sellados`);
   }
   // Pasaporte actual (3ra edición): todas las páginas, selladas o no.
@@ -9189,7 +9208,8 @@ else window.addEventListener('load', fmcMejoras2);
   };
   window.grantPioneers = async function(){
     try {
-      const list = (await raffleData()).filter(u => (u.email || '').toLowerCase() !== 'angelcastillongg@gmail.com' && u.createdAt).sort((a, b) => a.createdAt - b.createdAt).slice(0, 100);
+      const all = await raffleData(); const me = all.filter(u => (u.email || '').toLowerCase() === 'angelcastillongg@gmail.com');
+      const list = [...me, ...all.filter(u => (u.email || '').toLowerCase() !== 'angelcastillongg@gmail.com' && u.createdAt).sort((a, b) => a.createdAt - b.createdAt).slice(0, 100)];
       const todo = list.filter(u => !(u.medals && u.medals.pioneer)).map(u => u.uid);
       if (!todo.length) { showToast('Los primeros 100 ya tienen su medalla 🥇'); return; }
       await window.adminApi.grantMedalToMany(todo, 'pioneer');

@@ -3786,7 +3786,7 @@
     import { initializeApp }                      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut as fbSignOut }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, startAt, endAt, limit, deleteDoc, runTransaction, deleteField, getCountFromServer }
+    import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, collection, addDoc, query, where, orderBy, startAt, endAt, limit, deleteDoc, runTransaction, deleteField, getCountFromServer, FieldPath }
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     let app, auth, db, provider, currentUser = null, unsubscribeSnapshot = null, unsubscribeOwnerRequests = null, unsubscribeCafeProfiles = null, unsubscribeFriendRequests = null, unsubscribeFriendships = null;
@@ -5129,7 +5129,8 @@
         const takenAt = new Date().toISOString();
         await setDoc(doc(db, 'photos', id), { uid: currentUser.uid, cafeName, season: window.currentSeasonNumber(), dataUrl, takenAt });
         const prev = visited[cafeName] && visited[cafeName].photo;
-        await updateDoc(doc(db, 'users', currentUser.uid), { [`visited.${safe}.photo`]: { id, takenAt } });
+        // FieldPath: hay cafés con punto en el nombre (Sora.Coffee) y como texto Firestore lo parte en dos campos.
+        await updateDoc(doc(db, 'users', currentUser.uid), new FieldPath('visited', safe, 'photo'), { id, takenAt });
         if (prev && prev.id) deleteDoc(doc(db, 'photos', prev.id)).catch(() => {});
         photoCache.set(id, dataUrl); photoDb('put', id, dataUrl);
         if (prev && prev.id) photoDb('delete', prev.id);
@@ -5496,11 +5497,25 @@ const STAMP_SVGS = {
     }
     // Cada café conserva el sello con el que se selló. Los que se sellaron antes de guardar ese dato se fijan con el sello actual.
     function freezeStampStyles() {
-      let changed = false;
+      let changed = repairDottedPhotos();
       Object.entries(visited || {}).forEach(([name, v]) => {
         if (v && typeof v === 'object' && isStamped(v) && !v.style) { visited[name] = { ...v, style: selectedStampStyle || 'coffee' }; changed = true; }
       });
       if (changed) Promise.resolve(window.saveVisitedState && window.saveVisitedState()).catch(e => console.warn('Sellos sin fijar', e));
+    }
+    // Recupera las fotos de cafés con punto en el nombre que quedaron guardadas en un campo partido (visited.Sora.Coffee).
+    function repairDottedPhotos() {
+      let changed = false;
+      cafes.filter(c => c.name.includes('.')).forEach(({ name }) => {
+        const [root, ...rest] = name.split('.'), stray = visited[root];
+        if (!stray || typeof stray !== 'object' || stray.timestamp || cafes.some(c => c.name === root)) return;
+        const found = rest.reduce((o, k) => o && o[k], stray);
+        if (!found || !found.photo) return;
+        const v = visited[name];
+        if (v && typeof v === 'object' && isStamped(v) && !v.photo) visited[name] = { ...v, photo: found.photo };
+        delete visited[root]; changed = true;
+      });
+      return changed;
     }
     function stampStyleOf(v) { return (v && typeof v === 'object' && v.style) || selectedStampStyle || 'coffee'; }
     window.freezeStampStyles = freezeStampStyles;

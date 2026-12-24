@@ -5111,7 +5111,7 @@
         }); } catch (e) { window.p3SeasonCheckedFor = null; throw e; }
         if (result && result.count > 0 && window.announceClosedPassport) window.announceClosedPassport(result);
         // Solo si no se archivó nada ahora: así nunca se vuelven a guardar sellos de la edición anterior.
-        if (!result && window.freezeStampStyles) window.freezeStampStyles();
+        if (!result && window.freezeStampStyles) { window.freezeStampStyles(); window.grantCafeRewards(); }
       },
       // Fotos de recuerdo en Firestore (plan gratis): la imagen comprimida va en photos/<id>
       // y el sello guarda solo { id, takenAt }.
@@ -5303,29 +5303,29 @@
       { id:'bean_pin', category:'cosmetics', name:'Broche de Grano', desc:'Un broche de grano de café, regalo de bienvenida.', price:0, gift:true },
       { id:'agape_cap', category:'cosmetics', name:'Gorra Ágape', desc:'La gorra de Ágape Café, ahora de regalo para todos.', price:0, gift:true },
       { id:'desert_night', category:'backgrounds', name:'Noche Sonorense', desc:'Fondo nocturno inspirado en el desierto.', price:39 },
-      { id:'gold_star_stamp', category:'stamps', name:'Sello Estrella', desc:'Cambia tus sellos visitados por una estrella dorada.', price:25, retired:true },
-      { id:'coffee_bean_stamp', category:'stamps', name:'Sello Grano de Café', desc:'Un sello con forma de grano de café.', price:20, retired:true },
-      { id:'lightning_stamp', category:'stamps', name:'Sello Rayo', desc:'Un sello eléctrico para tus visitas.', price:25, retired:true },
+      { id:'gold_star_stamp', category:'stamps', name:'Sello Estrella (clásico)', desc:'Cambia tus sellos visitados por una estrella dorada.', price:25, retired:true },
+      { id:'coffee_bean_stamp', category:'stamps', name:'Sello Grano de Café (clásico)', desc:'Un sello con forma de grano de café.', price:20, retired:true },
+      { id:'lightning_stamp', category:'stamps', name:'Sello Rayo (clásico)', desc:'Un sello eléctrico para tus visitas.', price:25, retired:true },
       // Más sellos, fondos y animaciones (dic 2026)
-      { id:'heart_stamp', category:'stamps', name:'Sello Corazón', desc:'Un sello de corazón para tus cafés favoritos.', price:25 },
-      { id:'saguaro_stamp', category:'stamps', name:'Sello Saguaro', desc:'Un saguaro sonorense en cada sello.', price:30 },
-      { id:'croissant_stamp', category:'stamps', name:'Sello Croissant', desc:'Un croissant recién horneado.', price:25 },
-      { id:'moon_stamp', category:'stamps', name:'Sello Luna de desierto', desc:'Una luna para los cafés de noche.', price:30 },
-      { id:'paw_stamp', category:'stamps', name:'Sello Huellita', desc:'Una huellita, para los cafés pet friendly.', price:25 },
-      { id:'concha_stamp', category:'stamps', name:'Sello Concha', desc:'Una concha, el pan dulce favorito.', price:25 },
+      { id:'heart_stamp', category:'stamps', name:'Sello Corazón (clásico)', desc:'Un sello de corazón para tus cafés favoritos.', price:25, retired:true },
+      { id:'saguaro_stamp', category:'stamps', name:'Sello Saguaro (clásico)', desc:'Un saguaro sonorense en cada sello.', price:30, retired:true },
+      { id:'croissant_stamp', category:'stamps', name:'Sello Croissant (clásico)', desc:'Un croissant recién horneado.', price:25, retired:true },
+      { id:'moon_stamp', category:'stamps', name:'Sello Luna de desierto (clásico)', desc:'Una luna para los cafés de noche.', price:30, retired:true },
+      { id:'paw_stamp', category:'stamps', name:'Sello Huellita (clásico)', desc:'Una huellita, para los cafés pet friendly.', price:25, retired:true },
+      { id:'concha_stamp', category:'stamps', name:'Sello Concha (clásico)', desc:'Una concha, el pan dulce favorito.', price:25, retired:true },
       // Sellos dibujados a línea (dic 2026)
-      { id:'abrazo_stamp', category:'stamps', name:'Sello Abrazo de café', desc:'Un abrazo a la taza, dibujado a línea.', price:25 },
-      { id:'rol_stamp', category:'stamps', name:'Sello Rol de canela', desc:'Un rol con mucho glaseado.', price:25 },
-      { id:'brownie_stamp', category:'stamps', name:'Sello Brownie', desc:'Un cuadrito de brownie con chispas.', price:25 },
-      { id:'estrella_linea_stamp', category:'stamps', name:'Sello Estrella a línea', desc:'Una estrella que brilla, dibujada a línea.', price:25 },
-      { id:'grano_linea_stamp', category:'stamps', name:'Sello Grano a línea', desc:'Un grano de café dibujado a línea.', price:25 },
-      { id:'copo_linea_stamp', category:'stamps', name:'Sello Copo a línea', desc:'Un copo de nieve dibujado a línea.', price:25 },
-      { id:'rayo_linea_stamp', category:'stamps', name:'Sello Rayo a línea', desc:'Un rayo con chispas, dibujado a línea.', price:25 },
+      { id:'abrazo_stamp', category:'stamps', name:'Sello Aletto', desc:'El sello de Aletto Café. Se regala al sellar ese café.', price:0, unlock:{ cafe:'Aletto Café' } },
+      { id:'rol_stamp', category:'stamps', name:'Sello Rol de canela', desc:'Un rol con mucho glaseado. De regalo para todos.', price:0, gift:true },
+      { id:'brownie_stamp', category:'stamps', name:'Sello Brownie', desc:'Solo para quien tiene la medalla Brownie Lover.', price:0, unlock:{ medal:'brownie_lover' } },
+      { id:'estrella_linea_stamp', category:'stamps', name:'Sello Estrella', desc:'Una estrella que brilla. De regalo para todos.', price:0, gift:true },
+      { id:'grano_linea_stamp', category:'stamps', name:'Sello Grano de café', desc:'Un grano de café. De regalo para todos.', price:0, gift:true },
+      { id:'copo_linea_stamp', category:'stamps', name:'Sello Copo de nieve', desc:'Un copo de nieve. De regalo para todos.', price:0, gift:true },
+      { id:'rayo_linea_stamp', category:'stamps', name:'Sello Rayo', desc:'Un rayo con chispas para tus visitas.', price:25 },
       { id:'chef_taza_stamp', category:'stamps', name:'Sello Chef cafetero', desc:'Un chef abrazando su taza favorita.', price:25 },
       { id:'gorro_chef_stamp', category:'stamps', name:'Sello Gorro de chef', desc:'Un gorro de chef con corazón.', price:25 },
       { id:'batidor_stamp', category:'stamps', name:'Sello Batidor', desc:'Un batidor para la gente que hornea.', price:25 },
       { id:'rodillo_stamp', category:'stamps', name:'Sello Rodillo', desc:'Un rodillo listo para la masa.', price:25 },
-      { id:'snowflake_stamp', category:'stamps', name:'Sello Copo navideño', desc:'Regalo de Navidad 2026 para todos.', price:0, gift:true, retired:true },
+      { id:'snowflake_stamp', category:'stamps', name:'Sello Copo navideño (clásico)', desc:'Regalo de Navidad 2026 para todos.', price:0, gift:true, retired:true },
       { id:'atardecer', category:'backgrounds', name:'Atardecer Sonorense', desc:'Cielo naranja con saguaros, como las tardes de Hermosillo.', price:39 },
       { id:'kino_waves', category:'backgrounds', name:'Mar de Kino', desc:'Olas del mar de Bahía de Kino.', price:35 },
       { id:'papel_picado', category:'backgrounds', name:'Papel Picado', desc:'Banderitas de fiesta de colores.', price:35 },
@@ -5366,7 +5366,19 @@ const STAMP_SVGS = {
     const isGiftItem = id => STORE_ITEMS.some(i => i.id === id && i.gift);
     // Con la corona de fundador puesta, todo lo de la tienda se puede usar gratis (no se compra ni se guarda como propio).
     const crownUnlocksAll = () => window.currentUserEmail === FOUNDER_EMAIL && selectedFounderCrown;
-    const ownsItem = id => !!ownedStoreItems[id] || isGiftItem(id) || crownUnlocksAll();
+    // Artículos que no se compran: se ganan al sellar un café o con una medalla.
+    const unlockOf = id => (STORE_ITEMS.find(i => i.id === id) || {}).unlock || null;
+    const unlockedByMedal = id => { const u = unlockOf(id); return !!(u && u.medal && earnedMedals[u.medal]); };
+    const unlockText = id => { const u = unlockOf(id); return !u ? '' : u.cafe ? `Sella ${u.cafe}` : `Medalla ${medalInfo(u.medal).name}`; };
+    const ownsItem = id => !!ownedStoreItems[id] || isGiftItem(id) || unlockedByMedal(id) || crownUnlocksAll();
+    function grantCafeRewards() {
+      const won = STORE_ITEMS.filter(i => i.unlock && i.unlock.cafe && !ownedStoreItems[i.id] && isStamped(visited[i.unlock.cafe]));
+      if (!won.length) return;
+      won.forEach(i => { ownedStoreItems[i.id] = { purchasedAt:new Date().toISOString(), points:0, reward:true }; });
+      Promise.resolve(window.saveStoreCustomization && window.saveStoreCustomization()).catch(e => console.warn('Regalo sin guardar', e));
+      if (window.showAppNotice) window.showAppNotice(`¡Ganaste el ${won[0].name}! 🎁`, `Es tu regalo por sellar ${won[0].unlock.cafe}. Ya puedes elegirlo como tu sello en Mi Perfil.`);
+    }
+    window.grantCafeRewards = grantCafeRewards;
     const COSMETIC_LAYERS = {
       perro_ears: `<g stroke="#3e1f0e" stroke-width="2.2" stroke-linejoin="round"><path d="M30 27 Q15 27 16 47 Q19 56 27 50 Q30 40 32 31 Z" fill="#8a5a3b"/><path d="M56 27 Q71 27 70 47 Q67 56 59 50 Q56 40 54 31 Z" fill="#8a5a3b"/><path d="M22 36 Q21 44 24 48" fill="none" stroke="#c79a72" stroke-width="2" stroke-linecap="round"/><path d="M64 36 Q65 44 62 48" fill="none" stroke="#c79a72" stroke-width="2" stroke-linecap="round"/></g>`,
       rock_glasses: `<g stroke="#3e1f0e" stroke-width="2" stroke-linejoin="round"><polygon points="35.0,33.0 37.5,38.5 43.6,39.2 39.1,43.3 40.3,49.3 35.0,46.3 29.7,49.3 30.9,43.3 26.4,39.2 32.5,38.5" fill="#e8a91c"/><polygon points="51.0,33.0 53.5,38.5 59.6,39.2 55.1,43.3 56.3,49.3 51.0,46.3 45.7,49.3 46.9,43.3 42.4,39.2 48.5,38.5" fill="#e8a91c"/><path d="M42.5 41 h1.5" stroke-width="2.5"/><circle cx="35" cy="42.5" r="3" fill="#2a1609" stroke="none"/><circle cx="51" cy="42.5" r="3" fill="#2a1609" stroke="none"/></g>`,
@@ -5612,7 +5624,7 @@ const STAMP_SVGS = {
       const ids=['coffee', ...STORE_ITEMS.filter(i=>i.category==='stamps' && isOffered(i)).map(i=>i.id)];
       wrap.innerHTML=ids.map(id=>{
         const info=stampStyleInfo(id); const owned=id==='coffee'||ownsItem(id);
-        return `<button class="stamp-style-option ${selectedStampStyle===id?'selected':''} ${owned?'':'locked'}" onclick="${owned?`selectStampStyle('${id}')`:`openStoreForStamp('${id}')`}"><div class="stamp-style-preview">${stampImg(id,64)}</div>${info.name}${owned?'':' · Tienda'}</button>`;
+        return `<button class="stamp-style-option ${selectedStampStyle===id?'selected':''} ${owned?'':'locked'}" onclick="${owned?`selectStampStyle('${id}')`:`openStoreForStamp('${id}')`}"><div class="stamp-style-preview">${stampImg(id,64)}</div>${info.name}${owned?'':' · ' + (unlockText(id) || 'Tienda')}</button>`;
       }).join('');
     }
     function openEffectsTab(id,btn){
@@ -5660,8 +5672,8 @@ const STAMP_SVGS = {
         <div class="ip-desc">${item.desc||''}</div>
         ${anim?`<button class="ip-play" onclick="playFxAnimation('${item.id}','Vista previa')">▶ Repetir animación</button>`:''}
         ${item.category==='stamps'?`<button class="ip-play" onclick="replayStampDemo()">▶ Sellar otra vez</button>`:''}
-        <div class="ip-price">${owned?(item.gift?'🎁 Regalo':'Ya es tuyo'):`${storePoints(item)} ☕ CoffeePoints · tienes ${coffeePoints}`}</div>
-        ${fromStore?`<button class="ip-go" onclick="closeItemPreview();buyOrEquipStoreItem('${item.id}')">${isStoreItemEquipped(item.id)?'Equipado ✓':owned?'Equipar':`Canjear · ${storePoints(item)} ☕`}</button>`:`<button class="ip-go" onclick="goToStoreItem('${item.id}')">🛒 Ver en la tienda</button>`}
+        <div class="ip-price">${owned?(item.gift?'🎁 Regalo':'Ya es tuyo'):unlockOf(id)?`🔒 ${unlockText(id)}`:`${storePoints(item)} ☕ CoffeePoints · tienes ${coffeePoints}`}</div>
+        ${fromStore?`<button class="ip-go" onclick="closeItemPreview();buyOrEquipStoreItem('${item.id}')">${isStoreItemEquipped(item.id)?'Equipado ✓':owned?'Equipar':unlockOf(id)?`🔒 ${unlockText(id)}`:`Canjear · ${storePoints(item)} ☕`}</button>`:`<button class="ip-go" onclick="goToStoreItem('${item.id}')">🛒 Ver en la tienda</button>`}
         <button class="ip-close" onclick="closeItemPreview()">Cerrar</button>`;
       document.getElementById('item-preview-overlay').classList.add('open');
       if (anim) setTimeout(()=>playFxAnimation(item.id,'Vista previa'),350);
@@ -5962,8 +5974,8 @@ const STAMP_SVGS = {
         const items=STORE_ITEMS.filter(i=>i.category===category.id && isOffered(i));
         return `<section class="store-section" id="store-section-${category.id}"><h3 class="store-section-title">${category.id==='cosmetics'?'🧢':category.id==='backgrounds'?'🌵':category.id==='stamps'?'☕':category.id==='animations'?'✨':'🐾'} ${category.name}</h3><div class="store-grid">${items.map(item=>{
           const owned=ownsItem(item.id), equipped=isStoreItemEquipped(item.id);
-          const pts=storePoints(item), short=!owned&&coffeePoints<pts;
-          const label=equipped?'Equipado':item.gift?'🎁 Regalo · Equipar':(!ownedStoreItems[item.id]&&crownUnlocksAll())?'👑 Equipar gratis':owned?'Equipar':`<span class="store-price-pts">Canjear · ${pts} ☕</span>`;
+          const pts=storePoints(item), short=!owned&&(coffeePoints<pts||!!item.unlock);
+          const label=equipped?'Equipado':item.gift?'🎁 Regalo · Equipar':(!ownedStoreItems[item.id]&&crownUnlocksAll())?'👑 Equipar gratis':owned?'Equipar':item.unlock?`🔒 ${unlockText(item.id)}`:`<span class="store-price-pts">Canjear · ${pts} ☕</span>`;
           return `<div class="store-card" id="store-item-${item.id}"><div class="store-preview" onclick="previewLockedItem('${item.id}',true)">${storePreview(item)}</div><div class="store-title">${item.name}</div><div class="store-desc">${item.desc}</div><button class="store-buy ${equipped?'equipped':owned?'owned':short?'points-short':''}" onclick="buyOrEquipStoreItem('${item.id}')">${label}</button></div>`;
         }).join('')}</div></section>`;
       }).join('') + storePacksHtml();
@@ -6204,7 +6216,7 @@ const STAMP_SVGS = {
       if (id === 'complete_first' || /^complete_\d{4}$/.test(id)) return ['🟡 Pasaporte de oro en 3D', '🎁 Entras al sorteo de fin de año (brownies o tarjeta de regalo)', '💡 Puedes proponer ideas oficiales al fundador'];
       if (/^participant_\d{4}$/.test(id)) return ['🎁 Entras al sorteo de participantes del año'];
       if (id === 'pioneer') return ['🥇 Insignia de pionero para siempre', '🎁 Entras a los sorteos de pioneros'];
-      if (id === 'brownie_lover') return ['🍫 Entras a los sorteos de brownies'];
+      if (id === 'brownie_lover') return ['🍫 Entras a los sorteos de brownies', '☕ Desbloqueas el Sello Brownie'];
       return [];
     }
     window.medalPerks = medalPerks;
@@ -6448,7 +6460,7 @@ const STAMP_SVGS = {
         let changed = false;
         if (!real(equippedCosmetic)) { equippedCosmetic = ''; changed = true; }
         if (!real(selectedPet)) { selectedPet = ''; changed = true; }
-        if (selectedStampStyle !== 'coffee' && !real(selectedStampStyle)) { freezeStampStyles(); selectedStampStyle = 'coffee'; changed = true; }
+        if (selectedStampStyle !== 'coffee' && !real(selectedStampStyle) && !unlockedByMedal(selectedStampStyle)) { freezeStampStyles(); selectedStampStyle = 'coffee'; changed = true; }
         if (STORE_ITEMS.some(i => i.id === selectedPassportBackground) && !real(selectedPassportBackground)) { selectedPassportBackground = 'empty'; if (window.savePassportBackground) window.savePassportBackground('empty'); }
         if (STORE_ITEMS.some(i => i.id === selectedStampAnimation) && !real(selectedStampAnimation)) { selectedStampAnimation = 'cup_fill'; if (window.saveStampAnimation) window.saveStampAnimation('cup_fill'); }
         if (changed && window.saveStoreCustomization) window.saveStoreCustomization();
@@ -7608,7 +7620,7 @@ window.doCheckin = async function() {
     };
     window.autoStampPurchaseCafe = async function(name){
       if (!name || !cafes.some(c => c.name === name) || isStamped(visited[name])) return;
-      stampVisit(name);
+      stampVisit(name); grantCafeRewards();
       try { await window.saveVisitedState(); } catch (e) { console.warn('Sello automático no guardado', e); }
     };
     window.applyPassportOwnership = function(){
@@ -8127,6 +8139,7 @@ function fmcMejoras(){
     btn.className = 'checkin-btn ' + (v ? 'visited' : 'unstamped');
   }
   function afterVisitedChange(){
+    grantCafeRewards();
     refreshMarkers(); renderPassport();
     if (window.schedulePublicProfileSync) window.schedulePublicProfileSync();
   }
@@ -8193,6 +8206,7 @@ function fmcMejoras(){
     const pts = storePoints(item);
 
     if (!wasOwned) {
+      if (item.unlock) { showToast(item.unlock.cafe ? `Se regala al sellar ${item.unlock.cafe} ☕` : `Se desbloquea con la ${unlockText(id).toLowerCase().replace('brownie lover','Brownie Lover')} 🏅`); return; }
       if (coffeePoints < pts) {
         const faltan = pts - coffeePoints, postales = Math.ceil(faltan / POSTCARD_POINTS);
         showToast(`Te faltan ${faltan} CoffeePoints (${postales} postal${postales===1?'':'es'}). Cada postal da ${POSTCARD_POINTS}.`,

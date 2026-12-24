@@ -119,7 +119,8 @@
     html.theme-p3 .loyalty-card { background:linear-gradient(145deg,#1f2a1f,#152015); border-color:rgba(108,194,135,.35); }
     html.theme-p3 .main-menu-item { color:#f6e6d4 !important; }
     /* La postal abierta va encima del álbum y del pasaporte (antes quedaba detrás) */
-    #postcard-view-overlay, #photo-prompt-overlay, #photo-view-overlay { z-index:2600; }
+    #postcard-view-overlay, #photo-prompt-overlay { z-index:2600; }
+    #photo-view-overlay { z-index:5200; }
     html.theme-p3 .pc-mini { background:linear-gradient(135deg,#2a170d,#1d100a); }
     html.theme-p3 .postcard { --dark:#3e1f0e; --espresso:#7a3f25; --esp-rgb:122,63,37; --cream:#f5ead8; --card:#fff; }
 
@@ -284,8 +285,14 @@
     .photo-btn.primary { background:var(--espresso); color:var(--cream); }
     .photo-btn input { position:absolute; inset:0; opacity:0; cursor:pointer; }
     .photo-skip { display:block; margin:12px auto 0; background:none; border:0; color:var(--espresso); font:inherit; opacity:.8; cursor:pointer; }
-    .photo-view-overlay { align-items:center; justify-content:center; background:rgba(0,0,0,.85); }
-    .photo-view-overlay img { max-width:94vw; max-height:88vh; border-radius:8px; border:6px solid #fff; }
+    #photo-view-overlay { flex-direction:column; padding:0; align-items:center; justify-content:flex-start; background:#1d0f08; }
+    .photo-view-stage { flex:1 1 auto; min-height:0; width:100%; display:flex; align-items:flex-start; justify-content:center; }
+    .photo-view-stage canvas { display:block; max-width:100%; max-height:100%; }
+    .photo-view-close { position:absolute; top:calc(10px + env(safe-area-inset-top)); right:14px; width:40px; height:40px; border:0; border-radius:50%; background:rgba(29,15,8,.5); color:#fff4e6; font-size:17px; cursor:pointer; }
+    .photo-view-actions { flex:none; width:100%; max-width:460px; box-sizing:border-box; padding:14px 18px calc(16px + env(safe-area-inset-bottom)); }
+    .photo-view-share { width:100%; min-height:48px; border:0; border-radius:14px; background:#fdf6ed; color:#3e1f0e; font:inherit; font-weight:800; font-size:15px; cursor:pointer; }
+    .photo-view-share:disabled { opacity:.55; }
+    button.bk-polaroid { border:0; cursor:zoom-in; font:inherit; }
 
     /* Pasaportes cerrados */
     .closed-passports-btn { display:block; width:calc(100% - 32px); max-width:668px; margin:12px auto 0; padding:13px 16px; border-radius:14px; border:0; background:linear-gradient(135deg,#3e1f0e,#6b3519); color:#fff4e6; font:inherit; font-weight:800; font-size:15px; cursor:pointer; box-shadow:0 6px 16px rgba(62,31,14,.25); }
@@ -391,7 +398,8 @@
     .medal-lock { position:absolute; right:2px; bottom:2px; font-size:16px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
         .sheet-passport-link { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:8px 0 16px; padding:12px 14px; border-radius:14px; border:0; background:#262a25; color:#f6b25c; font:inherit; font-weight:800; font-size:14.5px; cursor:pointer; box-shadow:0 5px 12px rgba(0,0,0,.18); }
     .sheet-passport-link[hidden] { display:none; }
-    .sheet-ig-link { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; margin:10px 0 0; padding:11px 14px; border-radius:14px; text-decoration:none; color:#fff; font-weight:800; font-size:14.5px; background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888); box-shadow:0 5px 12px rgba(220,39,67,.25); }
+    .sheet-ig-link { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; margin:10px 0 0; padding:11px 14px; border-radius:14px; text-decoration:none; color:var(--espresso); font-weight:700; font-size:14px; background:transparent; border:1.5px solid rgba(var(--esp-rgb),.22); }
+    .sheet-ig-link:active { background:rgba(var(--esp-rgb),.07); }
     .pp-dcasa { height:100%; box-sizing:border-box; padding:18px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
     .pp-dcasa img { width:100%; max-height:42%; object-fit:cover; border-radius:10px; margin-top:6px; }
     .pp-dcasa-title { font-family:Georgia,serif; font-size:22px; font-weight:700; color:#3e1f0e; }
@@ -2127,15 +2135,9 @@
     html.theme-p3 .my-rating-chip { color:#ffd9a8; background:rgba(255,138,31,.16); }
     .stamp-item.stamped .my-rating-chip { color:#fff3df; background:rgba(255,255,255,.2); }
     .sheet-my-rating:empty { display:none; }
-    .sheet-my-rating { margin:10px 0 4px; padding:12px 14px; border-radius:16px; background:rgba(201,138,62,.1); border:1.5px dashed rgba(var(--esp-rgb),.25); }
-    .smr-title { font-weight:800; font-size:13px; color:var(--dark); margin-bottom:6px; }
-    .smr-title small { font-weight:600; opacity:.7; margin-left:4px; }
-    .smr-row { display:flex; justify-content:space-between; font-size:13px; padding:3px 0; color:var(--dark); }
-    .smr-row span { opacity:.85; }
-    .smr-level { margin-top:6px; font-size:12.5px; font-weight:800; color:#2f6b45; }
-    html.theme-p3 .sheet-my-rating { background:rgba(255,138,31,.07); border-color:rgba(255,138,31,.3); }
-    html.theme-p3 .smr-title, html.theme-p3 .smr-row { color:#f6e6d4; }
-    html.theme-p3 .smr-level { color:#7fd49a; }
+    .sheet-my-rating { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:6px 0 10px; font-size:13px; color:var(--dark); }
+    .sheet-my-rating span { opacity:.75; }
+    .sheet-my-rating b { font-weight:800; white-space:nowrap; }
     /* ── Bloqueo del fondo: con cualquier menú o ventana abierta, lo de atrás no se mueve ni se toca ── */
     html.ui-locked, html.ui-locked body { overflow:hidden!important; overscroll-behavior:none; }
     html.ui-locked body { position:fixed; left:0; right:0; width:100%; }
@@ -3329,8 +3331,10 @@
       <button class="photo-skip" onclick="closePhotoPrompt()">Ahora no</button>
     </div>
   </div>
-  <div class="overlay photo-view-overlay" id="photo-view-overlay" onclick="closePhotoView(event)">
-    <img id="photo-view-img" alt="Foto de recuerdo" decoding="async">
+  <div class="overlay photo-view-overlay" id="photo-view-overlay" role="dialog" aria-modal="true" aria-label="Foto de recuerdo">
+    <div class="photo-view-stage" id="photo-view-stage"><canvas id="photo-view-canvas" role="img"></canvas></div>
+    <button class="photo-view-close" onclick="closePhotoView()" aria-label="Cerrar">✕</button>
+    <div class="photo-view-actions"><button class="photo-view-share" id="photo-view-share" onclick="sharePhotoView()">Compartir foto</button></div>
   </div>
 
   <!-- USUARIOS REGISTRADOS (solo fundador) -->
@@ -7638,11 +7642,7 @@ window.doCheckin = async function() {
       const r = window.ratingFor(cafe.name, 'current');
       if (!r) { el.innerHTML = ''; return; }
       const n = v => String(v).replace('.5','½');
-      el.innerHTML = `<div class="smr-title">✉️ Tu calificación <small>de tu última postal</small></div>
-        <div class="smr-row"><span>☕ Sabor</span><b>${n(r.flavor)} / 5</b></div>
-        <div class="smr-row"><span>🪑 Ambiente</span><b>${n(r.ambience)} / 5</b></div>
-        <div class="smr-row"><span>💸 Precio</span><b>${escHtml(pcCaption('price', r.price))}</b></div>
-        ${r.level ? `<div class="smr-level">${escHtml(r.level)}</div>` : ''}`;
+      el.innerHTML = `<span>Tu calificación</span><b aria-label="Sabor ${n(r.flavor)} de 5">☕ ${n(r.flavor)}</b><b aria-label="Ambiente ${n(r.ambience)} de 5">🪑 ${n(r.ambience)}</b>${r.price ? `<b aria-label="Precio">💸 ${escHtml(pcCaption('price', r.price))}</b>` : ''}`;
     }
     window.renderMyRatingSheet = renderMyRatingSheet;
     function renderPassport() {
@@ -8796,15 +8796,133 @@ else window.addEventListener('load', fmcMejoras2);
     const arg = jsArg(cafe.name);
     const ph = v.photo || {};
     el.innerHTML = ph.id || ph.url
-      ? `<div class="memory-photo"><img ${ph.id ? `data-photo-id="${esc(ph.id)}"` : `src="${esc(ph.url)}"`} alt="Foto de recuerdo en ${esc(cafe.name)}" onclick="openPhotoView(this.src)" decoding="async"><div><div class="memory-label">Tu recuerdo</div><button class="memory-change" onclick="openPhotoPrompt('${arg}')">Cambiar foto</button></div></div>`
+      ? `<div class="memory-photo"><img ${ph.id ? `data-photo-id="${esc(ph.id)}"` : `src="${esc(ph.url)}"`} alt="Foto de recuerdo en ${esc(cafe.name)}" onclick="openPhotoView(this.src,'${arg}')" decoding="async"><div><div class="memory-label">Tu recuerdo</div><button class="memory-change" onclick="openPhotoPrompt('${arg}')">Cambiar foto</button></div></div>`
       : `<button class="memory-add" onclick="openPhotoPrompt('${arg}')">📷 Agregar foto de recuerdo</button>`;
     window.hydratePhotos(el);
   };
-  window.openPhotoView = function(url){
-    document.getElementById('photo-view-img').src = /^data:/.test(url) ? url : decodeURIComponent(url);
+  // La foto y el encabezado del café se dibujan juntos: lo que se ve es lo que se comparte.
+  const PV_W = 1080, PV_STORY_H = 1920;
+  let pv = null;
+  const pvLoad = (src, cors) => new Promise((ok, fail) => { const i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => fail(new Error('Imagen no disponible')); i.src = src; });
+  async function pvStamp(style){
+    const box = document.createElement('div'); box.innerHTML = stampImg(style, 300);
+    const svg = box.querySelector('svg');
+    if (!svg) return pvLoad(box.querySelector('img').getAttribute('src'));
+    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', 300); svg.setAttribute('height', 300);
+    return pvLoad('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg)));
+  }
+  function pvCover(ctx, img, w, h){
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = Math.max(w / iw, h / ih);
+    ctx.drawImage(img, (w - iw * k) / 2, (h - ih * k) / 2, iw * k, ih * k);
+  }
+  function pvTitle(ctx, text, maxW){
+    for (let size = 118; ; size -= 6) {
+      ctx.font = `700 ${size}px "Playfair Display", Georgia, serif`;
+      const lines = []; let line = '';
+      for (const w of text.split(/\s+/)) { const t = line ? line + ' ' + w : w; if (line && ctx.measureText(t).width > maxW) { lines.push(line); line = w; } else line = t; }
+      lines.push(line);
+      if (size <= 58 || (lines.length <= 2 && lines.every(l => ctx.measureText(l).width <= maxW))) return { size, lines };
+    }
+  }
+  function pvDraw(canvas, H, d){
+    canvas.width = PV_W; canvas.height = H;
+    const ctx = canvas.getContext('2d'), M = 72, img = d.img;
+    ctx.imageSmoothingQuality = 'high';
+    const title = pvTitle(ctx, d.name, PV_W - M * 2);
+    const titleY = 372, titleEnd = titleY + title.lines.length * title.size * 1.08;
+    const framed = img.naturalWidth / img.naturalHeight > 0.9;   // horizontal o cuadrada: se enmarca para no recortarla
+    if (framed) {
+      const s = document.createElement('canvas'); s.width = 27; s.height = Math.round(27 * H / PV_W);
+      pvCover(s.getContext('2d'), img, s.width, s.height);
+      ctx.drawImage(s, 0, 0, PV_W, H);
+      ctx.fillStyle = 'rgba(44,21,9,.62)'; ctx.fillRect(0, 0, PV_W, H);
+    } else pvCover(ctx, img, PV_W, H);
+    const top = ctx.createLinearGradient(0, 0, 0, titleEnd + 260);
+    top.addColorStop(0, 'rgba(44,21,9,.92)'); top.addColorStop(.55, 'rgba(44,21,9,.68)'); top.addColorStop(1, 'rgba(44,21,9,0)');
+    ctx.fillStyle = top; ctx.fillRect(0, 0, PV_W, titleEnd + 260);
+    const bot = ctx.createLinearGradient(0, H - 520, 0, H);
+    bot.addColorStop(0, 'rgba(44,21,9,0)'); bot.addColorStop(1, 'rgba(44,21,9,.85)');
+    ctx.fillStyle = bot; ctx.fillRect(0, H - 520, PV_W, 520);
+    if (framed) {
+      const y0 = titleEnd + 40, y1 = H - 330, b = 22, k = Math.min((PV_W - 150) / img.naturalWidth, (y1 - y0 - b * 2) / img.naturalHeight);
+      const w = img.naturalWidth * k, h = img.naturalHeight * k;
+      ctx.save(); ctx.translate(PV_W / 2, (y0 + y1) / 2); ctx.rotate(-.022);
+      ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18;
+      ctx.fillStyle = '#fffaf2'; ctx.fillRect(-w / 2 - b, -h / 2 - b, w + b * 2, h + b * 2);
+      ctx.shadowColor = 'transparent'; ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.restore();
+    }
+    // Encabezado (empieza en 230 para que las historias de Instagram no lo tapen)
+    ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff4e6';
+    let x = M;
+    if (d.logo) { ctx.save(); ctx.beginPath(); ctx.arc(M + 42, 272, 42, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(d.logo, M, 230, 84, 84); ctx.restore(); x += 106; }
+    ctx.font = '800 34px "DM Sans", system-ui, sans-serif'; ctx.fillText('Find My Coffee', x, 274);
+    ctx.textBaseline = 'top';
+    ctx.font = `700 ${title.size}px "Playfair Display", Georgia, serif`;
+    title.lines.forEach((l, i) => ctx.fillText(l, M, titleY + i * title.size * 1.08));
+    // Pie: fecha y sello
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = '700 40px "DM Sans", system-ui, sans-serif'; ctx.fillText(d.date || 'Sonora, México', M, H - 142);
+    if (d.date) { ctx.font = '500 32px "DM Sans", system-ui, sans-serif'; ctx.fillStyle = '#f0d9bd'; ctx.fillText('Sonora, México', M, H - 94); }
+    if (d.stamp) { ctx.save(); ctx.translate(PV_W - M - 105, H - 175); ctx.rotate(-.16); ctx.drawImage(d.stamp, -105, -105, 210, 210); ctx.restore(); }
+  }
+  function pvFit(){
+    if (!pv || !pv.data) return;
+    const box = document.getElementById('photo-view-stage'), c = document.getElementById('photo-view-canvas');
+    const H = Math.round(Math.max(1500, Math.min(2340, PV_W * box.clientHeight / box.clientWidth)));
+    if (c.width !== PV_W || c.height !== H || pv.drawn !== pv.data) { pvDraw(c, H, pv.data); pv.drawn = pv.data; }
+  }
+  window.addEventListener('resize', pvFit);
+  window.openPhotoView = async function(url, name, opts = {}){
+    if (!url) return;
+    name = decodeURIComponent(name || '');
+    const raw = typeof visited !== 'undefined' ? visited[name] : null;
+    const date = opts.date !== undefined ? decodeURIComponent(opts.date) : (raw && getVisitLabel(raw)) || '';
+    const style = opts.stamp ? decodeURIComponent(opts.stamp) : selectedStampStyle;
+    const me = pv = { name, meta: document.querySelector('meta[name="theme-color"]') };
+    const share = document.getElementById('photo-view-share'), canvas = document.getElementById('photo-view-canvas');
+    canvas.width = 1; canvas.height = 1; canvas.setAttribute('aria-label', `Foto de recuerdo en ${name}`);
+    share.disabled = true; share.hidden = false;
+    if (me.meta) { me.color = me.meta.getAttribute('content'); me.meta.setAttribute('content', '#2c1509'); }
     document.getElementById('photo-view-overlay').classList.add('open');
+    try {
+      const [img, stamp, logo] = await Promise.all([
+        pvLoad(url, !/^data:/.test(url)).catch(() => pvLoad(url)),
+        pvStamp(style).catch(() => null), pvLoad('assets/logo-180.png').catch(() => null),
+        document.fonts ? Promise.race([Promise.all(['700 100px "Playfair Display"', '800 34px "DM Sans"', '500 32px "DM Sans"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1500))]).catch(() => null) : null
+      ]);
+      if (pv !== me) return;
+      me.data = { img, stamp, logo, name, date };
+      pvFit();
+      // Se prepara antes del toque: iPhone solo deja compartir justo al tocar el botón.
+      const out = document.createElement('canvas'); pvDraw(out, PV_STORY_H, me.data);
+      const blob = await new Promise((ok, fail) => { try { out.toBlob(ok, 'image/jpeg', .92); } catch (e) { fail(e); } });
+      if (pv !== me) return;
+      if (!blob) throw new Error('No se pudo preparar la foto');
+      me.file = new File([blob], `find-my-coffee-${name.normalize('NFD').replace(/[^\w]+/g, '-').toLowerCase()}.jpg`, { type: 'image/jpeg' });
+      share.disabled = false;
+    } catch (e) {
+      console.warn('Foto para compartir', e);
+      if (pv !== me) return;
+      share.hidden = true;
+      if (!me.data) { window.closePhotoView(); showToast('No se pudo abrir la foto. Intenta de nuevo.', { error: true }); }
+    }
   };
-  window.closePhotoView = function(){ document.getElementById('photo-view-overlay').classList.remove('open'); };
+  window.sharePhotoView = async function(){
+    const file = pv && pv.file; if (!file) return;
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; console.warn('Compartir', e); }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    showToast('Foto descargada 📸');
+  };
+  window.closePhotoView = function(){
+    document.getElementById('photo-view-overlay').classList.remove('open');
+    if (pv && pv.meta) pv.meta.setAttribute('content', pv.color);
+    pv = null;
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pv) window.closePhotoView(); });
 
   // ── Datos de Google (Places API New) ───────────────────────
   // Pega aquí la clave de Google Maps Platform (restringida al dominio castillong.github.io
@@ -8960,7 +9078,7 @@ else window.addEventListener('load', fmcMejoras2);
       </div>
       <div class="pp-logo ${style}">${esc(name)}</div>
       <div class="pp-stamp-box">${st ? `<div class="pp-stamp" style="transform:rotate(${rot}deg)">${stampImg(o.stampStyle || 'coffee', 92)}<div class="pp-stamp-date">${esc(st.label || bkDate(st.timestamp))}</div></div>` : '<span>Espacio para tu sello</span>'}</div>
-      ${st && st.photo && (st.photo.id || st.photo.url) ? `<div class="bk-polaroid pp-photo" style="transform:rotate(${-rot / 2}deg)"><img ${st.photo.id ? `data-photo-id="${esc(st.photo.id)}"` : `src="${esc(st.photo.url)}"`} alt="Recuerdo en ${esc(name)}" decoding="async"></div>` : ''}
+      ${st && st.photo && (st.photo.id || st.photo.url) ? `<button type="button" class="bk-polaroid pp-photo" style="transform:rotate(${-rot / 2}deg)" aria-label="Ver foto de ${esc(name)}" onclick="openPhotoView(this.querySelector('img').src,'${jsArg(name)}',{date:'${jsArg(st.label || bkDate(st.timestamp))}',stamp:'${jsArg(o.stampStyle || 'coffee')}'})"><img ${st.photo.id ? `data-photo-id="${esc(st.photo.id)}"` : `src="${esc(st.photo.url)}"`} alt="Recuerdo en ${esc(name)}" decoding="async"></button>` : ''}
       <div class="pp-bottom"><div class="pp-qr" aria-hidden="true"></div>
         <div class="pp-promo"><b>PROMOCIÓN PASAPORTE</b>${promo ? esc(promo) : '<em>Por confirmar</em>'}</div></div>
     </div></div>`;

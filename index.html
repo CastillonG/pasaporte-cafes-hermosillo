@@ -5376,7 +5376,7 @@ const STAMP_SVGS = {
       if (!won.length) return;
       won.forEach(i => { ownedStoreItems[i.id] = { purchasedAt:new Date().toISOString(), points:0, reward:true }; });
       Promise.resolve(window.saveStoreCustomization && window.saveStoreCustomization()).catch(e => console.warn('Regalo sin guardar', e));
-      if (window.showAppNotice) window.showAppNotice(`¡Ganaste el ${won[0].name}! 🎁`, `Es tu regalo por sellar ${won[0].unlock.cafe}. Ya puedes elegirlo como tu sello en Mi Perfil.`);
+      if (window.showAppNotice) window.showAppNotice(`¡Ganaste el ${won[0].name}! 🎁`, `Es tu regalo por sellar ${won[0].unlock.cafe}. Ese café queda con su propio sello, y ya puedes elegirlo para los demás en Mi Perfil.`);
     }
     window.grantCafeRewards = grantCafeRewards;
     const COSMETIC_LAYERS = {
@@ -5516,10 +5516,12 @@ const STAMP_SVGS = {
       if (hasLoyaltyData(v)) { const { timestamp, label, photo, style, ...rest } = v; visited[name] = { ...rest, stampCleared: true }; }
       else delete visited[name];
     }
+    // Un café con sello propio (Aletto) siempre se sella con el suyo, sin importar cuál traiga puesto la persona.
+    const cafeStampOf = name => (STORE_ITEMS.find(i => i.category === 'stamps' && i.unlock && i.unlock.cafe === name) || {}).id || '';
     function stampVisit(name) {
       const now = new Date(), prev = visited[name];
       const base = prev && typeof prev === 'object' ? prev : {};
-      visited[name] = { ...base, stampCleared: false, timestamp: now.toISOString(), label: now.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'}), style: selectedStampStyle || 'coffee' };
+      visited[name] = { ...base, stampCleared: false, timestamp: now.toISOString(), label: now.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'}), style: cafeStampOf(name) || selectedStampStyle || 'coffee' };
     }
     // Cada café conserva el sello con el que se selló. Los que se sellaron antes de guardar ese dato se fijan con el sello actual.
     function freezeStampStyles() {

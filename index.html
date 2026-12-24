@@ -3,7 +3,7 @@
 <head>
   <script>try{if(localStorage.getItem("fmcTheme")==="p3")document.documentElement.classList.add("theme-p3")}catch(e){}</script>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#fdf8f0" />
+  <meta name="theme-color" content="#7a3f25" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <script>
     // Vista previa: en computadora la app se muestra dentro de un celular (iframe de 390×844).
@@ -111,14 +111,11 @@
     html.theme-p3 .passport-cover h2, html.theme-p3 .passport-cover .stat-num { color:#ff8a1f; }
     html.theme-p3 .passport-cover .subtitle, html.theme-p3 .passport-cover .stat-label, html.theme-p3 .passport-cover .progress-label { color:#d9b897; }
     html.theme-p3 .passport-cover .stat-box { background:rgba(255,138,31,.07); border-color:rgba(255,138,31,.22); }
-    html.theme-p3 .menu-toggle span { background:#ff8a1f; }
-    html.theme-p3 .menu-toggle { border-color:rgba(255,138,31,.45); }
     html.theme-p3 .coffeepoints-card { background:linear-gradient(135deg,#24130a,#120904); border:1.5px solid rgba(255,138,31,.35); color:#f6e6d4; }
     html.theme-p3 .cp-label { color:#ff8a1f; }
     html.theme-p3 .cp-sub { color:#d9b897; }
     html.theme-p3 .cp-btn { background:#ff8a1f; color:#140a05; }
     html.theme-p3 .loyalty-card { background:linear-gradient(145deg,#1f2a1f,#152015); border-color:rgba(108,194,135,.35); }
-    html.theme-p3 .main-menu-item { color:#f6e6d4 !important; }
     /* La postal abierta va encima del álbum y del pasaporte (antes quedaba detrás) */
     #postcard-view-overlay, #photo-prompt-overlay { z-index:2600; }
     #photo-view-overlay { z-index:5200; }
@@ -790,29 +787,7 @@
       50% { opacity: .3; }
     }
 
-    /* ── USER DROPDOWN ── */
-    .user-dropdown {
-      position: fixed;
-      top: 58px;
-      right: 16px;
-      background: var(--foam);
-      border: 1.5px solid rgba(var(--esp-rgb),.15);
-      border-radius: 16px;
-      padding: 8px;
-      z-index: 1100;
-      min-width: 220px;
-      box-shadow: 0 12px 32px rgba(62,31,14,.18);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-8px);
-      transition: all .2s;
-    }
-
-    .user-dropdown.open {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0);
-    }
+    /* ── CUENTA (encabezado del menú) ── */
 
     .dropdown-header {
       padding: 10px 12px 12px;
@@ -2141,10 +2116,7 @@
     html.ui-locked body { position:fixed; left:0; right:0; width:100%; }
     html.ui-locked .friends-fab { opacity:0; pointer-events:none; }
     .overlay, .friends-drawer-backdrop, .survey-popup { overscroll-behavior:contain; }
-    .overlay .cafe-sheet, .overlay .modal-sheet, .main-menu { overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
-    #user-dropdown { z-index:1450; }
-    #ui-shield { position:fixed; inset:0; z-index:1445; background:rgba(35,18,9,.32); opacity:0; pointer-events:none; transition:opacity .22s; -webkit-tap-highlight-color:transparent; }
-    html.menu-shield #ui-shield { opacity:1; pointer-events:auto; }
+    .overlay .cafe-sheet, .overlay .modal-sheet { overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
     .pc-sent { text-align:center; padding:18px 6px 6px; animation:pcSentIn .35s ease-out both; }
     @keyframes pcSentIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
     .pc-sent-icon { font-size:42px; }
@@ -2345,27 +2317,6 @@
       display:flex; align-items:center; justify-content:center; flex-shrink:0;
     }
     .account-character svg { width:40px; height:48px; transform:translateY(5px); }
-    .menu-toggle {
-      width:40px; height:40px; border-radius:12px; border:1.5px solid rgba(245,234,216,.28);
-      background:rgba(245,234,216,.12); cursor:pointer; display:flex; flex-direction:column;
-      align-items:center; justify-content:center; gap:4px; transition:.2s;
-    }
-    .menu-toggle:hover { background:rgba(245,234,216,.2); }
-    .menu-toggle span { width:18px; height:2px; border-radius:2px; background:var(--cream); }
-    .main-menu {
-      position:fixed; top:0; right:0; bottom:0; z-index:1450; width:min(82vw,320px);
-      background:var(--foam); border-left:1.5px solid rgba(var(--esp-rgb),.15);
-      padding:82px 16px 18px; box-shadow:-18px 0 40px rgba(62,31,14,.2); opacity:1;
-      pointer-events:none; transform:translateX(105%); transition:transform .28s cubic-bezier(.4,0,.2,1);
-    }
-    .main-menu.open { pointer-events:all; transform:translateX(0); }
-    .main-menu-item {
-      width:100%; border:0; background:transparent; border-radius:11px; padding:12px;
-      display:flex; align-items:center; gap:10px; cursor:pointer; font:700 14px 'DM Sans',sans-serif;
-      color:var(--dark); text-align:left;
-    }
-    .main-menu-item:hover { background:var(--warm); }
-    .main-menu-separator { height:1px; background:rgba(var(--esp-rgb),.12); margin:7px 8px; }
 
     .settings-card {
       background:var(--card); border:1.5px solid rgba(var(--esp-rgb),.14); border-radius:18px;
@@ -2693,7 +2644,6 @@
       .store-grid { grid-template-columns:1fr; }
       .user-btn { padding-right:7px; }
       .account-character { width:32px; height:32px; }
-      .menu-toggle { width:36px; height:36px; }
     }
 
 
@@ -2862,7 +2812,7 @@
 </head>
 <body>
   <!-- Iconos de línea de la interfaz: se usan con <use href="#i-nombre"/> -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6.2v13.3L9 17.3l6 2.4 5.5-2.2V4.2L15 6.4 9 4Z"/><path d="M9 4v13.3M15 6.4v13.3" fill="none"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="3" fill="none"/><path d="M9 17h6" fill="none"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5c.3-3.6 2.8-5.6 6.2-5.6s5.9 2 6.2 5.6Z"/><path d="M15.5 4.9a3.3 3.3 0 0 1 0 6.3M17.6 14.3c2.2.7 3.5 2.5 3.7 5.2" fill="none"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12h-15l1-12Z"/><path d="M8.7 10.5V7.3a3.3 3.3 0 0 1 6.6 0v3.2" fill="none"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.6 4.6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19.4 7"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol><symbol id="i-locate" viewBox="0 0 24 24"><path d="M20.5 3.5 3.8 10.4l7 2.8 2.8 7 6.9-16.7Z"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.6a7 7 0 1 0-14 0C5 14.7 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.5 2.2c-.8.4-1.2.9-1.2 1.8M12 16.7v.1"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.3V4.5a1 1 0 0 1 1-1h6.8l9 9-7.8 7.8-9-9Z"/><circle cx="8" cy="8" r="1.3"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.8 5 2.8-1.5-7.5"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9ZM16.5 10.5h1.3a2.7 2.7 0 0 1 0 5.4h-1.6M8.5 3.5v2.2M12.5 3.5v2.2"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.3" r="3.6"/></symbol></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6.2v13.3L9 17.3l6 2.4 5.5-2.2V4.2L15 6.4 9 4Z"/><path d="M9 4v13.3M15 6.4v13.3" fill="none"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="3" fill="none"/><path d="M9 17h6" fill="none"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5c.3-3.6 2.8-5.6 6.2-5.6s5.9 2 6.2 5.6Z"/><path d="M15.5 4.9a3.3 3.3 0 0 1 0 6.3M17.6 14.3c2.2.7 3.5 2.5 3.7 5.2" fill="none"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12h-15l1-12Z"/><path d="M8.7 10.5V7.3a3.3 3.3 0 0 1 6.6 0v3.2" fill="none"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.6 4.6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19.4 7"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol><symbol id="i-locate" viewBox="0 0 24 24"><path d="M20.5 3.5 3.8 10.4l7 2.8 2.8 7 6.9-16.7Z"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.6a7 7 0 1 0-14 0C5 14.7 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.5 2.2c-.8.4-1.2.9-1.2 1.8M12 16.7v.1"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.3V4.5a1 1 0 0 1 1-1h6.8l9 9-7.8 7.8-9-9Z"/><circle cx="8" cy="8" r="1.3"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.8 5 2.8-1.5-7.5"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9ZM16.5 10.5h1.3a2.7 2.7 0 0 1 0 5.4h-1.6M8.5 3.5v2.2M12.5 3.5v2.2"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.3" r="3.6"/></symbol><symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-2.88 1.2V21a2 2 0 0 1-4 0v-.09a1.7 1.7 0 0 0-2.94-1.15l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0-1.2-2.88H3a2 2 0 0 1 0-4h.09a1.7 1.7 0 0 0 1.15-2.94l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 2.88-1.2V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 2.94 1.15l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0 1.2 2.88H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.05Z"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4H6.5a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6.5 20H14M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></symbol></defs></svg>
 <script>
 /* ══ D'CASA ANGEL'S BAKERY · puntos de venta de brownies ══ */
 (function(){
@@ -2987,10 +2937,7 @@
       <button class="nav-tab" onclick="openOwnerTab('edit', this)">Editar café</button>
     </div>
     <div class="topbar-actions">
-      <button class="menu-toggle" id="menu-toggle" onclick="toggleMainMenu(event)" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-      <button class="user-btn" id="user-btn" onclick="toggleDropdown()">
+      <button class="user-btn" id="user-btn" onclick="openMyProfile()" aria-label="Ir a mi perfil">
         <div class="account-character" id="account-character"></div>
         <div class="user-avatar-placeholder" id="user-avatar-placeholder" style="display:none">?</div>
         <img class="user-avatar" id="user-avatar" src="" alt="" style="display:none" decoding="async">
@@ -3001,7 +2948,6 @@
   </div>
 
 
-  <div id="ui-shield" aria-hidden="true"></div>
   <nav class="tabbar" id="regular-nav-tabs" aria-label="Principal">
     <button class="nav-tab active" onclick="openMapFromNav(this)"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Mapa</button>
     <button class="nav-tab" onclick="switchPage('passport', this)"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Mi perfil</button>
@@ -3015,28 +2961,6 @@
       <div id="friend-requests-section"></div>
       <div class="friends-grid" id="friends-grid"></div>
     </aside>
-  </div>
-
-  <!-- USER DROPDOWN -->
-  <div class="user-dropdown" id="user-dropdown">
-    <div class="dropdown-header">
-      <div class="dropdown-name" id="dropdown-name">—</div>
-      <div class="dropdown-email" id="dropdown-email">—</div>
-    </div>
-    <div class="dropdown-item danger" onclick="signOut()">
-      <span>↩️</span> Cerrar sesión
-    </div>
-  </div>
-
-  <!-- MAIN MENU -->
-  <div class="main-menu" id="main-menu">
-    <button class="main-menu-item" id="menu-item-postcards" onclick="openPostcardAlbums()"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Mis postales <span class="menu-badge" id="postcards-menu-badge">0</span></button>
-    <button class="main-menu-item" id="menu-item-discounts" onclick="openDiscounts()"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg> Descuentos</button>
-    <button class="main-menu-item" id="menu-item-store" onclick="openStore()"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg> Tienda</button>
-    <div class="main-menu-separator"></div>
-    <button class="main-menu-item" id="menu-item-settings" onclick="openSettings()"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg> Configuraciones</button>
-    <button class="main-menu-item" id="menu-item-tutorial" onclick="closeMainMenu(); openTutorial()"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg> Tutorial</button>
-    <button class="main-menu-item" id="menu-item-admin-users" onclick="openAdminUsers()" style="display:none"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg> Usuarios registrados</button>
   </div>
 
   <!-- MAP PAGE -->
@@ -3065,6 +2989,11 @@
 
   <!-- PASSPORT PAGE -->
   <div class="page passport-page" id="page-passport">
+
+    <div class="profile-head">
+      <h2>Mi perfil</h2>
+      <button class="settings-btn" id="settings-btn" onclick="openSettings()" aria-label="Configuraciones"><svg class="ic" aria-hidden="true"><use href="#i-cog"/></svg></button>
+    </div>
 
     <!-- PASSPORT ID CARD -->
     <div class="passport-id-card" id="passport-id-card">
@@ -3096,23 +3025,24 @@
       </div>
       <div class="owner-badge" id="owner-badge">Owner de Ágape Café</div>
       <div class="id-card-mrz" id="id-mrz" style="display:none">P&lt;HMO&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
-      <button class="passport-effects-btn" onclick="openStampAnimationModal()" aria-label="Elegir efectos del sello">Efectos</button>
+      <button class="passport-effects-btn" onclick="openStampAnimationModal()" aria-label="Elegir efectos del sello">✨ Efectos</button>
     </div>
 
     <div class="coffeepoints-card" id="coffeepoints-card"></div>
 
     <div class="passport-locked" id="passport-locked">
-      <div class="pl-title">Tu pasaporte te espera</div>
+      <div class="pl-title">Compra tu pasaporte</div>
       <div class="pl-sub">Consíguelo en cualquier café participante y regístralo aquí para empezar a sellar.</div>
       <div class="pl-book" aria-hidden="true"><div class="pl-book-inner"><b>PASAPORTE</b><small>DE CAFÉS</small><span class="pl-sun"></span><b>DESIERTO</b></div></div>
       <div class="pl-status" id="pl-status"></div>
-      <button class="pl-add" onclick="openPassportRegister()">Registrar mi pasaporte</button>
+      <button class="pl-add" onclick="openPassportRegister()" aria-label="Ya compré mi pasaporte"><span>+</span></button>
+      <div class="pl-add-label">Ya compré un pasaporte</div>
     </div>
 
     <div class="passport-cover">
       <div class="passport-folio-tag" id="passport-folio-tag"></div>
-      <h2>Mi ruta cafetera</h2>
-      <div class="subtitle">Sonora</div>
+      <h2>MI RUTA CAFETERA</h2>
+      <div class="subtitle">HERMOSILLO, SONORA</div>
       <div class="passport-stats">
         <div class="stat-box">
           <div class="stat-num" id="stat-visited">0</div>
@@ -3135,12 +3065,20 @@
       </div>
     </div>
     <button class="open-passport-btn" id="open-passport-btn" onclick="openCurrentPassportBook()"><span class="opb-mini" aria-hidden="true"></span><span><b>Abrir mi pasaporte</b><small>Hojéalo en 3D, página por página</small></span><span class="opb-arrow">›</span></button>
-    <button class="closed-passports-btn" id="closed-passports-btn" onclick="openClosedPassports()" style="display:none">Pasaportes cerrados <span id="closed-passports-count"></span></button>
+    <button class="closed-passports-btn" id="closed-passports-btn" onclick="openClosedPassports()" style="display:none">📕 Pasaportes cerrados <span id="closed-passports-count"></span></button>
     <div class="passport-actions">
       <button class="medals-btn" onclick="openMedalsModal()">
-        <svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg>
+        <span class="medals-btn-icon">🏅</span>
         <span>Medallas</span>
-        <svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+      <button class="medals-btn" id="menu-item-postcards" onclick="openPostcardAlbums()">
+        <span class="medals-btn-icon">📬</span>
+        <span>Mis postales</span>
+        <span class="menu-badge" id="postcards-menu-badge">0</span>
+      </button>
+      <button class="medals-btn" id="menu-item-discounts" onclick="openDiscounts()">
+        <span class="medals-btn-icon">🏷️</span>
+        <span>Descuentos</span>
       </button>
     </div>
     <div class="stamps-section" style="margin-top:24px;">
@@ -3590,7 +3528,7 @@
     <div class="cafe-sheet modal-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <div><h2>Configuraciones</h2><div class="sheet-address" style="margin:5px 0 0;">Preferencias de la aplicación.</div></div>
+        <div><h2>Configuraciones</h2><div class="sheet-address" style="margin:5px 0 0;">Tu cuenta y preferencias.</div></div>
         <button class="sheet-close" onclick="closeSettings()" aria-label="Cerrar">✕</button>
       </div>
       <div class="settings-card" id="settings-nearest-card">
@@ -3631,7 +3569,15 @@
           <button type="button" class="theme-option" data-theme="p3" onclick="applyAppTheme('p3', true)"><span class="theme-swatch p3"></span>Pasaporte 3</button>
         </div>
       </div>
-      <div class="owner-empty-dashboard" id="settings-owner-empty" style="display:none;">No hay configuraciones disponibles para cuentas de cafetería por ahora.</div>
+      <div class="settings-card account-card">
+        <div class="account-head">
+          <div class="dropdown-name" id="dropdown-name">—</div>
+          <div class="dropdown-email" id="dropdown-email">—</div>
+        </div>
+        <button class="account-item" id="menu-item-tutorial" onclick="openTutorial()"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg> Ver tutorial</button>
+        <button class="account-item" id="menu-item-admin-users" onclick="openAdminUsers()" style="display:none"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg> Usuarios registrados</button>
+        <button class="account-item danger" id="menu-item-signout" onclick="signOut()"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg> Cerrar sesión</button>
+      </div>
     </div>
   </div>
 
@@ -3670,7 +3616,7 @@
     <div class="cafe-sheet modal-sheet">
       <div class="sheet-handle"></div>
       <div class="store-head">
-        <div class="sheet-header"><h2>Tienda</h2><div class="store-balance" id="store-balance">0 puntos</div><button class="sheet-close" onclick="closeStore()" aria-label="Cerrar tienda" title="Cerrar tienda (Esc)">✕</button></div>
+        <div class="sheet-header"><h2>La Tiendita</h2><div class="store-balance" id="store-balance">☕ 0</div><button class="sheet-close" onclick="closeStore()" aria-label="Cerrar tienda" title="Cerrar tienda (Esc)">✕</button></div>
         <div class="store-chips">
           <button type="button" onclick="setStoreCategory('cosmetics')">Cosméticos</button>
           <button type="button" onclick="setStoreCategory('backgrounds')">Fondos</button>
@@ -3869,7 +3815,7 @@
 
     // ── Sign out ──
     window.signOut = async function() {
-      closeDropdown();
+      closeSettings();
       resetAuthScreenState();
       document.querySelectorAll('.overlay.open').forEach(el => el.classList.remove('open'));
       document.getElementById('friends-drawer-backdrop')?.classList.remove('open');
@@ -5473,17 +5419,13 @@
       const friendsFab = document.getElementById('friends-fab');
       if (friendsFab) friendsFab.style.display = owner ? 'none' : 'flex';
       const menuDiscounts = document.getElementById('menu-item-discounts');
-      const menuStore = document.getElementById('menu-item-store');
       if (menuDiscounts) menuDiscounts.style.display = owner ? 'none' : 'flex';
-      if (menuStore) menuStore.style.display = owner ? 'none' : 'flex';
       const menuPostcards = document.getElementById('menu-item-postcards');
       if (menuPostcards) menuPostcards.style.display = owner ? 'none' : 'flex';
       const postcardBtn = document.getElementById('postcard-open-btn');
       if (postcardBtn) postcardBtn.style.display = owner ? 'none' : 'inline-flex';
       const nearestCard = document.getElementById('settings-nearest-card');
-      const settingsEmpty = document.getElementById('settings-owner-empty');
       if (nearestCard) nearestCard.style.display = owner ? 'none' : 'flex';
-      if (settingsEmpty) settingsEmpty.style.display = owner ? 'block' : 'none';
     }
     function goHome() {
       if (isOwnerAccount()) {
@@ -5833,7 +5775,6 @@
     }
     function openSettings() {
       if (window.loadNewsletterState) window.loadNewsletterState();
-      closeMainMenu();
       const owner = isOwnerAccount();
       const toggle = document.getElementById('nearest-cafe-toggle');
       if (toggle) toggle.checked = nearestCafeEnabled;
@@ -5842,9 +5783,7 @@
       const passportCard = document.getElementById('settings-passport-card');
       if (passportCard) passportCard.style.display = owner ? 'none' : 'flex';
       const nearestCard = document.getElementById('settings-nearest-card');
-      const settingsEmpty = document.getElementById('settings-owner-empty');
       if (nearestCard) nearestCard.style.display = owner ? 'none' : 'flex';
-      if (settingsEmpty) settingsEmpty.style.display = owner ? 'block' : 'none';
       document.getElementById('settings-overlay').classList.add('open');
     }
     function closeSettings(e) {
@@ -5942,23 +5881,22 @@
     }
     window.maybeShowNearestCafePopup = maybeShowNearestCafePopup;
 
-    function toggleMainMenu(e) {
-      if (e) e.stopPropagation();
-      document.getElementById('main-menu').classList.toggle('open');
+    // El personaje de la barra lleva a Mi perfil; en cuentas de cafetería, que no tienen perfil, abre Configuraciones.
+    function openMyProfile() {
+      if (isOwnerAccount()) return openSettings();
+      switchPage('passport', document.querySelectorAll('#regular-nav-tabs .nav-tab')[1]);
+      window.scrollTo({ top: 0 });
     }
-    function closeMainMenu() { document.getElementById('main-menu').classList.remove('open'); }
-    window.toggleMainMenu = toggleMainMenu;
+    window.openMyProfile = openMyProfile;
 
     // Bloquea el fondo mientras haya un menú, panel o ventana abierta (cosméticos, tienda, postales, todo).
     (function lockBackgroundWhenOpen(){
-      const OPEN = '.overlay.open, .friends-drawer-backdrop.open, .survey-popup.show, #main-menu.open, #user-dropdown.open';
-      const MENUS = '#main-menu.open, #user-dropdown.open';
+      const OPEN = '.overlay.open, .friends-drawer-backdrop.open, .survey-popup.show';
       const html = document.documentElement;
       let locked = false, savedY = 0, queued = false;
       function update(){
         queued = false;
         const any = !!document.querySelector(OPEN);
-        html.classList.toggle('menu-shield', !!document.querySelector(MENUS) && !document.querySelector('.overlay.open, .friends-drawer-backdrop.open'));
         if (any === locked) return;
         locked = any;
         if (any) { savedY = window.scrollY || 0; document.body.style.top = (-savedY) + 'px'; html.classList.add('ui-locked'); }
@@ -5966,21 +5904,17 @@
       }
       const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
       new MutationObserver(schedule).observe(document.body, { subtree:true, attributes:true, attributeFilter:['class'] });
-      document.getElementById('ui-shield')?.addEventListener('click', e => {
-        e.stopPropagation(); closeMainMenu();
-        document.getElementById('user-dropdown')?.classList.remove('open');
-      });
       // Evita que el gesto "pase" al fondo en iPhone cuando se arrastra sobre el oscurecido.
       document.addEventListener('touchmove', e => {
         if (!locked) return;
         const t = e.target;
-        if (t.closest && (t.closest('.cafe-sheet, .modal-sheet, .main-menu, .friends-drawer, .survey-popup-card, .ip-card, .md-card, .postcard-view, .leaflet-container, [data-scroll]'))) return;
+        if (t.closest && (t.closest('.cafe-sheet, .modal-sheet, .friends-drawer, .survey-popup-card, .ip-card, .md-card, .postcard-view, .leaflet-container, [data-scroll]'))) return;
         let el = t; while (el && el !== document.body) { const cs = getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)) return; el = el.parentElement; }
         e.preventDefault();
       }, { passive:false });
     })();
 
-    function openStore() { if (isOwnerAccount()) { closeMainMenu(); return; } closeMainMenu(); renderStore(); document.getElementById('store-overlay').classList.add('open'); }
+    function openStore() { if (isOwnerAccount()) { closeSettings(); return; } closeSettings(); renderStore(); document.getElementById('store-overlay').classList.add('open'); }
     function closeStore(e) { if (!e || e.target === document.getElementById('store-overlay')) document.getElementById('store-overlay').classList.remove('open'); }
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && document.getElementById('store-overlay')?.classList.contains('open')) {
@@ -5993,14 +5927,14 @@
       const root=document.getElementById('store-all-sections'); if(!root) return;
       root.innerHTML=STORE_CATEGORIES.map(category=>{
         const items=STORE_ITEMS.filter(i=>i.category===category.id);
-        return `<section class="store-section" id="store-section-${category.id}"><h3 class="store-section-title">${category.name}</h3><div class="store-grid">${items.map(item=>{
+        return `<section class="store-section" id="store-section-${category.id}"><h3 class="store-section-title">${category.id==='cosmetics'?'🧢':category.id==='backgrounds'?'🌵':category.id==='stamps'?'☕':category.id==='animations'?'✨':'🐾'} ${category.name}</h3><div class="store-grid">${items.map(item=>{
           const owned=ownsItem(item.id), equipped=isStoreItemEquipped(item.id);
           const pts=storePoints(item), short=!owned&&(coffeePoints<pts||!!item.unlock);
           const label=equipped?'Equipado':item.gift?'🎁 Regalo · Equipar':(!ownedStoreItems[item.id]&&crownUnlocksAll())?'👑 Equipar gratis':owned?'Equipar':item.unlock?`🔒 ${unlockText(item.id)}`:`<span class="store-price-pts">Canjear · ${pts} ☕</span>`;
           return `<div class="store-card" id="store-item-${item.id}"><div class="store-preview" onclick="previewLockedItem('${item.id}',true)">${storePreview(item)}</div><div class="store-title">${item.name}</div><div class="store-desc">${item.desc}</div><button class="store-buy ${equipped?'equipped':owned?'owned':short?'points-short':''}" onclick="buyOrEquipStoreItem('${item.id}')">${label}</button></div>`;
         }).join('')}</div></section>`;
       }).join('') + storePacksHtml();
-      const bal=document.getElementById('store-balance'); if(bal) bal.textContent=`${coffeePoints} puntos`;
+      const bal=document.getElementById('store-balance'); if(bal) bal.textContent=`☕ ${coffeePoints}`;
     }
     function storePacksHtml() {
       return `<section class="store-section" id="store-section-postcards"><h3 class="store-section-title">Postales y suscripción</h3>
@@ -6978,7 +6912,7 @@
     // ──────────────────────────────────────────────
     // ¿Hay algo importante en pantalla? (tutorial, perfil inicial, ventanas, pasaporte 3D)
     window.uiBusy = function(){
-      return !!((window.tutorialActive && window.tutorialActive()) || document.querySelector('#profile-screen.show, .overlay.open, .book-overlay.open, .friends-drawer-backdrop.open, .survey-popup.show, #main-menu.open, .pr-photo-viewer.open'));
+      return !!((window.tutorialActive && window.tutorialActive()) || document.querySelector('#profile-screen.show, .overlay.open, .book-overlay.open, .friends-drawer-backdrop.open, .survey-popup.show, .pr-photo-viewer.open'));
     };
     function openMapFromNav(btn) {
       switchPage('map', btn);
@@ -7088,7 +7022,7 @@
         <button class="discount-claim" ${d.pending?'disabled':''} onclick="requestDiscountRedemption('${d.id}')">${d.pending?'Solicitud pendiente…':'Solicitar canje'}</button>
       </div>`).join('')}</div>`:'<div class="discount-empty">Todavía no tienes descuentos.<br>Completa tarjetas de lealtad para ganarlos.</div>';
     }
-    function openDiscounts(){ if (isOwnerAccount()) { closeMainMenu(); return; } closeMainMenu(); renderDiscounts(); document.getElementById('discounts-overlay').classList.add('open'); }
+    function openDiscounts(){ if (isOwnerAccount()) { closeSettings(); return; } closeSettings(); renderDiscounts(); document.getElementById('discounts-overlay').classList.add('open'); }
     function closeDiscounts(e){ if(!e||e.target===document.getElementById('discounts-overlay')) document.getElementById('discounts-overlay').classList.remove('open'); }
     async function requestDiscountRedemption(id){
       try{ await window.createDiscountRequest(id); renderDiscounts(); showToast('Solicitud de canje enviada ✓'); }
@@ -7099,20 +7033,6 @@
     // ──────────────────────────────────────────────
     // DROPDOWN
     // ──────────────────────────────────────────────
-    function toggleDropdown() {
-      document.getElementById('user-dropdown').classList.toggle('open');
-    }
-
-    function closeDropdown() {
-      document.getElementById('user-dropdown').classList.remove('open');
-    }
-
-    document.addEventListener('click', e => {
-      if (!e.target.closest('#menu-toggle') && !e.target.closest('#main-menu')) closeMainMenu();
-      if (!e.target.closest('#user-btn') && !e.target.closest('#user-dropdown')) {
-        closeDropdown();
-      }
-    });
 
     // Impide ampliar o reducir la interfaz. Leaflet conserva el zoom dentro del mapa.
     function zoomGestureIsInsideMap(target) {
@@ -7630,7 +7550,7 @@ window.doCheckin = async function() {
     function renderCoffeePointsCard() {
       const el = document.getElementById('coffeepoints-card'); if (!el) return;
       const left = postcardsLeftToday();
-      el.innerHTML = `<div class="cp-coin"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg></div><div class="cp-main"><div class="cp-value">${coffeePoints}</div><div class="cp-label">CoffeePoints</div><div class="cp-sub">+${POSTCARD_POINTS} por postal · ${left ? `Te queda ${left} postal hoy` : 'Ya mandaste tu postal de hoy'}</div></div><button class="cp-btn" onclick="openStore()">Canjear</button>`;
+      el.innerHTML = `<div class="cp-coin">☕</div><div class="cp-main"><div class="cp-value">${coffeePoints}</div><div class="cp-label">CoffeePoints</div><div class="cp-sub">+${POSTCARD_POINTS} por postal · ${left ? `Te queda ${left} postal hoy` : 'Ya mandaste tu postal de hoy'}</div></div><button class="cp-btn" onclick="openStore()">Canjear</button>`;
     }
     window.renderCoffeePointsCard = renderCoffeePointsCard;
     // ── Pasaporte físico: sin pasaporte registrado no hay sellos en el perfil ──
@@ -7750,7 +7670,7 @@ window.doCheckin = async function() {
         const v = stampOf(visited[c.name]);
         return `
           <div class="stamp-item ${v ? 'stamped' : ''}" onclick="openCafeSheet('${encodeURIComponent(c.name)}')">
-            <span class="stamp-emoji">${v ? stampImg(stampStyleOf(v), 40) : '○'}</span>
+            ${isPassportCafe(c) && !passportModeEnabled ? '<span style="position:absolute;top:4px;right:5px;width:13px;height:16px;">'+PASSPORT_MINI+'</span>' : ''}<span class="stamp-emoji">${v ? stampImg(stampStyleOf(v), 40) : '○'}</span>
             ${c.isNew ? '<span class="new-badge">Nuevo</span>' : ''}<div class="stamp-name">${c.name}</div>
             ${v ? `<div class="stamp-date">${getVisitLabel(v)}</div>` : ''}
             ${myRatingChip(c.name)}
@@ -7911,7 +7831,7 @@ window.doCheckin = async function() {
     }
 
     // Álbumes
-    function openPostcardAlbums(){ closeMainMenu(); if(isOwnerAccount()) return; renderPostcardAlbums(); document.getElementById('albums-overlay').classList.add('open'); }
+    function openPostcardAlbums(){ closeSettings(); if(isOwnerAccount()) return; renderPostcardAlbums(); document.getElementById('albums-overlay').classList.add('open'); }
     function closePostcardAlbums(e){ if(!e||e.target===document.getElementById('albums-overlay')) document.getElementById('albums-overlay').classList.remove('open'); }
     function setActiveAlbum(a){ activeAlbum=a; renderPostcardAlbums(); }
     function renderPostcardAlbums(){
@@ -8290,7 +8210,7 @@ function fmcMejoras(){
     const sub = left
       ? `+${POSTCARD_POINTS} por postal · ${used} de ${DAILY_POSTCARDS} postales usadas hoy`
       : `${used} de ${DAILY_POSTCARDS} postales usadas · se renueva en ${renewIn()}`;
-    el.innerHTML = `<div class="cp-coin"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg></div><div class="cp-main"><div class="cp-value">${coffeePoints}</div>
+    el.innerHTML = `<div class="cp-coin">☕</div><div class="cp-main"><div class="cp-value">${coffeePoints}</div>
       <div class="cp-label">CoffeePoints</div><div class="cp-sub">${sub}</div></div>
       <button class="cp-btn" onclick="openStore()">Canjear</button>`;
   };
@@ -8430,7 +8350,7 @@ function fmcMejoras(){
     const top = open[open.length - 1];
     if (top) { if (top.id === 'map-ad-popup-overlay') closeMapAdPopup(); else top.classList.remove('open'); return; }
     document.getElementById('friends-drawer-backdrop')?.classList.remove('open');
-    closeMainMenu();
+    closeSettings();
   });
 }
 if (document.readyState === 'complete') fmcMejoras();
@@ -8668,11 +8588,11 @@ function fmcMejoras2(){
   const origSignOut = window.signOut;
   let signOutTimer = null;
   window.signOut = function(){
-    const item = document.querySelector('#user-dropdown .dropdown-item.danger');
+    const item = document.getElementById('menu-item-signout');
     if (item && !item.classList.contains('confirming')) {
       item.dataset.label = item.dataset.label || item.innerHTML;
       item.classList.add('confirming');
-      item.innerHTML = '<span>↩️</span> ¿Seguro? Toca otra vez para salir';
+      item.innerHTML = item.dataset.label.replace('Cerrar sesión', 'Toca otra vez para salir');
       signOutTimer = setTimeout(() => { item.classList.remove('confirming'); item.innerHTML = item.dataset.label; }, 4000);
       return;
     }
@@ -8719,7 +8639,7 @@ function fmcMejoras2(){
   // ─────────────────────────────────────────
   // 10. BOTÓN "ATRÁS" del celular: cierra la ventana abierta en vez de salir de la app
   // ─────────────────────────────────────────
-  const watched = () => [...document.querySelectorAll('.overlay.open, .friends-drawer-backdrop.open, .main-menu.open')];
+  const watched = () => [...document.querySelectorAll('.overlay.open, .friends-drawer-backdrop.open')];
   let pushed = 0, ignorePop = 0;
   new MutationObserver(() => {
     const n = watched().length;
@@ -8835,7 +8755,7 @@ else window.addEventListener('load', fmcMejoras2);
     theme = theme === 'p3' ? 'p3' : 'classic';
     document.documentElement.classList.toggle('theme-p3', theme === 'p3');
     try { localStorage.setItem('fmcTheme', theme); } catch (e) {}
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', theme === 'p3' ? '#140b06' : '#fdf8f0');
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', theme === 'p3' ? '#0e0703' : '#7a3f25');
     document.querySelectorAll('.theme-option').forEach(b => b.classList.toggle('selected', b.dataset.theme === theme));
     if (save) {
       Promise.resolve(window.saveUserPrefs && window.saveUserPrefs({ appTheme: theme }))
@@ -9275,7 +9195,7 @@ else window.addEventListener('load', fmcMejoras2);
   const fmt = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString('es-MX', { day:'numeric', month:'short', year:'numeric' }); };
   window.openAdminUsers = async function(){
     if (!window.adminApi || !window.adminApi.isAdmin()) return;
-    if (typeof closeMainMenu === 'function') closeMainMenu();
+    if (typeof closeSettings === 'function') closeSettings();
     document.getElementById('admin-users-overlay').classList.add('open');
     await loadAdminUsers();
   };
@@ -9552,16 +9472,16 @@ else window.addEventListener('load', fmcMejoras2);
 </script>
 <script>
 /* ══ TUTORIAL INTERACTIVO: recorre la app real señalando qué tocar.
-   Se muestra una vez a cada cuenta y se repite desde el menú → Tutorial ══ */
+   Se muestra una vez a cada cuenta y se repite desde Mi perfil → engrane → Ver tutorial ══ */
 (function(){
   const TUTORIAL_VERSION = '2026-12-tour';
   const $ = sel => document.querySelector(sel);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const mapTab = () => document.querySelector('#regular-nav-tabs .nav-tab');
   const profileTab = () => document.querySelectorAll('#regular-nav-tabs .nav-tab')[1];
-  const goMap = () => { closeOverlay && closeOverlay(); closeMainMenu && closeMainMenu(); if (mapTab()) switchPage('map', mapTab()); };
-  const goProfile = () => { closeOverlay && closeOverlay(); closeMainMenu && closeMainMenu(); if (profileTab()) switchPage('passport', profileTab()); };
-  const openMenu = () => { const m = $('#main-menu'); if (m && !m.classList.contains('open')) m.classList.add('open'); };
+  const goMap = () => { closeOverlay && closeOverlay(); closeSettings && closeSettings(); if (mapTab()) switchPage('map', mapTab()); };
+  const goProfile = () => { closeOverlay && closeOverlay(); closeSettings && closeSettings(); if (profileTab()) switchPage('passport', profileTab()); };
+  const openSettingsStep = () => { if (!$('#settings-overlay.open')) openSettings(); };
   let demoCafe = null;
   const openDemoCafe = async () => {
     goMap();
@@ -9587,22 +9507,21 @@ else window.addEventListener('load', fmcMejoras2);
     { target:() => visiblePin('.dcasa-pin'), title:'Puntos de venta D’Casa', text:'Los pines de 🍫 brownie son lugares donde venden los brownies de D’Casa. Al tocarlos ves sabores, cómo llegar y su WhatsApp.', skipIfMissing:true },
     { target:'#locate-btn', title:'Tu ubicación', text:'Centra el mapa donde estás para ver qué cafés tienes cerca.', tap:'Toca aquí', skipIfMissing:true },
     { target:'.map-top', title:'Buscar un café', text:'Escribe el nombre de un café y elígelo de la lista. Con los filtros ves solo los <b>abiertos ahora</b> o los que te faltan.' },
-    { target:'#nearest-cafe-banner.show', title:'El café más cercano', text:'Aquí te sugerimos el café que tienes <b>más cerca</b>.<br>Si no lo quieres, se desactiva en <b>☰ → Configuraciones</b>.', skipIfMissing:true },
+    { target:'#nearest-cafe-banner.show', title:'El café más cercano', text:'Aquí te sugerimos el café que tienes <b>más cerca</b>.<br>Si no lo quieres, se desactiva en el engrane de <b>Mi perfil</b>.', skipIfMissing:true },
     { target:'#overlay .cafe-sheet', title:'La ficha del café', text:'Al tocar un café se abre su ficha: dirección, horario, si está abierto, especialidades y cómo llegar.', before: openDemoCafe, pad:4 },
     { target:'#checkin-btn', title:'Llena tu pasaporte', text:() => 'Cuando estés en el café toca <b>Registrar visita</b> para ganar su sello. Después puedes guardar una <b>📷 foto de recuerdo</b>.' + ((window.hasPassport && !window.hasPassport()) ? '<br>Primero registra tu pasaporte desde <b>Mi Perfil</b>.' : ''), tap:'Toca aquí cuando estés en el café', before: async () => { if (!$('#overlay.open')) await openDemoCafe(); } },
     { target:'#postcard-open-btn', title:'Mandar una postal', text:'¿Te gustó? Recomiéndalo a un amigo con una postal: calificas sabor, ambiente y precio. Tienes <b>1 al día</b> y cada una te da <b>CoffeePoints</b>.', tap:'Toca aquí para mandar una postal', skipIfMissing:true },
     { target:'#friends-fab', title:'Amigos', text:'Busca a tus amigos por nombre o correo, mándales solicitud y mira sus perfiles y sellos.', tap:'Toca aquí', before: () => { closeOverlay && closeOverlay(); } },
     { target:() => profileTab(), title:'Mi Perfil', text:'Aquí está tu pasaporte con tus sellos, tus números y tu personaje.', tap:'Toca aquí', before: goMap },
     { target:'#coffeepoints-card', title:'Tus CoffeePoints', text:'Los ganas mandando postales y los canjeas en la tienda.', before: goProfile, skipIfMissing:true },
-    { target:() => (window.hasPassport && !window.hasPassport()) ? $('#passport-locked') : $('.passport-cover'), title:() => (window.hasPassport && !window.hasPassport()) ? 'Tu pasaporte' : 'Tus números', text:() => (window.hasPassport && !window.hasPassport()) ? 'Compra tu pasaporte en un café participante y regístralo con el botón <b>Registrar mi pasaporte</b> (folio y foto de la primera hoja). En cuanto se apruebe, empiezas a sellar.' : 'Cuántos cafés llevas, tu progreso y tu ruta cafetera.', before: goProfile },
+    { target:() => (window.hasPassport && !window.hasPassport()) ? $('#passport-locked') : $('.passport-cover'), title:() => (window.hasPassport && !window.hasPassport()) ? 'Tu pasaporte' : 'Tus números', text:() => (window.hasPassport && !window.hasPassport()) ? 'Compra tu pasaporte en un café participante y regístralo con el <b>+</b> (folio y foto de la primera hoja). En cuanto se apruebe, empiezas a sellar.' : 'Cuántos cafés llevas, tu progreso y tu ruta cafetera.', before: goProfile },
     { target:'#passport-character', title:'Tu personaje', text:'Cámbialo y ponle <b>cosméticos</b> y <b>mascota</b>. ¡Tienes <b>regalos gratis</b> para equipar!', tap:'Toca tu personaje', before: goProfile },
     { target:'.passport-effects-btn', title:'Efectos del sello', text:'Elige el estilo y la animación de tus sellos.', tap:'Toca aquí', before: goProfile, skipIfMissing:true },
     { target:'#closed-passports-btn', title:'Pasaportes cerrados', text:'Cada temporada guardamos tus sellos y fotos aquí, para hojearlos como un pasaporte de verdad.', before: goProfile, skipIfMissing:true, visibleOnly:true },
-    { target:'#menu-toggle', title:'El menú', text:'Desde aquí llegas a la tienda, tus postales, configuraciones y más.', tap:'Toca aquí', before: () => { closeMainMenu && closeMainMenu(); } },
-    { target:'#menu-item-store', title:'La tienda', text:'Canjea CoffeePoints por cosméticos, sellos, fondos y mascotas. Hay cosméticos inspirados en los cafés de la app.', before: openMenu },
-    { target:'#menu-item-postcards', title:'Mis postales', text:'Las postales que te mandan tus amigos, tus álbumes y las que tú enviaste.', before: openMenu },
-    { target:'#menu-item-settings', title:'Configuraciones', text:'Activa o desactiva el <b>café más cercano</b>, elige el tema <b>Pasaporte 3</b> (modo oscuro) y si quieres recibir novedades por correo.', before: openMenu },
-    { target:'#menu-item-tutorial', title:'¡Listo! 🎉', text:'Si quieres repetir este recorrido, lo encuentras aquí en <b>❓ Tutorial</b>. ¡Disfruta tu café!', before: openMenu }
+    { target:'#menu-item-postcards', title:'Mis postales', text:'Las postales que te mandan tus amigos, tus álbumes y las que tú enviaste.', before: goProfile },
+    { target:'#tab-store', title:'La tienda', text:'Canjea CoffeePoints por cosméticos, sellos, fondos y mascotas. Hay cosméticos inspirados en los cafés de la app.', before: () => { closeSettings && closeSettings(); } },
+    { target:'#settings-btn', title:'Configuraciones', text:'Activa o desactiva el <b>café más cercano</b>, elige el tema <b>Pasaporte 3</b> (modo oscuro) y si quieres recibir novedades por correo. Ahí mismo cierras sesión.', before: goProfile },
+    { target:'#menu-item-tutorial', title:'¡Listo! 🎉', text:'Si quieres repetir este recorrido, lo encuentras aquí en <b>Ver tutorial</b>. ¡Disfruta tu café!', before: openSettingsStep }
   ];
   let i = 0, active = false, curEl = null;
   const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
@@ -9650,14 +9569,14 @@ else window.addEventListener('load', fmcMejoras2);
   }
   window.tutorialActive = () => active;
   window.openTutorial = function(){
-    if (typeof closeMainMenu === 'function') closeMainMenu();
+    if (typeof closeSettings === 'function') closeSettings();
     i = 0; active = true; render(1);
   };
   window.tutorialGo = function(d){ if (i + d >= STEPS.length) return window.closeTutorial(); i = Math.max(0, i + d); render(d); };
   window.closeTutorial = function(){
     active = false; curEl = null;
     ['tour-tip','tour-hole','tour-shade'].forEach(id => show(id, false));
-    if (typeof closeMainMenu === 'function') closeMainMenu();
+    if (typeof closeSettings === 'function') closeSettings();
     goMap();
     try { localStorage.setItem('fmcTutorialSeen', TUTORIAL_VERSION); } catch (e) {}
     if (window.tutorialApi) window.tutorialApi.markSeen(TUTORIAL_VERSION);
@@ -9683,9 +9602,9 @@ else window.addEventListener('load', fmcMejoras2);
      ════════════════════════════════════════════════════════════ -->
 <style>
   /* Se escribe con html:root para ganarle a las reglas de cada tema sin usar !important. */
-  html:root { --hair:rgba(var(--esp-rgb),.14); --fill:rgba(var(--esp-rgb),.08); --page:#fbf5ec; --surface:#fffdf9; --bar:rgba(253,248,240,.86);
-    --muted:#7d6152; --tab-h:56px; --top-h:52px; --r:16px; --ease:cubic-bezier(.32,.72,0,1); --font-display:'Playfair Display',serif; --font-body:'DM Sans',sans-serif; }
-  html.theme-p3:root { --hair:rgba(255,214,170,.13); --fill:rgba(255,214,170,.09); --page:#140b06; --surface:#21140c; --bar:rgba(20,11,6,.84); --muted:#cdb196; }
+  html:root { --hair:rgba(var(--esp-rgb),.2); --fill:#f0d9be; --page:#f5ead8; --surface:#fdf6ed; --bar:#fdf6ed;
+    --muted:#7d6152; --tab-h:56px; --top-h:58px; --r:16px; --ease:cubic-bezier(.32,.72,0,1); --font-display:'Playfair Display',serif; --font-body:'DM Sans',sans-serif; }
+  html.theme-p3:root { --hair:rgba(255,214,170,.13); --fill:rgba(255,214,170,.09); --page:#140b06; --surface:#21140c; --bar:#0e0703; --muted:#cdb196; }
   html:root body { background:var(--page); -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
   html:root :focus-visible { outline:2px solid var(--espresso); outline-offset:2px; }
   .ic { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; display:block; }
@@ -9693,27 +9612,21 @@ else window.addEventListener('load', fmcMejoras2);
   @media (pointer:coarse) { html:root input:not([type=checkbox]):not([type=radio]), html:root select, html:root textarea { font-size:16px; } }
 
   /* ── Barra superior ── */
-  html:root .topbar { min-height:var(--top-h); padding:calc(6px + env(safe-area-inset-top)) 16px 6px; background:var(--bar); border-bottom:.5px solid var(--hair);
-    -webkit-backdrop-filter:saturate(1.6) blur(18px); backdrop-filter:saturate(1.6) blur(18px); }
-  html:root .topbar-home { color:var(--dark); font-size:17px; letter-spacing:.01em; font-weight:700; gap:9px; min-height:40px; }
+  html:root .topbar { min-height:var(--top-h); padding:calc(8px + env(safe-area-inset-top)) 16px 8px; }
+  html:root .topbar-home { gap:9px; min-height:40px; font-size:18px; letter-spacing:.02em; font-weight:700; }
   html:root .topbar-home-text { display:inline; }
-  html:root .topbar-home-logo { height:28px; filter:none; }
-  html.theme-p3:root .topbar-home-logo { filter:drop-shadow(0 0 1px #f6e6d4) drop-shadow(0 0 1px #f6e6d4); }
-  html:root .menu-toggle { width:40px; height:40px; border:0; border-radius:50%; background:var(--fill); color:var(--dark); }
-  html:root .menu-toggle span { height:1.8px; width:17px; background:currentColor; }
-  html:root .user-btn { padding:0; border:0; background:none; color:var(--dark); }
-  html:root .account-character { width:40px; height:40px; border:0; }
-  html:root .account-character svg { width:44px; height:52px; }
-  html:root #owner-nav-tabs { gap:2px; padding:3px; border-radius:12px; background:var(--fill); }
-  html:root #owner-nav-tabs .nav-tab { border:0; border-radius:9px; padding:7px 11px; background:none; color:var(--muted); font-weight:600; }
-  html:root #owner-nav-tabs .nav-tab.active { background:var(--surface); color:var(--dark); box-shadow:0 1px 3px rgba(62,31,14,.14); }
+  /* El personaje lleva a Mi perfil */
+  html:root .user-btn { gap:0; padding:2px; border-radius:50%; }
+  html:root .account-character { width:38px; height:38px; }
+  html:root .user-btn #user-name-short { display:none; }
+  html:root .user-btn { position:relative; } html:root .user-btn .sync-dot { display:block; position:absolute; right:0; bottom:0; width:11px; height:11px; margin:0; border:2px solid var(--espresso); }
   @media (max-width:480px) { html:root .topbar:has(#owner-nav-tabs[style*="flex"]) .topbar-home-text { display:none; } }
 
   /* ── Barra de pestañas ── */
   .tabbar { position:fixed; left:0; right:0; bottom:0; z-index:1340; display:flex; justify-content:center; padding:0 max(8px,calc((100vw - 520px) / 2)) env(safe-area-inset-bottom);
-    background:var(--bar); border-top:.5px solid var(--hair); -webkit-backdrop-filter:saturate(1.6) blur(18px); backdrop-filter:saturate(1.6) blur(18px); }
+    background:var(--bar); border-top:1.5px solid var(--hair); box-shadow:0 -6px 18px rgba(62,31,14,.07); }
   html:root .tabbar > button { position:relative; flex:1; min-width:0; height:var(--tab-h); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0;
-    border:0; border-radius:0; background:none; color:var(--muted); font:600 11px 'DM Sans',sans-serif; cursor:pointer; transition:color .2s; }
+    border:0; border-radius:0; background:none; color:var(--muted); font:700 11px 'DM Sans',sans-serif; cursor:pointer; transition:color .2s; }
   .tabbar .ic { width:24px; height:24px; transition:transform .25s var(--ease); }
   .tabbar > button:active .ic { transform:scale(.88); }
   html:root .tabbar > button.active { color:var(--espresso); background:none; }
@@ -9734,8 +9647,8 @@ else window.addEventListener('load', fmcMejoras2);
   html:root .leaflet-top { top:112px; }
   .map-top { position:absolute; z-index:900; top:12px; left:12px; right:12px; max-width:560px; margin:0 auto; }
   html:root .map-top .searchbar { margin:0; }
-  html:root .searchbar input { height:48px; padding:0 44px; border:0; border-radius:15px; background:var(--surface); color:var(--dark); font-weight:500; box-shadow:0 1px 2px rgba(62,31,14,.1),0 6px 20px rgba(62,31,14,.13); -webkit-appearance:none; appearance:none; }
-  html:root .searchbar input:focus { outline:none; box-shadow:0 0 0 2px var(--espresso),0 6px 20px rgba(62,31,14,.13); }
+  html:root .searchbar input { height:48px; padding:0 44px; border-radius:14px; background:var(--surface); color:var(--dark); font-weight:500; border:2px solid rgba(var(--esp-rgb),.25); box-shadow:0 5px 16px rgba(62,31,14,.12); -webkit-appearance:none; appearance:none; }
+  html:root .searchbar input:focus { outline:none; border-color:var(--espresso); }
   html:root .searchbar input::placeholder { color:var(--muted); opacity:1; }
   html:root .searchbar input::-webkit-search-cancel-button { display:none; }
   .searchbar .ic-search { position:absolute; left:14px; top:13px; color:var(--muted); pointer-events:none; }
@@ -9752,24 +9665,16 @@ else window.addEventListener('load', fmcMejoras2);
   .sg-row .ic { width:18px; height:18px; color:var(--green); stroke-width:2.4; }
   .map-filters { display:flex; gap:6px; margin:10px -12px 0; padding:0 12px 6px; overflow-x:auto; scrollbar-width:none; }
   .map-filters::-webkit-scrollbar { display:none; }
-  .map-filters button { flex:none; height:36px; padding:0 12px; border:0; border-radius:99px; background:var(--surface); color:var(--dark); font:600 13px 'DM Sans',sans-serif; box-shadow:0 1px 2px rgba(62,31,14,.1),0 3px 10px rgba(62,31,14,.1); cursor:pointer; transition:background .2s,color .2s; }
-  html:root .map-filters button[aria-pressed=true] { background:var(--espresso); color:var(--cream); }
+  .map-filters button { flex:none; height:36px; padding:0 11px; border:1.5px solid rgba(var(--esp-rgb),.22); border-radius:99px; background:var(--surface); color:var(--espresso); font:700 12.5px 'DM Sans',sans-serif; box-shadow:0 1px 2px rgba(62,31,14,.1),0 3px 10px rgba(62,31,14,.1); cursor:pointer; transition:background .2s,color .2s; }
+  html:root .map-filters button[aria-pressed=true] { border-color:var(--espresso); background:var(--espresso); color:var(--cream); }
   html:root .locate-btn { right:14px; bottom:26px; width:46px; height:46px; display:grid; place-items:center; background:var(--surface); color:var(--espresso); box-shadow:0 1px 2px rgba(62,31,14,.12),0 6px 18px rgba(62,31,14,.16); }
   html:root .ad-spaces { padding:12px 12px 0; margin:0 auto; max-width:900px; gap:12px; }
-  html:root .ad-space { border:0; border-radius:var(--r); box-shadow:none; }
-  html:root .ad-space:not(.ad-space-sponsored) { background:var(--surface) !important; box-shadow:inset 0 0 0 .5px var(--hair); min-height:0; }
-  html:root .ad-space h3 { font-size:19px; }
-  html:root .ad-space-kicker { color:var(--muted) !important; font-weight:600; font-size:12px; letter-spacing:0; text-transform:none; }
-  html:root .ad-space p { color:var(--muted) !important; opacity:1; }
-  html:root .ad-contact-email { background:none !important; padding:0; font-weight:600; color:var(--espresso) !important; }
-  html:root .ad-space button { background:var(--fill); color:var(--espresso); font-weight:700; font-size:14px; }
-
   /* ── Hojas: un solo comportamiento en toda la app ── */
   html:root .overlay { background:rgba(35,18,9,.38); transition:opacity .3s; }
-  html:root .cafe-sheet { background:var(--page); border-radius:24px 24px 0 0; padding:0 20px calc(24px + env(safe-area-inset-bottom)); transition:transform .42s var(--ease); }
+  html:root .cafe-sheet { background:var(--foam); border-radius:24px 24px 0 0; padding:0 20px calc(24px + env(safe-area-inset-bottom)); transition:transform .42s var(--ease); }
   html:root .cafe-sheet.dragging { transition:none; }
   html:root .sheet-handle { position:sticky; top:0; z-index:7; width:36px; height:5px; margin:8px auto 0; border-radius:9px; background:rgba(var(--esp-rgb),.24); }
-  html:root .cafe-sheet > .sheet-header { position:sticky; top:0; z-index:6; margin:-13px -20px 0; padding:26px 20px 12px; background:var(--page); align-items:center; }
+  html:root .cafe-sheet > .sheet-header { position:sticky; top:0; z-index:6; margin:-13px -20px 0; padding:26px 20px 12px; background:var(--foam); align-items:center; }
   html:root .cafe-sheet > .sheet-header:first-child { margin-top:0; }
   html:root .sheet-header h2 { font-size:24px; letter-spacing:-.01em; text-wrap:balance; }
   html:root .sheet-close { position:relative; width:34px; height:34px; background:var(--fill); color:var(--muted); font-size:14px; font-weight:700; }
@@ -9778,7 +9683,6 @@ else window.addEventListener('load', fmcMejoras2);
   html:root .sheet-address, html:root .settings-desc, html:root .store-desc { color:var(--muted); opacity:1; }
   html:root .checkin-btn { min-height:52px; margin-top:0; padding:14px 16px; border-radius:15px; font-size:16px; letter-spacing:0; }
   html:root .checkin-btn:active, html:root .store-buy:active, html:root .act:active, html:root .pl-add:active { transform:scale(.98); opacity:.85; }
-  html:root #pr-submit { background:var(--espresso); color:var(--cream); }
   @media (max-width:600px) {
     html:root #medals-overlay, html:root #owner-overlay, html:root #request-overlay, html:root #postcard-overlay, html:root #postcard-view-overlay, html:root #friend-passport-overlay, html:root #advertise-overlay { align-items:flex-end; padding:0; -webkit-backdrop-filter:none; backdrop-filter:none; }
     html:root #medals-overlay .cafe-sheet, html:root #owner-overlay .cafe-sheet, html:root #request-overlay .cafe-sheet, html:root #postcard-overlay .cafe-sheet, html:root #postcard-view-overlay .cafe-sheet, html:root #friend-passport-overlay .cafe-sheet, html:root #advertise-overlay .cafe-sheet
@@ -9801,14 +9705,14 @@ else window.addEventListener('load', fmcMejoras2);
   .sheet-stamped[hidden] { display:none; } .sheet-stamped .ic { width:16px; height:16px; stroke-width:2.6; }
   html:root .sheet-google { margin:10px 0 0; }
   .sheet-actions { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; margin:18px 0 0; }
-  html:root .act { position:static; display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:6px; width:auto; min-height:66px; margin:0; padding:9px 4px; border:0; border-radius:15px;
-    background:var(--fill); color:var(--espresso); font:600 12px 'DM Sans',sans-serif; text-align:center; text-decoration:none; box-shadow:none; cursor:pointer; transition:transform .15s,opacity .15s; }
+  html:root .act { position:static; display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:6px; width:auto; min-height:66px; margin:0; padding:9px 4px; border:1.5px solid rgba(var(--esp-rgb),.18); border-radius:15px;
+    background:var(--fill); color:var(--espresso); font:700 12px 'DM Sans',sans-serif; text-align:center; text-decoration:none; box-shadow:none; cursor:pointer; transition:transform .15s,opacity .15s; }
   html:root .act[hidden], html:root .act[style*="none"] { display:none !important; }
-  html:root .act.main { background:var(--espresso); color:var(--cream); }
+  html:root .act.main { border-color:var(--espresso); background:var(--espresso); color:var(--cream); }
   html:root .sheet-my-rating { margin:16px 0 0; padding:12px 14px; border-radius:15px; background:var(--surface); box-shadow:inset 0 0 0 .5px var(--hair); }
   html:root .menu-tags { gap:6px; margin:0; }
-  html:root .menu-tag { padding:7px 12px; border:0; background:var(--fill); color:var(--dark); font-size:14px; }
-  .hours-box { margin-top:26px; border-radius:15px; background:var(--surface); box-shadow:inset 0 0 0 .5px var(--hair); }
+  html:root .menu-tag { padding:7px 12px; font-size:14px; }
+  .hours-box { margin-top:26px; border-radius:15px; background:var(--card); border:1.5px solid var(--hair); }
   .hours-box summary { display:flex; align-items:center; gap:10px; min-height:50px; padding:0 14px; cursor:pointer; list-style:none; font-size:15px; font-weight:700; color:var(--dark); }
   .hours-box summary::-webkit-details-marker { display:none; }
   .hours-box summary span { margin-left:auto; font-weight:500; color:var(--muted); }
@@ -9820,97 +9724,56 @@ else window.addEventListener('load', fmcMejoras2);
   html:root .hours-row.today { background:none; padding:9px 0; } html:root .hours-row.today span { color:var(--espresso); font-weight:700; opacity:1; }
   html:root .md-btn, html:root .md-close { font-family:var(--font-body); }
   html:root .sheet-memory { margin:14px 0 0; }
-  html:root .memory-add { display:flex; align-items:center; justify-content:center; gap:9px; min-height:50px; border:0; border-radius:15px; background:var(--fill); font-weight:600; }
-  .sheet-cta { position:sticky; bottom:0; z-index:5; margin:18px -20px 0; padding:12px 20px calc(16px + env(safe-area-inset-bottom)); background:var(--bar); border-top:.5px solid var(--hair); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+  html:root .memory-add { display:flex; align-items:center; justify-content:center; gap:9px; min-height:50px; border-radius:15px; }
+  .sheet-cta { position:sticky; bottom:0; z-index:5; margin:18px -20px 0; padding:12px 20px calc(16px + env(safe-area-inset-bottom)); background:var(--foam); border-top:1.5px solid var(--hair); }
   .sheet-cta:has(.visited) { position:static; border:0; background:none; margin-top:6px; }
   html:root .checkin-btn.visited { min-height:44px; padding:8px; background:none; color:var(--muted); font-size:14px; font-weight:600; }
 
-  /* ── Menú ── */
-  html:root .main-menu { position:fixed; top:calc(var(--top-h) + 6px + env(safe-area-inset-top)); right:12px; bottom:auto; width:252px; padding:6px; border:0; border-radius:18px; background:var(--surface);
-    box-shadow:0 0 0 .5px var(--hair),0 18px 50px rgba(35,18,9,.26); display:block; transform:scale(.86); transform-origin:calc(100% - 62px) 0; opacity:0; visibility:hidden; transition:transform .26s var(--ease),opacity .18s,visibility .26s; }
-  html:root .main-menu.open { transform:none; opacity:1; visibility:visible; }
-  html:root .main-menu-item { min-height:46px; padding:0 12px; gap:12px; border-radius:12px; font-weight:500; font-size:15px; color:var(--dark); }
-  html:root .main-menu-item:active { background:var(--fill); }
-  html:root .main-menu-item .ic { width:20px; height:20px; color:var(--espresso); }
-  html:root .main-menu .menu-badge { margin-left:auto; }
-  html:root .main-menu-separator { margin:5px 12px; height:.5px; background:var(--hair); }
-  html:root #ui-shield { background:rgba(35,18,9,.16); }
-  html:root .user-dropdown { top:calc(var(--top-h) + 6px + env(safe-area-inset-top)); right:12px; border:0; border-radius:18px; background:var(--surface); box-shadow:0 0 0 .5px var(--hair),0 18px 50px rgba(35,18,9,.26); }
+  /* ── Cuenta, dentro de Configuraciones ── */
+  html:root .account-card { display:block; margin-top:10px; padding:6px; }
+  .account-head { padding:10px 10px 12px; } html:root .account-head .dropdown-email { color:var(--muted); opacity:1; overflow-wrap:anywhere; }
+  .account-item { width:100%; min-height:48px; display:flex; align-items:center; gap:12px; padding:0 10px; border:0; border-top:1px solid var(--hair); background:none; color:var(--dark); font:600 15px 'DM Sans',sans-serif; text-align:left; cursor:pointer; }
+  .account-item .ic { width:20px; height:20px; color:var(--espresso); }
+  .account-item.danger, .account-item.danger .ic { color:#b0392c; } html.theme-p3 .account-item.danger, html.theme-p3 .account-item.danger .ic { color:#ff9a8c; }
+  .account-item.confirming { border-radius:12px; background:rgba(192,57,43,.12); font-weight:800; }
 
-  /* ── Perfil ── */
-  html:root .passport-page { padding:16px 16px calc(var(--tab-h) + 32px + env(safe-area-inset-bottom)); }
-  html:root .passport-id-card { border:0; border-radius:20px; box-shadow:inset 0 0 0 .5px var(--hair),0 8px 26px rgba(62,31,14,.08); margin-bottom:12px; }
-  html:root .passport-bg-btn, html:root .passport-effects-btn { min-height:34px; border:0; box-shadow:0 1px 4px rgba(62,31,14,.12); font-weight:600; font-size:12px; }
-  html:root .coffeepoints-card, html:root .medals-btn, html:root .open-passport-btn, html:root .closed-passports-btn { width:100%; max-width:none; margin:0 0 12px; padding:14px 16px; border:0; border-radius:var(--r); background:var(--surface); color:var(--dark); box-shadow:inset 0 0 0 .5px var(--hair); }
-  html:root .cp-coin { width:40px; height:40px; background:var(--fill); color:var(--espresso); box-shadow:none; display:grid; place-items:center; }
-  html:root .cp-main { display:grid; grid-template-columns:auto 1fr; align-items:baseline; column-gap:6px; }
-  html:root .cp-value { font-size:22px; color:var(--dark); font-variant-numeric:tabular-nums; }
-  html:root .cp-label { margin:0; font-size:15px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--dark); }
-  html:root .cp-sub { grid-column:1/-1; margin-top:3px; color:var(--muted); font-size:13px; }
-  html:root .cp-btn { min-height:36px; padding:0 15px; border-radius:99px; background:var(--fill); color:var(--espresso); font-weight:700; font-size:14px; }
-  html:root .passport-locked { width:100%; max-width:none; margin:0 0 12px; padding:26px 20px 20px; border:0; border-radius:20px; background:var(--surface); box-shadow:inset 0 0 0 .5px var(--hair); }
-  html:root .pl-title { font:700 22px 'Playfair Display',serif; color:var(--dark); } html:root .pl-sub { color:var(--muted); font-size:15px; margin-bottom:22px; }
-  html:root .pl-book { width:96px; height:132px; opacity:1; box-shadow:inset 6px 0 0 rgba(0,0,0,.3),0 14px 26px rgba(62,31,14,.24); }
-  html:root .pl-book-inner b { font-size:12px; } html:root .pl-book-inner small { font-size:8px; } html:root .pl-sun { width:26px; height:26px; margin:7px 0; }
-  html:root .pl-add { width:100%; height:auto; min-height:52px; margin:26px 0 0; border-radius:15px; background:var(--espresso); color:var(--cream); box-shadow:none; font:700 16px 'DM Sans',sans-serif; }
-  html:root .passport-cover { padding:22px 20px 20px; margin-bottom:12px; border:0; }
-  html:root .passport-cover::before { display:none; }
-  html:root .passport-cover h2 { font-size:22px; letter-spacing:0; } html:root .passport-cover .subtitle { letter-spacing:0; font-size:14px; }
-  html:root .passport-stats { gap:0; margin-top:18px; } html:root .passport-cover .stat-box { background:none; border:0; border-radius:0; padding:2px 6px; }
-  html:root .passport-cover .stat-box + .stat-box { border-left:.5px solid rgba(245,234,216,.28); }
-  html:root .stat-num { font-variant-numeric:tabular-nums; } html:root .stat-label { font-size:13px; letter-spacing:0; }
-  html:root .progress-bar-bg { height:6px; } html:root .progress-label { display:none; }
-  html:root .medals-btn { justify-content:flex-start; gap:12px; min-height:58px; font-weight:600; }
-  html:root .medals-btn .chev, html:root .open-passport-btn .opb-arrow { margin-left:auto; width:16px; height:16px; color:var(--muted); font-size:22px; line-height:12px; }
-  html:root .open-passport-btn b { color:var(--dark); font-weight:600; } html:root .open-passport-btn small { color:var(--muted); font-size:13px; }
-  html:root .closed-passports-btn { text-align:left; font-weight:600; }
-  html:root .passport-actions { margin:0; gap:0; }
-  html:root .stamps-section h3 { font-size:22px; color:var(--dark); }
-  html:root .stamps-grid { grid-template-columns:repeat(auto-fill,minmax(98px,1fr)); gap:10px; }
-  html:root .stamp-item { display:flex; flex-direction:column; align-items:center; min-height:122px; padding:14px 6px 10px; border:0; border-radius:var(--r); background:var(--fill); }
-  html:root .stamp-item.stamped { background:var(--surface); border:0; box-shadow:inset 0 0 0 .5px var(--hair),0 4px 14px rgba(62,31,14,.08); }
-  html:root .stamp-item.stamped::after { display:none; }
-  html:root .stamp-emoji { height:54px; margin-bottom:8px; display:grid; place-items:center; font-size:0; }
-  html:root .stamp-item:not(.stamped) .stamp-emoji::before { content:''; width:42px; height:42px; border-radius:50%; border:1.5px dashed rgba(var(--esp-rgb),.38); }
-  html:root .stamp-emoji .stamp-img { width:54px; height:54px; }
-  html.theme-p3:root .stamp-emoji .stamp-img { background:#f7eddc; border-radius:50%; }
-  html:root .stamp-name { font-size:12px; line-height:1.25; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
-  html:root .stamp-item.stamped .stamp-name { color:var(--dark); } html:root .stamp-date { font-size:11px; color:var(--muted); }
-  html:root .stamp-item.stamped .my-rating-chip { color:var(--espresso); background:var(--fill); }
+  /* ── Perfil: conserva su estilo de siempre ── */
+  html:root .passport-page { padding:20px 16px calc(var(--tab-h) + 32px + env(safe-area-inset-bottom)); }
+
+  .profile-head { display:flex; align-items:center; justify-content:space-between; margin:-4px 0 12px; }
+  .profile-head h2 { font:700 24px 'Playfair Display',serif; color:var(--dark); }
+  .settings-btn { width:44px; height:44px; display:grid; place-items:center; border:1.5px solid rgba(var(--esp-rgb),.25); border-radius:50%; background:var(--foam); color:var(--espresso); cursor:pointer; }
+  html:root .medals-btn .menu-badge { margin-left:0; }
 
   /* ── Ajustes ── */
-  html:root .settings-card { border:0; border-radius:var(--r); background:var(--surface); box-shadow:inset 0 0 0 .5px var(--hair); }
-  html:root .settings-title { font-size:15px; font-weight:600; } html:root .settings-desc { font-size:13px; }
+  html:root .settings-title { font-size:15px; } html:root .settings-desc { font-size:13px; }
   html:root .settings-slider::before { background:#fff; }
-  html:root .theme-option { min-height:50px; border-width:1.5px; background:transparent; font-size:14px; font-weight:600; } html:root .theme-option.selected { box-shadow:none; }
-  html:root .editor-tab, html:root .effects-tab { min-height:36px; border:0; background:var(--fill); font-size:13px; font-weight:600; }
-  html:root .editor-tab.active, html:root .effects-tab.active { background:var(--espresso); color:var(--cream); }
 
   /* ── Tienda ── */
-  html:root #store-overlay, html.theme-p3:root #store-overlay { background:var(--page) !important; }
   html:root #store-overlay .cafe-sheet, html:root #discounts-overlay .cafe-sheet, html:root #albums-overlay .cafe-sheet { padding:0 16px calc(40px + env(safe-area-inset-bottom)); border-radius:0; }
   html:root #discounts-overlay .cafe-sheet, html:root #albums-overlay .cafe-sheet { padding-top:calc(14px + env(safe-area-inset-top)); }
   html:root #store-overlay .sheet-handle, html:root #discounts-overlay .sheet-handle, html:root #albums-overlay .sheet-handle { display:none; }
-  html:root #store-overlay .store-head { position:sticky; top:0; z-index:20; margin:0 -16px 8px; padding:calc(14px + env(safe-area-inset-top)) 16px 10px; background:var(--page); border-bottom:.5px solid var(--hair); }
+  html:root #store-overlay .store-head { position:sticky; top:0; z-index:20; margin:0 -16px 8px; padding:calc(14px + env(safe-area-inset-top)) 16px 10px; background:linear-gradient(135deg,#3e1f0e,#7a3f25); color:var(--cream); }
+  html.theme-p3:root #store-overlay .store-head { background:linear-gradient(135deg,#2c170c,#4a250f); color:#f6e6d4; }
+  html:root #store-overlay .store-head h2 { padding:0; color:inherit; }
   html:root #store-overlay .sheet-header { position:static; min-height:0; margin:0; padding:0; pointer-events:auto; align-items:center; }
-  html:root #store-overlay .sheet-close { width:34px; height:34px; border:0; background:var(--fill); color:var(--muted); box-shadow:none; font-size:14px; font-weight:700; }
-  html:root .store-balance { margin:0 0 0 auto; padding:7px 12px; background:var(--fill); color:var(--espresso); font-weight:700; font-variant-numeric:tabular-nums; }
+  html:root #store-overlay .sheet-close { width:36px; height:36px; border:0; background:rgba(255,255,255,.16); color:inherit; box-shadow:none; font-size:14px; font-weight:700; }
+  html:root .store-balance { margin:0 0 0 auto; padding:7px 12px; background:rgba(255,255,255,.16); color:inherit; font-weight:800; font-variant-numeric:tabular-nums; }
   .store-chips { display:flex; gap:8px; margin:12px -16px 0; padding:0 16px; overflow-x:auto; scrollbar-width:none; } .store-chips::-webkit-scrollbar { display:none; }
-  .store-chips button { flex:none; height:36px; padding:0 14px; border:0; border-radius:99px; background:var(--fill); color:var(--dark); font:600 13px 'DM Sans',sans-serif; cursor:pointer; }
+  .store-chips button { flex:none; height:36px; padding:0 14px; border:1.5px solid rgba(245,234,216,.35); border-radius:99px; background:transparent; color:inherit; font:700 13px 'DM Sans',sans-serif; cursor:pointer; }
   .store-intro { margin:14px 0 4px; font-size:14px; line-height:1.45; color:var(--muted); }
   html:root .store-section { margin:0 auto 26px; padding:14px 0 0; border:0; border-radius:0; background:none; box-shadow:none; scroll-margin-top:118px; }
   html:root .store-section-title { font-size:20px !important; margin-bottom:10px; padding:0; color:var(--dark); } html:root .store-section-title::after { display:none; }
   html:root .store-grid { grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px; }
-  html:root .store-card { display:flex; flex-direction:column; padding:10px; border:0; border-radius:18px; background:var(--surface); box-shadow:inset 0 0 0 .5px var(--hair); }
+  html:root .store-card { display:flex; flex-direction:column; padding:10px; }
   html:root .store-card .store-title { font-size:15px; font-weight:600; line-height:1.25; padding:0 2px; } html:root .store-card .store-desc { flex:1; min-height:0; font-size:12.5px; margin:4px 0 10px; padding:0 2px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   html:root .store-buy { min-height:38px; padding:6px 8px; border-radius:11px; font-weight:700; }
   html:root .store-buy.owned, html:root .store-buy.points-short { background:var(--fill); color:var(--espresso); }
 
   /* ── Amigos ── */
-  html:root .friends-drawer { background:var(--page); width:min(92vw,390px); transition:transform .42s var(--ease); }
+  html:root .friends-drawer { background:var(--foam); width:min(92vw,390px); transition:transform .42s var(--ease); }
   html:root .friends-header h2 { font-size:24px; }
   html:root .friend-slot.filled { min-height:0; padding:0; border:0; background:none; }
-  html:root .friend-mini-passport { border:0; box-shadow:inset 0 0 0 .5px var(--hair),0 6px 18px rgba(62,31,14,.08); }
   .friends-empty { padding:44px 14px 28px; text-align:center; color:var(--muted); font-size:15px; line-height:1.45; }
   .friends-empty .ic { width:44px; height:44px; margin:0 auto 14px; color:var(--espresso); stroke-width:1.3; } .friends-empty b { display:block; margin-bottom:4px; font:700 20px 'Playfair Display',serif; color:var(--dark); }
   .friends-find { width:100%; min-height:50px; border:0; border-radius:15px; background:var(--espresso); color:var(--cream); font:700 15px 'DM Sans',sans-serif; cursor:pointer; }

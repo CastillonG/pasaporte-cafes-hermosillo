@@ -5313,6 +5313,18 @@
       { id:'moon_stamp', category:'stamps', name:'Sello Luna de desierto', desc:'Una luna para los cafés de noche.', price:30 },
       { id:'paw_stamp', category:'stamps', name:'Sello Huellita', desc:'Una huellita, para los cafés pet friendly.', price:25 },
       { id:'concha_stamp', category:'stamps', name:'Sello Concha', desc:'Una concha, el pan dulce favorito.', price:25 },
+      // Sellos dibujados a línea (dic 2026)
+      { id:'abrazo_stamp', category:'stamps', name:'Sello Abrazo de café', desc:'Un abrazo a la taza, dibujado a línea.', price:25 },
+      { id:'rol_stamp', category:'stamps', name:'Sello Rol de canela', desc:'Un rol con mucho glaseado.', price:25 },
+      { id:'brownie_stamp', category:'stamps', name:'Sello Brownie', desc:'Un cuadrito de brownie con chispas.', price:25 },
+      { id:'estrella_linea_stamp', category:'stamps', name:'Sello Estrella a línea', desc:'Una estrella que brilla, dibujada a línea.', price:25 },
+      { id:'grano_linea_stamp', category:'stamps', name:'Sello Grano a línea', desc:'Un grano de café dibujado a línea.', price:25 },
+      { id:'copo_linea_stamp', category:'stamps', name:'Sello Copo a línea', desc:'Un copo de nieve dibujado a línea.', price:25 },
+      { id:'rayo_linea_stamp', category:'stamps', name:'Sello Rayo a línea', desc:'Un rayo con chispas, dibujado a línea.', price:25 },
+      { id:'chef_taza_stamp', category:'stamps', name:'Sello Chef cafetero', desc:'Un chef abrazando su taza favorita.', price:25 },
+      { id:'gorro_chef_stamp', category:'stamps', name:'Sello Gorro de chef', desc:'Un gorro de chef con corazón.', price:25 },
+      { id:'batidor_stamp', category:'stamps', name:'Sello Batidor', desc:'Un batidor para la gente que hornea.', price:25 },
+      { id:'rodillo_stamp', category:'stamps', name:'Sello Rodillo', desc:'Un rodillo listo para la masa.', price:25 },
       { id:'snowflake_stamp', category:'stamps', name:'Sello Copo navideño', desc:'Regalo de Navidad 2026 para todos.', price:0, gift:true },
       { id:'atardecer', category:'backgrounds', name:'Atardecer Sonorense', desc:'Cielo naranja con saguaros, como las tardes de Hermosillo.', price:39 },
       { id:'kino_waves', category:'backgrounds', name:'Mar de Kino', desc:'Olas del mar de Bahía de Kino.', price:35 },
@@ -5579,7 +5591,7 @@ const STAMP_SVGS = {
 
     function stampImg(id, size) {
       if (STAMP_SVGS[id]) return `<span class="stamp-img stamp-svg" style="width:${size}px;height:${size}px">${STAMP_SVGS[id]}</span>`;
-      const file = ['gold_star_stamp','coffee_bean_stamp','lightning_stamp'].includes(id) ? id : 'coffee';
+      const file = STORE_ITEMS.some(i => i.id === id && i.category === 'stamps') ? id : 'coffee';   // assets/sellos/<id>.webp
       return `<img class="stamp-img" src="assets/sellos/${file}.webp" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
     }
     function stampStyleInfo(id) {

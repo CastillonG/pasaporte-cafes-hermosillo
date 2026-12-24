@@ -5303,9 +5303,9 @@
       { id:'bean_pin', category:'cosmetics', name:'Broche de Grano', desc:'Un broche de grano de café, regalo de bienvenida.', price:0, gift:true },
       { id:'agape_cap', category:'cosmetics', name:'Gorra Ágape', desc:'La gorra de Ágape Café, ahora de regalo para todos.', price:0, gift:true },
       { id:'desert_night', category:'backgrounds', name:'Noche Sonorense', desc:'Fondo nocturno inspirado en el desierto.', price:39 },
-      { id:'gold_star_stamp', category:'stamps', name:'Sello Estrella', desc:'Cambia tus sellos visitados por una estrella dorada.', price:25 },
-      { id:'coffee_bean_stamp', category:'stamps', name:'Sello Grano de Café', desc:'Un sello con forma de grano de café.', price:20 },
-      { id:'lightning_stamp', category:'stamps', name:'Sello Rayo', desc:'Un sello eléctrico para tus visitas.', price:25 },
+      { id:'gold_star_stamp', category:'stamps', name:'Sello Estrella', desc:'Cambia tus sellos visitados por una estrella dorada.', price:25, retired:true },
+      { id:'coffee_bean_stamp', category:'stamps', name:'Sello Grano de Café', desc:'Un sello con forma de grano de café.', price:20, retired:true },
+      { id:'lightning_stamp', category:'stamps', name:'Sello Rayo', desc:'Un sello eléctrico para tus visitas.', price:25, retired:true },
       // Más sellos, fondos y animaciones (dic 2026)
       { id:'heart_stamp', category:'stamps', name:'Sello Corazón', desc:'Un sello de corazón para tus cafés favoritos.', price:25 },
       { id:'saguaro_stamp', category:'stamps', name:'Sello Saguaro', desc:'Un saguaro sonorense en cada sello.', price:30 },
@@ -5325,7 +5325,7 @@
       { id:'gorro_chef_stamp', category:'stamps', name:'Sello Gorro de chef', desc:'Un gorro de chef con corazón.', price:25 },
       { id:'batidor_stamp', category:'stamps', name:'Sello Batidor', desc:'Un batidor para la gente que hornea.', price:25 },
       { id:'rodillo_stamp', category:'stamps', name:'Sello Rodillo', desc:'Un rodillo listo para la masa.', price:25 },
-      { id:'snowflake_stamp', category:'stamps', name:'Sello Copo navideño', desc:'Regalo de Navidad 2026 para todos.', price:0, gift:true },
+      { id:'snowflake_stamp', category:'stamps', name:'Sello Copo navideño', desc:'Regalo de Navidad 2026 para todos.', price:0, gift:true, retired:true },
       { id:'atardecer', category:'backgrounds', name:'Atardecer Sonorense', desc:'Cielo naranja con saguaros, como las tardes de Hermosillo.', price:39 },
       { id:'kino_waves', category:'backgrounds', name:'Mar de Kino', desc:'Olas del mar de Bahía de Kino.', price:35 },
       { id:'papel_picado', category:'backgrounds', name:'Papel Picado', desc:'Banderitas de fiesta de colores.', price:35 },
@@ -5361,6 +5361,8 @@ const STAMP_SVGS = {
       brownie_rain: { mode:'rain', parts:[`<svg viewBox="0 0 40 34"><rect x="2" y="2" width="36" height="30" rx="5" fill="#5a2d17" stroke="#3e1f0e" stroke-width="2.6"/><path d="M2 10 Q10 6 18 10 T38 9" fill="none" stroke="#f3d9a4" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="22" r="2.2" fill="#f3d9a4"/><circle cx="26" cy="20" r="2.2" fill="#f3d9a4"/></svg>`] },
       snowfall: { mode:'rain', parts:[`<svg viewBox="0 0 40 40"><g stroke="#4f86a8" stroke-width="3" stroke-linecap="round"><path d="M20 3 V37 M5 11 L35 29 M35 11 L5 29"/></g><circle cx="20" cy="20" r="4" fill="#fff" stroke="#3e1f0e" stroke-width="2"/></svg>`] },
     };
+    // Retirado: ya no se ofrece. Solo lo sigue viendo quien ya lo canjeó o lo trae puesto; los cafés sellados con él no cambian.
+    const isOffered = item => !item.retired || !!ownedStoreItems[item.id] || selectedStampStyle === item.id;
     const isGiftItem = id => STORE_ITEMS.some(i => i.id === id && i.gift);
     // Con la corona de fundador puesta, todo lo de la tienda se puede usar gratis (no se compra ni se guarda como propio).
     const crownUnlocksAll = () => window.currentUserEmail === FOUNDER_EMAIL && selectedFounderCrown;
@@ -5607,7 +5609,7 @@ const STAMP_SVGS = {
     }
     function renderStampStyleOptions() {
       const wrap=document.getElementById('stamp-style-options'); if(!wrap) return;
-      const ids=['coffee', ...STORE_ITEMS.filter(i=>i.category==='stamps').map(i=>i.id)];
+      const ids=['coffee', ...STORE_ITEMS.filter(i=>i.category==='stamps' && isOffered(i)).map(i=>i.id)];
       wrap.innerHTML=ids.map(id=>{
         const info=stampStyleInfo(id); const owned=id==='coffee'||ownsItem(id);
         return `<button class="stamp-style-option ${selectedStampStyle===id?'selected':''} ${owned?'':'locked'}" onclick="${owned?`selectStampStyle('${id}')`:`openStoreForStamp('${id}')`}"><div class="stamp-style-preview">${stampImg(id,64)}</div>${info.name}${owned?'':' · Tienda'}</button>`;
@@ -5957,7 +5959,7 @@ const STAMP_SVGS = {
     function renderStore() {
       const root=document.getElementById('store-all-sections'); if(!root) return;
       root.innerHTML=STORE_CATEGORIES.map(category=>{
-        const items=STORE_ITEMS.filter(i=>i.category===category.id);
+        const items=STORE_ITEMS.filter(i=>i.category===category.id && isOffered(i));
         return `<section class="store-section" id="store-section-${category.id}"><h3 class="store-section-title">${category.id==='cosmetics'?'🧢':category.id==='backgrounds'?'🌵':category.id==='stamps'?'☕':category.id==='animations'?'✨':'🐾'} ${category.name}</h3><div class="store-grid">${items.map(item=>{
           const owned=ownsItem(item.id), equipped=isStoreItemEquipped(item.id);
           const pts=storePoints(item), short=!owned&&coffeePoints<pts;

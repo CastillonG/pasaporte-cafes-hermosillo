@@ -3,6 +3,7 @@
 <head>
   <script>try{if(localStorage.getItem("fmcTheme")==="p3")document.documentElement.classList.add("theme-p3")}catch(e){}</script>
   <meta charset="UTF-8" />
+  <meta name="theme-color" content="#fdf8f0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <script>
     // Vista previa: en computadora la app se muestra dentro de un celular (iframe de 390×844).
@@ -2640,7 +2641,7 @@
     .ip-stage.thud { animation:ipThud .25s .38s ease-out; }
     @keyframes ipThud { 0%,100%{transform:none} 40%{transform:translateY(3px) scale(.99)} }
     .store-preview { cursor:pointer; position:relative; }
-    .store-preview::after { content:'👀 Ver'; position:absolute; right:8px; bottom:8px; font-size:10px; font-weight:800; color:#8a5a2b; background:rgba(255,250,240,.9); border-radius:99px; padding:3px 8px; }
+    .store-preview::after { content:'Ver'; position:absolute; right:8px; bottom:8px; font-size:10px; font-weight:800; color:#8a5a2b; background:rgba(255,250,240,.9); border-radius:99px; padding:3px 8px; }
     .ip-go { width:100%; border:none; border-radius:14px; padding:13px; background:var(--green,#3f6b4a); color:#fff; font-weight:800; font-size:15px; cursor:pointer; }
     .ip-close { width:100%; border:none; background:none; color:#7a6555; padding:10px; margin-top:4px; font-weight:700; cursor:pointer; }
     .pet-preview { height:100px; display:flex; align-items:center; justify-content:center; }
@@ -2695,22 +2696,6 @@
       .menu-toggle { width:36px; height:36px; }
     }
 
-
-    /* Dark right drawer */
-    .main-menu {
-      top:0!important; right:0!important; bottom:0!important; width:min(82vw,330px)!important;
-      padding:86px 18px 24px!important; border-radius:0!important;
-      background:#2b160d!important; border-left:1px solid rgba(255,255,255,.08)!important;
-      box-shadow:-18px 0 50px rgba(35,18,9,.35)!important;
-      display:flex!important; flex-direction:column!important; gap:10px!important;
-    }
-    .main-menu-item {
-      width:100%; border:1px solid rgba(245,234,216,.14)!important;
-      border-radius:16px!important; background:rgba(245,234,216,.075)!important;
-      color:var(--cream)!important; padding:14px 16px!important; font-weight:700!important;
-    }
-    .main-menu-item:hover { background:rgba(245,234,216,.16)!important; transform:translateX(-2px); }
-    .main-menu-separator { display:none!important; }
 
     /* Friends floating button and drawer */
     .friends-fab {
@@ -2876,6 +2861,8 @@
   </style>
 </head>
 <body>
+  <!-- Iconos de línea de la interfaz: se usan con <use href="#i-nombre"/> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6.2v13.3L9 17.3l6 2.4 5.5-2.2V4.2L15 6.4 9 4Z"/><path d="M9 4v13.3M15 6.4v13.3" fill="none"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="3" fill="none"/><path d="M9 17h6" fill="none"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5c.3-3.6 2.8-5.6 6.2-5.6s5.9 2 6.2 5.6Z"/><path d="M15.5 4.9a3.3 3.3 0 0 1 0 6.3M17.6 14.3c2.2.7 3.5 2.5 3.7 5.2" fill="none"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12h-15l1-12Z"/><path d="M8.7 10.5V7.3a3.3 3.3 0 0 1 6.6 0v3.2" fill="none"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.6 4.6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19.4 7"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol><symbol id="i-locate" viewBox="0 0 24 24"><path d="M20.5 3.5 3.8 10.4l7 2.8 2.8 7 6.9-16.7Z"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.6a7 7 0 1 0-14 0C5 14.7 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.5 2.2c-.8.4-1.2.9-1.2 1.8M12 16.7v.1"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.3V4.5a1 1 0 0 1 1-1h6.8l9 9-7.8 7.8-9-9Z"/><circle cx="8" cy="8" r="1.3"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.8 5 2.8-1.5-7.5"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9ZM16.5 10.5h1.3a2.7 2.7 0 0 1 0 5.4h-1.6M8.5 3.5v2.2M12.5 3.5v2.2"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.3" r="3.6"/></symbol></defs></svg>
 <script>
 /* ══ D'CASA ANGEL'S BAKERY · puntos de venta de brownies ══ */
 (function(){
@@ -2993,11 +2980,7 @@
   <!-- TOP BAR -->
   <div class="topbar">
     <div class="topbar-left">
-      <button class="topbar-home" id="topbar-home" onclick="goHome()" aria-label="Ir al inicio"><img class="topbar-home-logo" src="assets/logo.webp" alt="" width="22" height="29" decoding="async"><span class="topbar-home-text">FIND MY COFFEE</span></button>
-    </div>
-    <div class="nav-tabs" id="regular-nav-tabs">
-      <button class="nav-tab active" onclick="openMapFromNav(this)">Mapa</button>
-      <button class="nav-tab" onclick="switchPage('passport', this)">Mi Perfil</button>
+      <button class="topbar-home" id="topbar-home" onclick="goHome()" aria-label="Ir al inicio"><img class="topbar-home-logo" src="assets/logo.webp" alt="" width="22" height="29" decoding="async"><span class="topbar-home-text">Find My Coffee</span></button>
     </div>
     <div class="nav-tabs" id="owner-nav-tabs" style="display:none;">
       <button class="nav-tab active" onclick="openOwnerTab('dashboard', this)">Dashboard</button>
@@ -3019,11 +3002,16 @@
 
 
   <div id="ui-shield" aria-hidden="true"></div>
-  <button class="friends-fab" id="friends-fab" onclick="openFriendsDrawer()" aria-label="Amigos">👥<span class="friends-count" id="friends-count">0</span></button>
+  <nav class="tabbar" id="regular-nav-tabs" aria-label="Principal">
+    <button class="nav-tab active" onclick="openMapFromNav(this)"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Mapa</button>
+    <button class="nav-tab" onclick="switchPage('passport', this)"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Mi perfil</button>
+    <button id="friends-fab" onclick="openFriendsDrawer()"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg>Amigos<span class="friends-count" id="friends-count">0</span></button>
+    <button id="tab-store" onclick="openStore()"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Tienda</button>
+  </nav>
 
   <div class="friends-drawer-backdrop" id="friends-drawer-backdrop" onclick="closeFriendsDrawer(event)">
     <aside class="friends-drawer">
-      <div class="friends-header"><div><h2>Amigos</h2><div class="sheet-address" style="margin:3px 0 0;">Explora sus perfiles y postales.</div></div><button class="sheet-close" onclick="closeFriendsDrawer()">✕</button></div>
+      <div class="friends-header"><div><h2>Amigos</h2><div class="sheet-address" style="margin:3px 0 0;">Explora sus perfiles y postales.</div></div><button class="sheet-close" onclick="closeFriendsDrawer()" aria-label="Cerrar">✕</button></div>
       <div id="friend-requests-section"></div>
       <div class="friends-grid" id="friends-grid"></div>
     </aside>
@@ -3042,23 +3030,31 @@
 
   <!-- MAIN MENU -->
   <div class="main-menu" id="main-menu">
-    <button class="main-menu-item" id="menu-item-admin-users" onclick="openAdminUsers()" style="display:none"><span>👥</span> Usuarios registrados</button>
-    <button class="main-menu-item" id="menu-item-tutorial" onclick="closeMainMenu(); openTutorial()"><span>❓</span> Tutorial</button>
-    <button class="main-menu-item" id="menu-item-settings" onclick="openSettings()"><span>⚙️</span> Configuraciones</button>
+    <button class="main-menu-item" id="menu-item-postcards" onclick="openPostcardAlbums()"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Mis postales <span class="menu-badge" id="postcards-menu-badge">0</span></button>
+    <button class="main-menu-item" id="menu-item-discounts" onclick="openDiscounts()"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg> Descuentos</button>
+    <button class="main-menu-item" id="menu-item-store" onclick="openStore()"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg> Tienda</button>
     <div class="main-menu-separator"></div>
-    <button class="main-menu-item" id="menu-item-discounts" onclick="openDiscounts()"><span>🏷️</span> Descuentos</button>
-    <div class="main-menu-separator"></div>
-    <button class="main-menu-item" id="menu-item-store" onclick="openStore()"><span>🛍️</span> Tienda</button>
-    <div class="main-menu-separator"></div>
-    <button class="main-menu-item" id="menu-item-postcards" onclick="openPostcardAlbums()"><span>📬</span> Mis postales <span class="menu-badge" id="postcards-menu-badge">0</span></button>
+    <button class="main-menu-item" id="menu-item-settings" onclick="openSettings()"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg> Configuraciones</button>
+    <button class="main-menu-item" id="menu-item-tutorial" onclick="closeMainMenu(); openTutorial()"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg> Tutorial</button>
+    <button class="main-menu-item" id="menu-item-admin-users" onclick="openAdminUsers()" style="display:none"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg> Usuarios registrados</button>
   </div>
 
   <!-- MAP PAGE -->
   <div class="page active map-page" id="page-map">
-    <div class="searchbar">
-      <input id="searchInput" type="text" placeholder="Buscar café…" autocomplete="off"/>
-      <button id="searchBtn">Buscar</button>
-      <div id="suggestions" class="suggestions"></div>
+    <div class="map-top">
+      <div class="searchbar">
+        <svg class="ic ic-search" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" enterkeyhint="search" placeholder="Buscar café o colonia" aria-label="Buscar café o colonia" autocomplete="off"/>
+        <button class="search-clear" id="search-clear" type="button" aria-label="Borrar búsqueda" hidden><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <button id="searchBtn">Buscar</button>
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+      <div class="map-filters" role="group" aria-label="Filtrar cafés del mapa">
+        <button type="button" data-filter="all" aria-pressed="true" onclick="setMapFilter('all')">Todos</button>
+        <button type="button" data-filter="open" aria-pressed="false" onclick="setMapFilter('open')">Abiertos ahora</button>
+        <button type="button" data-filter="todo" aria-pressed="false" onclick="setMapFilter('todo')">Por visitar</button>
+        <button type="button" data-filter="done" aria-pressed="false" onclick="setMapFilter('done')">Sellados</button>
+      </div>
     </div>
     <div id="map"></div>
     <section class="ad-spaces" aria-label="Publicidad">
@@ -3100,24 +3096,23 @@
       </div>
       <div class="owner-badge" id="owner-badge">Owner de Ágape Café</div>
       <div class="id-card-mrz" id="id-mrz" style="display:none">P&lt;HMO&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
-      <button class="passport-effects-btn" onclick="openStampAnimationModal()" aria-label="Elegir efectos del sello">✨ Efectos</button>
+      <button class="passport-effects-btn" onclick="openStampAnimationModal()" aria-label="Elegir efectos del sello">Efectos</button>
     </div>
 
     <div class="coffeepoints-card" id="coffeepoints-card"></div>
 
     <div class="passport-locked" id="passport-locked">
-      <div class="pl-title">Compra tu pasaporte</div>
+      <div class="pl-title">Tu pasaporte te espera</div>
       <div class="pl-sub">Consíguelo en cualquier café participante y regístralo aquí para empezar a sellar.</div>
       <div class="pl-book" aria-hidden="true"><div class="pl-book-inner"><b>PASAPORTE</b><small>DE CAFÉS</small><span class="pl-sun"></span><b>DESIERTO</b></div></div>
       <div class="pl-status" id="pl-status"></div>
-      <button class="pl-add" onclick="openPassportRegister()" aria-label="Ya compré mi pasaporte"><span>+</span></button>
-      <div class="pl-add-label">Ya compré un pasaporte</div>
+      <button class="pl-add" onclick="openPassportRegister()">Registrar mi pasaporte</button>
     </div>
 
     <div class="passport-cover">
       <div class="passport-folio-tag" id="passport-folio-tag"></div>
-      <h2>MI RUTA CAFETERA</h2>
-      <div class="subtitle">HERMOSILLO, SONORA</div>
+      <h2>Mi ruta cafetera</h2>
+      <div class="subtitle">Sonora</div>
       <div class="passport-stats">
         <div class="stat-box">
           <div class="stat-num" id="stat-visited">0</div>
@@ -3140,11 +3135,12 @@
       </div>
     </div>
     <button class="open-passport-btn" id="open-passport-btn" onclick="openCurrentPassportBook()"><span class="opb-mini" aria-hidden="true"></span><span><b>Abrir mi pasaporte</b><small>Hojéalo en 3D, página por página</small></span><span class="opb-arrow">›</span></button>
-    <button class="closed-passports-btn" id="closed-passports-btn" onclick="openClosedPassports()" style="display:none">📕 Pasaportes cerrados <span id="closed-passports-count"></span></button>
+    <button class="closed-passports-btn" id="closed-passports-btn" onclick="openClosedPassports()" style="display:none">Pasaportes cerrados <span id="closed-passports-count"></span></button>
     <div class="passport-actions">
       <button class="medals-btn" onclick="openMedalsModal()">
-        <span class="medals-btn-icon">🏅</span>
+        <svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg>
         <span>Medallas</span>
+        <svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg>
       </button>
     </div>
     <div class="stamps-section" style="margin-top:24px;">
@@ -3220,25 +3216,27 @@
       <div class="sheet-header">
         <h2 id="sheet-name">—</h2>
         <span class="sheet-passport-badge" id="sheet-passport-badge" title="Pasaporte del café"><img src="assets/iconos/pasaporte.webp" alt="" style="display:block;width:100%;height:100%;object-fit:contain" decoding="async"></span>
-        <button class="sheet-close" onclick="closeOverlay()">✕</button>
+        <button class="sheet-close" onclick="closeOverlay()" aria-label="Cerrar">✕</button>
       </div>
-      <div class="sheet-address" id="sheet-address">📍 —</div>
-      <a class="sheet-gmaps-link" id="sheet-gmaps-link" href="#" target="_blank" rel="noopener">🔎 Buscar en Google</a>
+      <div class="sheet-address" id="sheet-address">—</div>
+      <div class="sheet-meta" id="sheet-meta"><span class="sheet-stamped" id="sheet-stamped" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span></span></span></div>
       <div class="sheet-google" id="sheet-google"></div>
+      <div class="sheet-actions">
+        <a class="act main" id="sheet-gmaps-link" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg><span>Cómo llegar</span></a>
+        <a class="act" id="sheet-ig-link" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg><span>Instagram</span></a>
+        <button class="act" id="postcard-open-btn" onclick="openPostcardComposer()" aria-label="Mandar postal a un amigo"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Postal</span></button>
+        <button class="act" id="sheet-passport-link" onclick="currentCafe && openPassportAt(currentCafe.name)" aria-label="Ver en mi pasaporte"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Pasaporte</span></button>
+      </div>
       <div class="sheet-my-rating" id="sheet-my-rating"></div>
-      <button class="postcard-open-btn" id="postcard-open-btn" onclick="openPostcardComposer()" title="Mandar postal a un amigo"><img src="assets/iconos/postal.webp" alt="" width="34" height="27" decoding="async"> Mandar postal</button>
-      <a class="sheet-ig-link" id="sheet-ig-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-      <button class="sheet-passport-link" id="sheet-passport-link" onclick="currentCafe && openPassportAt(currentCafe.name)">📖 Ver en mi pasaporte</button>
       <div class="sheet-section-title">Especialidades</div>
       <div class="menu-tags" id="sheet-menu"></div>
-      <div class="sheet-section-title">Horarios</div>
-      <div id="sheet-hours"></div>
+      <details class="hours-box" id="hours-box"><summary>Horario<span id="hours-today"></span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary><div id="sheet-hours"></div></details>
       <div class="loyalty-wrap" id="loyalty-wrap">
         <div class="loyalty-mini-label">Beneficio exclusivo</div>
         <div id="loyalty-card-content"></div>
       </div>
       <div class="sheet-memory" id="sheet-memory"></div>
-      <button class="checkin-btn" id="checkin-btn" onclick="doCheckin()">Registrar Visita ☕</button>
+      <div class="sheet-cta"><button class="checkin-btn" id="checkin-btn" onclick="doCheckin()">Registrar visita</button></div>
     </div>
   </div>
 
@@ -3250,7 +3248,7 @@
           <h2>Solicitar sello</h2>
           <div class="sheet-address" id="request-cafe-name" style="margin:5px 0 0;">—</div>
         </div>
-        <button class="sheet-close" onclick="closeRequestModal()">✕</button>
+        <button class="sheet-close" onclick="closeRequestModal()" aria-label="Cerrar">✕</button>
       </div>
       <p style="color:var(--espresso);line-height:1.55;font-size:14px;">
         Se enviará una solicitud al owner de este café. Tu sello aparecerá cuando la acepte.
@@ -3263,7 +3261,7 @@
   <!-- POSTCARD COMPOSER -->
   <div class="overlay" id="postcard-overlay" onclick="closePostcardComposer(event)">
     <div class="cafe-sheet modal-sheet">
-      <div class="sheet-header"><div><h2>Mandar postal</h2><div class="sheet-address" style="margin:5px 0 0;">Califica y recomiéndale este café a un amigo.</div></div><button class="sheet-close" onclick="closePostcardComposer()">✕</button></div>
+      <div class="sheet-header"><div><h2>Mandar postal</h2><div class="sheet-address" style="margin:5px 0 0;">Califica y recomiéndale este café a un amigo.</div></div><button class="sheet-close" onclick="closePostcardComposer()" aria-label="Cerrar">✕</button></div>
       <div id="postcard-composer"></div>
     </div>
   </div>
@@ -3271,7 +3269,7 @@
   <!-- POSTCARD VIEWER -->
   <div class="overlay" id="postcard-view-overlay" onclick="closePostcardView(event)">
     <div class="cafe-sheet modal-sheet">
-      <div class="sheet-header"><h2>Postal</h2><button class="sheet-close" onclick="closePostcardView()">✕</button></div>
+      <div class="sheet-header"><h2>Postal</h2><button class="sheet-close" onclick="closePostcardView()" aria-label="Cerrar">✕</button></div>
       <div id="postcard-view-content"></div>
     </div>
   </div>
@@ -3280,7 +3278,7 @@
   <div class="overlay" id="albums-overlay" onclick="closePostcardAlbums(event)">
     <div class="cafe-sheet modal-sheet">
       <div class="albums-wrap">
-        <div class="sheet-header"><div><h2>Mis postales</h2><div class="sheet-address" style="margin:5px 0 0;">Recomendaciones que te mandaron tus amigos.</div></div><button class="sheet-close" onclick="closePostcardAlbums()">✕</button></div>
+        <div class="sheet-header"><div><h2>Mis postales</h2><div class="sheet-address" style="margin:5px 0 0;">Recomendaciones que te mandaron tus amigos.</div></div><button class="sheet-close" onclick="closePostcardAlbums()" aria-label="Cerrar">✕</button></div>
         <div id="albums-pending"></div>
         <div class="album-tabs" id="album-tabs"></div>
         <div class="album-grid" id="album-grid"></div>
@@ -3291,7 +3289,7 @@
   <!-- FOTO DE RECUERDO -->
   <div class="overlay" id="idea-overlay" onclick="closeIdeaComposer(event)">
     <div class="cafe-sheet modal-sheet">
-      <div class="sheet-header"><div><h2>💡 Idea para el pasaporte</h2><div class="sheet-address" style="margin:5px 0 0;">Beneficio por llenar tu pasaporte al 100%</div></div><button class="sheet-close" onclick="closeIdeaComposer()">✕</button></div>
+      <div class="sheet-header"><div><h2>💡 Idea para el pasaporte</h2><div class="sheet-address" style="margin:5px 0 0;">Beneficio por llenar tu pasaporte al 100%</div></div><button class="sheet-close" onclick="closeIdeaComposer()" aria-label="Cerrar">✕</button></div>
       <textarea id="idea-text" class="pr-input" rows="5" maxlength="600" placeholder="Un café que debería entrar, una medalla nueva, una promoción, un reto…"></textarea>
       <div class="pr-hint">Le llega directo a la cuenta fundadora de Find My Coffee.</div>
       <div class="pr-error" id="idea-error"></div>
@@ -3301,7 +3299,7 @@
 
   <div class="overlay" id="passport-register-overlay" onclick="closePassportRegister(event)">
     <div class="cafe-sheet modal-sheet passport-register">
-      <div class="sheet-header"><div><h2>Registrar mi pasaporte</h2><div class="sheet-address" style="margin:5px 0 0;">Para sellar necesitas registrar tu pasaporte · 3ra edición</div></div><button class="sheet-close" onclick="closePassportRegister()">✕</button></div>
+      <div class="sheet-header"><div><h2>Registrar mi pasaporte</h2><div class="sheet-address" style="margin:5px 0 0;">Para sellar necesitas registrar tu pasaporte · 3ra edición</div></div><button class="sheet-close" onclick="closePassportRegister()" aria-label="Cerrar">✕</button></div>
       <label class="pr-label" for="pr-cafe">¿En qué café lo compraste?</label>
       <select id="pr-cafe" class="pr-input"></select>
       <label class="pr-label" for="pr-folio">Folio de tu pasaporte</label>
@@ -3318,7 +3316,7 @@
 
   <div class="overlay" id="photo-prompt-overlay" onclick="closePhotoPrompt(event)">
     <div class="cafe-sheet modal-sheet photo-prompt">
-      <div class="sheet-header"><div><h2>Foto de recuerdo</h2><div class="sheet-address" id="photo-prompt-cafe" style="margin:5px 0 0;">—</div></div><button class="sheet-close" onclick="closePhotoPrompt()">✕</button></div>
+      <div class="sheet-header"><div><h2>Foto de recuerdo</h2><div class="sheet-address" id="photo-prompt-cafe" style="margin:5px 0 0;">—</div></div><button class="sheet-close" onclick="closePhotoPrompt()" aria-label="Cerrar">✕</button></div>
       <p class="photo-prompt-text">Guárdala en este café. Aparecerá en tu pasaporte cuando se cierre la temporada.</p>
       <p class="photo-prompt-prize">🏆 Para participar en el premio, muestra el sello en tu foto.</p>
       <div class="photo-prompt-actions">
@@ -3337,7 +3335,7 @@
   <!-- USUARIOS REGISTRADOS (solo fundador) -->
   <div class="overlay" id="admin-users-overlay" onclick="closeAdminUsers(event)">
     <div class="cafe-sheet modal-sheet">
-      <div class="sheet-header"><div><h2>Usuarios registrados</h2><div class="sheet-address" id="admin-users-count" style="margin:5px 0 0;">—</div></div><button class="sheet-close" onclick="closeAdminUsers()">✕</button></div>
+      <div class="sheet-header"><div><h2>Usuarios registrados</h2><div class="sheet-address" id="admin-users-count" style="margin:5px 0 0;">—</div></div><button class="sheet-close" onclick="closeAdminUsers()" aria-label="Cerrar">✕</button></div>
       <div class="admin-tabs">
         <button class="on" data-t="users" onclick="adminTab('users')">👥 Usuarios</button>
         <button data-t="notice" onclick="adminTab('notice')">📣 Aviso</button>
@@ -3404,7 +3402,7 @@
   <!-- PUNTO DE VENTA D'CASA -->
   <div class="overlay" id="dcasa-overlay" onclick="closeDcasa(event)">
     <div class="cafe-sheet modal-sheet dcasa-sheet">
-      <div class="sheet-header"><div><div class="dcasa-kicker">🍫 Punto de venta D’Casa</div><h2 id="dcasa-name">—</h2><div class="sheet-address" id="dcasa-address" style="margin:5px 0 0;"></div></div><button class="sheet-close" onclick="closeDcasa()">✕</button></div>
+      <div class="sheet-header"><div><div class="dcasa-kicker">🍫 Punto de venta D’Casa</div><h2 id="dcasa-name">—</h2><div class="sheet-address" id="dcasa-address" style="margin:5px 0 0;"></div></div><button class="sheet-close" onclick="closeDcasa()" aria-label="Cerrar">✕</button></div>
       <div id="dcasa-note" class="dcasa-note"></div>
       <a class="dcasa-btn dcasa-route" id="dcasa-route" href="#" target="_blank" rel="noopener">🧭 Cómo llegar</a>
       <a class="sheet-ig-link" href="https://www.instagram.com/dcasaangels/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>@dcasaangels</span></a>
@@ -3443,7 +3441,7 @@
   <!-- PASAPORTES CERRADOS -->
   <div class="overlay" id="closed-overlay" onclick="closeClosedPassports(event)">
     <div class="cafe-sheet modal-sheet">
-      <div class="sheet-header"><div><h2>Pasaportes cerrados</h2><div class="sheet-address" style="margin:5px 0 0;">Tus temporadas anteriores, sello por sello.</div></div><button class="sheet-close" onclick="closeClosedPassports()">✕</button></div>
+      <div class="sheet-header"><div><h2>Pasaportes cerrados</h2><div class="sheet-address" style="margin:5px 0 0;">Tus temporadas anteriores, sello por sello.</div></div><button class="sheet-close" onclick="closeClosedPassports()" aria-label="Cerrar">✕</button></div>
       <div class="closed-list" id="closed-list"></div>
     </div>
   </div>
@@ -3463,7 +3461,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <h2>Mis Medallas</h2>
-        <button class="sheet-close" onclick="closeMedalsModal()">✕</button>
+        <button class="sheet-close" onclick="closeMedalsModal()" aria-label="Cerrar">✕</button>
       </div>
       <div id="medals-list"></div>
     </div>
@@ -3478,7 +3476,7 @@
           <h2>Animación al sellar</h2>
           <div class="sheet-address" style="margin:5px 0 0;">Elige cómo quieres celebrar un nuevo sello en tu perfil.</div>
         </div>
-        <button class="sheet-close" onclick="closeStampAnimationModal()">✕</button>
+        <button class="sheet-close" onclick="closeStampAnimationModal()" aria-label="Cerrar">✕</button>
       </div>
       <div class="effects-tabs">
         <button class="effects-tab active" onclick="openEffectsTab('animations', this)">Animaciones</button>
@@ -3502,7 +3500,7 @@
           <h2>Elige tu personaje</h2>
           <div class="sheet-address" style="margin:5px 0 0;">Toca una opción para usarla en tu perfil.</div>
         </div>
-        <button class="sheet-close" onclick="closeAvatarModal()">✕</button>
+        <button class="sheet-close" onclick="closeAvatarModal()" aria-label="Cerrar">✕</button>
       </div>
       <div class="editor-tabs">
         <button class="editor-tab active" onclick="openEditorTab('character', this)">Personaje</button>
@@ -3539,7 +3537,7 @@
           <h2>Fondo del perfil</h2>
           <div class="sheet-address" style="margin:5px 0 0;">Elige el patrón de tu tarjeta de información.</div>
         </div>
-        <button class="sheet-close" onclick="closeBackgroundModal()">✕</button>
+        <button class="sheet-close" onclick="closeBackgroundModal()" aria-label="Cerrar">✕</button>
       </div>
       <div class="background-grid" id="background-grid"></div>
     </div>
@@ -3556,7 +3554,7 @@
           <h2>Solicitudes de sellos</h2>
           <div class="sheet-address" style="margin:5px 0 0;">Ágape Café</div>
         </div>
-        <button class="sheet-close" onclick="closeOwnerInbox()">✕</button>
+        <button class="sheet-close" onclick="closeOwnerInbox()" aria-label="Cerrar">✕</button>
       </div>
       <div id="owner-request-list"></div>
     </div>
@@ -3567,7 +3565,7 @@
   <div class="overlay" id="friend-search-overlay" onclick="closeFriendSearch(event)">
     <div class="cafe-sheet modal-sheet">
       <div class="sheet-handle"></div>
-      <div class="sheet-header"><div><h2>Buscar personas</h2><div class="sheet-address" style="margin:5px 0 0;">Busca por nombre o correo.</div></div><button class="sheet-close" onclick="closeFriendSearch()">✕</button></div>
+      <div class="sheet-header"><div><h2>Buscar personas</h2><div class="sheet-address" style="margin:5px 0 0;">Busca por nombre o correo.</div></div><button class="sheet-close" onclick="closeFriendSearch()" aria-label="Cerrar">✕</button></div>
       <div class="friend-search"><input id="friend-search-input" type="text" placeholder="Nombre o correo"><button onclick="searchPeople()">Buscar</button></div>
       <div class="friend-results" id="friend-search-results"></div>
     </div>
@@ -3577,14 +3575,14 @@
   <div class="overlay" id="friend-passport-overlay" onclick="closeFriendPassport(event)">
     <div class="cafe-sheet modal-sheet">
       <div class="sheet-handle"></div>
-      <div class="sheet-header"><h2>Perfil de amigo</h2><button class="sheet-close" onclick="closeFriendPassport()">✕</button></div>
+      <div class="sheet-header"><h2>Perfil de amigo</h2><button class="sheet-close" onclick="closeFriendPassport()" aria-label="Cerrar">✕</button></div>
       <div id="friend-passport-content"></div>
     </div>
   </div>
 
   <!-- FRIEND MEDALS -->
   <div class="overlay" id="friend-medals-overlay" onclick="closeFriendMedals(event)">
-    <div class="cafe-sheet modal-sheet"><div class="sheet-handle"></div><div class="sheet-header"><h2>Medallas</h2><button class="sheet-close" onclick="closeFriendMedals()">✕</button></div><div id="friend-medals-content"></div></div>
+    <div class="cafe-sheet modal-sheet"><div class="sheet-handle"></div><div class="sheet-header"><h2>Medallas</h2><button class="sheet-close" onclick="closeFriendMedals()" aria-label="Cerrar">✕</button></div><div id="friend-medals-content"></div></div>
   </div>
 
   <!-- SETTINGS -->
@@ -3593,7 +3591,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div><h2>Configuraciones</h2><div class="sheet-address" style="margin:5px 0 0;">Preferencias de la aplicación.</div></div>
-        <button class="sheet-close" onclick="closeSettings()">✕</button>
+        <button class="sheet-close" onclick="closeSettings()" aria-label="Cerrar">✕</button>
       </div>
       <div class="settings-card" id="settings-nearest-card">
         <div>
@@ -3615,8 +3613,15 @@
           <span class="settings-slider"></span>
         </label>
       </div>
-      <div class="settings-card" id="settings-news-card" style="margin-top:10px;display:block;">
-        <label class="news-toggle"><input type="checkbox" id="news-optin" onchange="toggleNewsletter(this.checked)"><span><b>Recibir novedades por correo</b><br><small>Te avisamos de temporadas nuevas, medallas y cafés. Puedes quitarlo cuando quieras.</small></span></label>
+      <div class="settings-card" id="settings-news-card" style="margin-top:10px;">
+        <div>
+          <div class="settings-title">Novedades por correo</div>
+          <div class="settings-desc">Te avisamos de temporadas nuevas, medallas y cafés. Puedes quitarlo cuando quieras.</div>
+        </div>
+        <label class="settings-switch">
+          <input type="checkbox" id="news-optin" aria-label="Recibir novedades por correo" onchange="toggleNewsletter(this.checked)">
+          <span class="settings-slider"></span>
+        </label>
       </div>
       <div class="settings-card" id="settings-theme-card" style="margin-top:10px;display:block;">
         <div class="settings-title">Tema</div>
@@ -3636,7 +3641,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div><h2>Nueva sucursal</h2><div class="sheet-address" style="margin:5px 0 0;">Pega el enlace de Google Maps o las coordenadas en formato lat,lng.</div></div>
-        <button class="sheet-close" onclick="closeBranchModal()">✕</button>
+        <button class="sheet-close" onclick="closeBranchModal()" aria-label="Cerrar">✕</button>
       </div>
       <input id="branch-edit-id" type="hidden" value="">
       <div class="profile-field"><label>Dirección o ubicación</label><input id="branch-location-input" type="text" placeholder="Ej. Blvd. Morelos 123, Hermosillo, Sonora"></div>
@@ -3652,7 +3657,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div><h2>Mis descuentos</h2><div class="sheet-address" style="margin:5px 0 0;">Beneficios ganados en tarjetas de lealtad.</div></div>
-        <button class="sheet-close" onclick="closeDiscounts()">✕</button>
+        <button class="sheet-close" onclick="closeDiscounts()" aria-label="Cerrar">✕</button>
       </div>
       <div id="discounts-list"></div>
     </div>
@@ -3664,8 +3669,18 @@
   <div class="overlay" id="store-overlay" onclick="closeStore(event)">
     <div class="cafe-sheet modal-sheet">
       <div class="sheet-handle"></div>
-      <div class="sheet-header"><div></div><button class="sheet-close" onclick="closeStore()" aria-label="Cerrar tienda" title="Cerrar tienda (Esc)">✕</button></div>
-      <div class="store-hero"><h2>La Tiendita de Find My Coffee</h2><p>Canjea tus CoffeePoints por cosméticos. Ganas 5 por cada postal que mandas.</p><div class="store-balance" id="store-balance">☕ 0 CoffeePoints</div></div>
+      <div class="store-head">
+        <div class="sheet-header"><h2>Tienda</h2><div class="store-balance" id="store-balance">0 puntos</div><button class="sheet-close" onclick="closeStore()" aria-label="Cerrar tienda" title="Cerrar tienda (Esc)">✕</button></div>
+        <div class="store-chips">
+          <button type="button" onclick="setStoreCategory('cosmetics')">Cosméticos</button>
+          <button type="button" onclick="setStoreCategory('backgrounds')">Fondos</button>
+          <button type="button" onclick="setStoreCategory('stamps')">Sellos</button>
+          <button type="button" onclick="setStoreCategory('animations')">Animaciones</button>
+          <button type="button" onclick="setStoreCategory('pets')">Mascotas</button>
+          <button type="button" onclick="setStoreCategory('postcards')">Postales</button>
+        </div>
+      </div>
+      <p class="store-intro">Canjea tus CoffeePoints por cosméticos. Ganas 5 por cada postal que mandas.</p>
       <div id="store-all-sections"></div>
       <div class="store-note">Los paquetes de postales y la suscripción todavía no están disponibles; se muestran como vista previa.</div>
     </div>
@@ -3686,7 +3701,7 @@
   <!-- ADVERTISING REQUEST -->
   <div class="overlay" id="advertise-overlay" onclick="closeAdvertiseModal(event)">
     <div class="cafe-sheet modal-sheet">
-      <div class="sheet-header"><div><h2>Anúnciate en Find My Coffee</h2><div class="sheet-address" style="margin:6px 0 0;">Cuéntanos qué quieres promocionar. Revisaremos tu solicitud y nos pondremos en contacto contigo.</div></div><button class="sheet-close" onclick="closeAdvertiseModal()">✕</button></div>
+      <div class="sheet-header"><div><h2>Anúnciate en Find My Coffee</h2><div class="sheet-address" style="margin:6px 0 0;">Cuéntanos qué quieres promocionar. Revisaremos tu solicitud y nos pondremos en contacto contigo.</div></div><button class="sheet-close" onclick="closeAdvertiseModal()" aria-label="Cerrar">✕</button></div>
       <form id="advertise-form" onsubmit="submitAdvertisingRequest(event)">
         <input id="ad-source-space" type="hidden" value="espacio_1"><input class="ad-honeypot" id="ad-website-trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="ad-form-grid">
@@ -3725,7 +3740,7 @@
   <!-- QUICK LOYALTY SURVEY -->
   <div class="survey-popup" id="survey-popup" onclick="closeCafeSurvey(event,'closed')">
     <div class="survey-popup-card">
-      <div class="survey-popup-head"><div><div class="reward-popup-kicker">Encuesta rápida</div><h2>¿Qué fue lo que más valoraste de tu experiencia en esta cafetería?</h2></div><button class="sheet-close" onclick="closeCafeSurvey(null,'closed')">✕</button></div>
+      <div class="survey-popup-head"><div><div class="reward-popup-kicker">Encuesta rápida</div><h2>¿Qué fue lo que más valoraste de tu experiencia en esta cafetería?</h2></div><button class="sheet-close" onclick="closeCafeSurvey(null,'closed')" aria-label="Cerrar">✕</button></div>
       <p>Elige una o varias opciones. Tu respuesta será anónima y no afecta tus recompensas.</p>
       <div class="survey-options" id="survey-options"></div>
       <textarea class="survey-other" id="survey-other-comment" maxlength="150" placeholder="Comentario opcional · máximo 150 caracteres"></textarea>
@@ -5672,7 +5687,7 @@
       const cat = STORE_CATEGORIES.find(c=>c.id===item.category);
       const anim = item.category==='animations' && FX_ANIMS[item.id];
       document.getElementById('item-preview-card').innerHTML = `
-        <span class="ip-tag">👀 Vista previa${cat?' · '+cat.name:''}</span>
+        <span class="ip-tag">Vista previa${cat?' · '+cat.name:''}</span>
         <div class="ip-stage">${itemPreviewStage(item)}</div>
         <div class="ip-title">${item.name}</div>
         <div class="ip-desc">${item.desc||''}</div>
@@ -5978,17 +5993,17 @@
       const root=document.getElementById('store-all-sections'); if(!root) return;
       root.innerHTML=STORE_CATEGORIES.map(category=>{
         const items=STORE_ITEMS.filter(i=>i.category===category.id);
-        return `<section class="store-section" id="store-section-${category.id}"><h3 class="store-section-title">${category.id==='cosmetics'?'🧢':category.id==='backgrounds'?'🌵':category.id==='stamps'?'☕':category.id==='animations'?'✨':'🐾'} ${category.name}</h3><div class="store-grid">${items.map(item=>{
+        return `<section class="store-section" id="store-section-${category.id}"><h3 class="store-section-title">${category.name}</h3><div class="store-grid">${items.map(item=>{
           const owned=ownsItem(item.id), equipped=isStoreItemEquipped(item.id);
           const pts=storePoints(item), short=!owned&&(coffeePoints<pts||!!item.unlock);
           const label=equipped?'Equipado':item.gift?'🎁 Regalo · Equipar':(!ownedStoreItems[item.id]&&crownUnlocksAll())?'👑 Equipar gratis':owned?'Equipar':item.unlock?`🔒 ${unlockText(item.id)}`:`<span class="store-price-pts">Canjear · ${pts} ☕</span>`;
           return `<div class="store-card" id="store-item-${item.id}"><div class="store-preview" onclick="previewLockedItem('${item.id}',true)">${storePreview(item)}</div><div class="store-title">${item.name}</div><div class="store-desc">${item.desc}</div><button class="store-buy ${equipped?'equipped':owned?'owned':short?'points-short':''}" onclick="buyOrEquipStoreItem('${item.id}')">${label}</button></div>`;
         }).join('')}</div></section>`;
       }).join('') + storePacksHtml();
-      const bal=document.getElementById('store-balance'); if(bal) bal.innerHTML=`☕ ${coffeePoints} CoffeePoints`;
+      const bal=document.getElementById('store-balance'); if(bal) bal.textContent=`${coffeePoints} puntos`;
     }
     function storePacksHtml() {
-      return `<section class="store-section" id="store-section-postcards"><h3 class="store-section-title">✉️ Postales y suscripción</h3>
+      return `<section class="store-section" id="store-section-postcards"><h3 class="store-section-title">Postales y suscripción</h3>
         <div class="pack-grid">
           <div class="pack-card">
             <span class="pack-tag">Paquete</span>
@@ -7173,28 +7188,25 @@
           : [];
         return base.concat(extras);
       }
+      window.getCafeLocations = getCafeLocations;   // la ficha la usa para mostrar la dirección de cada sucursal
       function renderMapCafeMarkers() {
         markersByName.clear();
         const seenKeys = new Set();
         visibleCafes().forEach(c => {
           getCafeLocations(c).forEach((location, idx) => {
             const key = normalize(c.name) + '__' + location.id;
-            const popupContent =
-              '<b>' + c.name + '</b>' + (c.isNew ? ' <span class="new-badge">Nuevo</span>' : '') + '<br><small>' + location.address + '</small><br><br>' +
-              '<a href="#" onclick="openCafeSheet(\'' + encodeURIComponent(c.name) + '\',{locationId:\'' + location.id + '\'});return false;" style="color:#7a3f25;font-weight:600;">Ver detalles →</a>';
             seenKeys.add(key);
             let entry = cafeMarkerEntries.find(item => item.key === key);
             if (entry) {
               entry.marker.setLatLng(location.coords);
               entry.marker.setIcon(stampOf(visited[c.name]) ? visitedIcon : cafeIcon);
-              entry.marker.setPopupContent(popupContent);
               entry.cafe = c;
               entry.location = location;
             } else {
-              const marker = L.marker(location.coords, { icon: stampOf(visited[c.name]) ? visitedIcon : cafeIcon })
-                .addTo(map)
-                .bindPopup(popupContent);
-              entry = { key, cafe:c, location, marker, cafeIcon, visitedIcon };
+              const marker = L.marker(location.coords, { icon: stampOf(visited[c.name]) ? visitedIcon : cafeIcon, title: c.name, alt: c.name })
+                .addTo(map);
+              const created = entry = { key, cafe:c, location, marker, cafeIcon, visitedIcon };
+              marker.on('click', () => openCafeSheet(encodeURIComponent(created.cafe.name), { locationId: created.location.id }));
               cafeMarkerEntries.push(entry);
             }
             if (idx === 0) markersByName.set(normalize(c.name), entry);
@@ -7232,7 +7244,7 @@
           cafe,
           location,
           searchLabel: `${cafe.name} · ${location.label}`,
-          displayLabel: `${cafe.name} — ${location.label}`,
+          displayLabel: getCafeLocations(cafe).length > 1 ? `${cafe.name} — ${location.label}` : cafe.name,
           address: location.address,
           key: `${normalize(cafe.name)}__${location.id}`
         })));
@@ -7248,7 +7260,7 @@
         list.slice(0,10).forEach(entry => {
           const d = document.createElement('div');
           d.className = 'suggestion';
-          d.innerHTML = `<strong>${entry.displayLabel}</strong><br><small>${entry.address}</small>${stampOf(visited[entry.cafe.name]) ? ' ✓' : ''}`;
+          d.innerHTML = `<div class="sg-row"><span><strong>${entry.displayLabel}</strong><small>${entry.address}</small></span>${stampOf(visited[entry.cafe.name]) ? '<svg class="ic" role="img" aria-label="Sellado"><use href="#i-check"/></svg>' : ''}</div>`;
           d.onclick = () => {
             input.value = entry.displayLabel;
             suggestions.style.display='none';
@@ -7261,8 +7273,10 @@
       function goToCafeLocation(entry) {
         const markerEntry = cafeMarkerEntries.find(item => item.cafe.name === entry.cafe.name && item.location?.id === entry.location.id);
         if (!markerEntry) return alert('No encontré esa ubicación.');
+        if (window.setMapFilter) window.setMapFilter('all', true);
+        document.getElementById('searchInput').blur();
         map.setView(entry.location.coords, 17);
-        markerEntry.marker.openPopup();
+        openCafeSheet(encodeURIComponent(entry.cafe.name), { locationId: entry.location.id });
       }
       function goToCafe(query) {
         const q = normalize(query);
@@ -7486,6 +7500,11 @@
     // ──────────────────────────────────────────────
     // CAFE DETAIL SHEET
     // ──────────────────────────────────────────────
+    function renderSheetStamped(name) {
+      const el = document.getElementById('sheet-stamped'), v = stampOf(visited[name]);
+      el.hidden = !v;
+      if (v) el.querySelector('span').textContent = ['Sellado', getVisitLabel(v)].filter(Boolean).join(' · ');
+    }
     window.openCafeSheet = function(encodedName, options = {}) {
       const name = decodeURIComponent(encodedName);
       const cafe = cafes.find(c => c.name === name);
@@ -7504,7 +7523,7 @@
       document.getElementById('sheet-name').textContent = cafe.name;
       if (cafe.isNew) document.getElementById('sheet-name').insertAdjacentHTML('beforeend', '<span class="new-badge">Nuevo</span>');
       document.getElementById('sheet-passport-badge')?.classList.toggle('show', isPassportCafe(cafe));
-      document.getElementById('sheet-address').textContent = '📍 ' + selectedLocation.address;
+      document.getElementById('sheet-address').textContent = selectedLocation.address;
 
       const writtenAddress=String(selectedLocation.address || '').trim();
       const completeGoogleAddress=/hermosillo|sonora|son\.?\b/i.test(writtenAddress)
@@ -7516,7 +7535,7 @@
       document.getElementById('sheet-menu').innerHTML =
         cafe.menu.map(m => `<span class="menu-tag">${m}</span>`).join('');
       renderMyRatingSheet(cafe);
-      const ig = document.getElementById('sheet-ig-link'); if (ig) { const h = window.cafeInstagram(cafe.name); ig.href = h ? 'https://www.instagram.com/' + h + '/' : 'https://www.google.com/search?q=' + encodeURIComponent(cafe.name + ' Hermosillo instagram'); ig.querySelector('span').textContent = h ? '@' + h : 'Buscar en Instagram'; }
+      const ig = document.getElementById('sheet-ig-link'); if (ig) { const h = window.cafeInstagram(cafe.name); ig.href = h ? 'https://www.instagram.com/' + h + '/' : 'https://www.google.com/search?q=' + encodeURIComponent(cafe.name + ' Hermosillo instagram'); ig.setAttribute('aria-label', h ? 'Instagram de ' + cafe.name + ', @' + h : 'Buscar ' + cafe.name + ' en Instagram'); }
       const pl = document.getElementById('sheet-passport-link'); if (pl) pl.hidden = !(window.hasPassport && window.hasPassport() && isPassportCafe(cafe));
 
       const dayNames = { lun:'Lun', mar:'Mar', mie:'Mié', jue:'Jue', vie:'Vie', sab:'Sáb', dom:'Dom' };
@@ -7528,12 +7547,14 @@
       const btn = document.getElementById('checkin-btn');
       const v = stampOf(visited[cafe.name]);
       if (v) {
-        btn.textContent = 'Quitar sello · ' + getVisitLabel(v);
+        btn.textContent = 'Quitar sello';
         btn.className = 'checkin-btn visited';
       } else {
-        btn.textContent = 'Registrar Visita ☕';
+        btn.textContent = 'Registrar visita';
         btn.className = 'checkin-btn unstamped';
       }
+      renderSheetStamped(cafe.name);
+      document.getElementById('hours-box').open = false;
       document.getElementById('overlay').classList.add('open');
       requestAnimationFrame(() => renderAgapeLoyaltyCard());
       window.lastSheetOptions = options;
@@ -7561,7 +7582,7 @@ window.doCheckin = async function() {
         if (visited[cafeName]) {
           delete visited[cafeName];
           await window.saveVisitedState();
-          if(button){button.textContent='Registrar Visita ☕';button.className='checkin-btn unstamped';}
+          if(button){button.textContent='Registrar visita';button.className='checkin-btn unstamped';}
           showToast('Sello eliminado');
         } else {
           const now=new Date();
@@ -7609,7 +7630,7 @@ window.doCheckin = async function() {
     function renderCoffeePointsCard() {
       const el = document.getElementById('coffeepoints-card'); if (!el) return;
       const left = postcardsLeftToday();
-      el.innerHTML = `<div class="cp-coin">☕</div><div class="cp-main"><div class="cp-value">${coffeePoints}</div><div class="cp-label">CoffeePoints</div><div class="cp-sub">+${POSTCARD_POINTS} por postal · ${left ? `Te queda ${left} postal hoy` : 'Ya mandaste tu postal de hoy'}</div></div><button class="cp-btn" onclick="openStore()">Canjear</button>`;
+      el.innerHTML = `<div class="cp-coin"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg></div><div class="cp-main"><div class="cp-value">${coffeePoints}</div><div class="cp-label">CoffeePoints</div><div class="cp-sub">+${POSTCARD_POINTS} por postal · ${left ? `Te queda ${left} postal hoy` : 'Ya mandaste tu postal de hoy'}</div></div><button class="cp-btn" onclick="openStore()">Canjear</button>`;
     }
     window.renderCoffeePointsCard = renderCoffeePointsCard;
     // ── Pasaporte físico: sin pasaporte registrado no hay sellos en el perfil ──
@@ -7729,7 +7750,7 @@ window.doCheckin = async function() {
         const v = stampOf(visited[c.name]);
         return `
           <div class="stamp-item ${v ? 'stamped' : ''}" onclick="openCafeSheet('${encodeURIComponent(c.name)}')">
-            ${isPassportCafe(c) && !passportModeEnabled ? '<span style="position:absolute;top:4px;right:5px;width:13px;height:16px;">'+PASSPORT_MINI+'</span>' : ''}<span class="stamp-emoji">${v ? stampImg(stampStyleOf(v), 40) : '○'}</span>
+            <span class="stamp-emoji">${v ? stampImg(stampStyleOf(v), 40) : '○'}</span>
             ${c.isNew ? '<span class="new-badge">Nuevo</span>' : ''}<div class="stamp-name">${c.name}</div>
             ${v ? `<div class="stamp-date">${getVisitLabel(v)}</div>` : ''}
             ${myRatingChip(c.name)}
@@ -7900,7 +7921,7 @@ window.doCheckin = async function() {
       const albums=postcardAlbumsList();
       if(activeAlbum!=='__all'&&activeAlbum!=='__none'&&activeAlbum!=='__sent'&&!albums.includes(activeAlbum)) activeAlbum='__all';
       pend.innerHTML=pendingPostcardsHtml();
-      const tabList=[['__all',`Todas (${accepted.length})`],...albums.map(a=>[a,`${a} (${accepted.filter(p=>p.album===a).length})`]),['__none','Sin álbum'],['__sent','👻 Enviadas']];
+      const tabList=[['__all',`Todas (${accepted.length})`],...albums.map(a=>[a,`${a} (${accepted.filter(p=>p.album===a).length})`]),['__none','Sin álbum'],['__sent','Enviadas']];
       tabs.innerHTML=tabList.map(([id,label])=>`<button class="editor-tab ${activeAlbum===id?'active':''}" onclick="setActiveAlbum('${String(id).replace(/'/g,"\\'")}')">${escHtml(label)}</button>`).join('');
       if(activeAlbum==='__sent'){ if(window.renderSentPostcards) window.renderSentPostcards(grid); return; }
       const shown=accepted.filter(p=>activeAlbum==='__all'||(activeAlbum==='__none'?!p.album:p.album===activeAlbum));
@@ -7938,11 +7959,10 @@ window.doCheckin = async function() {
       const reqRoot=document.getElementById('friend-requests-section');
       reqRoot.innerHTML=reqs.length?`<div class="sheet-section-title">Solicitudes</div>${reqs.map(r=>`<div class="friend-request-card"><strong>${r.profile?.displayName||'Usuario'}</strong><div class="request-meta">quiere ser tu amigo</div><div class="friend-request-actions"><button class="accept" onclick="respondFriendRequest('${r.id}',true,'${r.fromUid}')">Aceptar</button><button class="reject" onclick="respondFriendRequest('${r.id}',false,'${r.fromUid}')">Rechazar</button></div></div>`).join('')}`:'';
       reqRoot.innerHTML+=pendingPostcardsHtml();
-      const capacity=Math.max(4,Math.ceil(Math.max(friends.length,1)/2)*2);
+      const capacity=friends.length;
       let slots='';
       for(let i=0;i<capacity;i++){
         const f=friends[i];
-        if(!f){ slots+=`<div class="friend-slot"><span>Espacio para amigo</span></div>`; continue; }
         const visits=window.seasonVisits?window.seasonVisits(f):Math.max(0,Number(f.visitedCount)||0);
         const pct=Math.max(0,Math.min(100,Math.round((visits/cafes.length)*100)));
         const age=f.profile?.birthYear?Math.max(0,new Date().getFullYear()-Number(f.profile.birthYear)):'—';
@@ -7964,7 +7984,8 @@ window.doCheckin = async function() {
           </div>
         </div>`;
       }
-      slots+=`<div class="friend-slot add" onclick="openFriendSearch()">＋</div>`;
+      if(!capacity) slots=`<div class="friends-empty"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><b>El café sabe mejor acompañado</b>Agrega a tus amigos para ver sus sellos y mandarles postales.</div>`;
+      slots+=`<button type="button" class="friends-find" onclick="openFriendSearch()">Buscar amigos</button>`;
       document.getElementById('friends-grid').innerHTML=slots;
     }
     async function respondFriendRequest(id,accepted,fromUid){ try{await window.friendApi.respondRequest(id,accepted,fromUid);showToast(accepted?'Amistad aceptada ✓':'Solicitud rechazada');}catch(e){console.error(e);showToast('No se pudo procesar la solicitud');} }
@@ -8141,7 +8162,8 @@ function fmcMejoras(){
     const btn = document.getElementById('checkin-btn');
     if (!btn || !currentCafe || currentCafe.name !== name) return;
     const v = stampOf(visited[name]);
-    btn.textContent = v ? 'Quitar sello · ' + getVisitLabel(v) : 'Registrar Visita ☕';
+    btn.textContent = v ? 'Quitar sello' : 'Registrar visita';
+    renderSheetStamped(name);
     btn.className = 'checkin-btn ' + (v ? 'visited' : 'unstamped');
   }
   function afterVisitedChange(){
@@ -8268,7 +8290,7 @@ function fmcMejoras(){
     const sub = left
       ? `+${POSTCARD_POINTS} por postal · ${used} de ${DAILY_POSTCARDS} postales usadas hoy`
       : `${used} de ${DAILY_POSTCARDS} postales usadas · se renueva en ${renewIn()}`;
-    el.innerHTML = `<div class="cp-coin">☕</div><div class="cp-main"><div class="cp-value">${coffeePoints}</div>
+    el.innerHTML = `<div class="cp-coin"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg></div><div class="cp-main"><div class="cp-value">${coffeePoints}</div>
       <div class="cp-label">CoffeePoints</div><div class="cp-sub">${sub}</div></div>
       <button class="cp-btn" onclick="openStore()">Canjear</button>`;
   };
@@ -8495,6 +8517,7 @@ function fmcMejoras2(){
     }
     return { cls:'closed', text:'Cerrado' };
   }
+  window.cafeOpenStatus = openStatus;   // también lo usa el filtro "Abiertos ahora" del mapa
   const origOpenSheet = window.openCafeSheet;
   window.openCafeSheet = function(encodedName, options){
     origOpenSheet(encodedName, options);
@@ -8507,19 +8530,19 @@ function fmcMejoras2(){
       const city = /kino/i.test(addr) ? 'Bahía de Kino, Sonora' : /san carlos/i.test(addr) ? 'San Carlos, Sonora' : /pinitos/i.test(addr) ? '' : 'Hermosillo, Sonora';
       const q = [cafe.name, addr, /hermosillo|sonora/i.test(addr) ? '' : city].filter(Boolean).join(', ');
       gm.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-      gm.textContent = '📍 Ver en Google Maps';
     }
     document.getElementById('sheet-open-status')?.remove();
     const st = openStatus(cafe.hours);
     if (st) {
       const el = document.createElement('div');
       el.id = 'sheet-open-status'; el.className = 'open-status ' + st.cls; el.textContent = st.text;
-      document.getElementById('sheet-address').after(el);
+      document.getElementById('sheet-meta').prepend(el);
     }
     const todayLabel = { lun:'Lun', mar:'Mar', mie:'Mié', jue:'Jue', vie:'Vie', sab:'Sáb', dom:'Dom' }[DAY_KEYS[new Date().getDay()]];
     document.querySelectorAll('#sheet-hours .hours-row').forEach(row => {
       if (row.querySelector('.day')?.textContent === todayLabel) row.classList.add('today');
     });
+    document.getElementById('hours-today').textContent = 'Hoy ' + (cafe.hours[DAY_KEYS[new Date().getDay()]] || 'sin horario').toLowerCase();
   };
 
   // ─────────────────────────────────────────
@@ -8665,7 +8688,7 @@ function fmcMejoras2(){
   if (mapEl && !document.getElementById('locate-btn')) {
     const b = document.createElement('button');
     b.id = 'locate-btn'; b.className = 'locate-btn'; b.type = 'button';
-    b.title = 'Ir a mi ubicación'; b.setAttribute('aria-label', 'Ir a mi ubicación'); b.textContent = '📍';
+    b.title = 'Ir a mi ubicación'; b.setAttribute('aria-label', 'Ir a mi ubicación'); b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg>';
     let userDot = null;
     b.onclick = e => {
       e.stopPropagation();
@@ -8812,7 +8835,7 @@ else window.addEventListener('load', fmcMejoras2);
     theme = theme === 'p3' ? 'p3' : 'classic';
     document.documentElement.classList.toggle('theme-p3', theme === 'p3');
     try { localStorage.setItem('fmcTheme', theme); } catch (e) {}
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', theme === 'p3' ? '#140a05' : '#7a3f25');
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', theme === 'p3' ? '#140b06' : '#fdf8f0');
     document.querySelectorAll('.theme-option').forEach(b => b.classList.toggle('selected', b.dataset.theme === theme));
     if (save) {
       Promise.resolve(window.saveUserPrefs && window.saveUserPrefs({ appTheme: theme }))
@@ -8860,7 +8883,7 @@ else window.addEventListener('load', fmcMejoras2);
     const ph = v.photo || {};
     el.innerHTML = ph.id || ph.url
       ? `<div class="memory-photo"><img ${ph.id ? `data-photo-id="${esc(ph.id)}"` : `src="${esc(ph.url)}"`} alt="Foto de recuerdo en ${esc(cafe.name)}" onclick="openPhotoView(this.src,'${arg}')" decoding="async"><div><div class="memory-label">Tu recuerdo</div><button class="memory-change" onclick="openPhotoPrompt('${arg}')">Cambiar foto</button></div></div>`
-      : `<button class="memory-add" onclick="openPhotoPrompt('${arg}')">📷 Agregar foto de recuerdo</button>`;
+      : `<button class="memory-add" onclick="openPhotoPrompt('${arg}')"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Agregar foto de recuerdo</button>`;
     window.hydratePhotos(el);
   };
   // La foto y el encabezado del café se dibujan juntos: lo que se ve es lo que se comparte.
@@ -9529,7 +9552,7 @@ else window.addEventListener('load', fmcMejoras2);
 </script>
 <script>
 /* ══ TUTORIAL INTERACTIVO: recorre la app real señalando qué tocar.
-   Se muestra una vez a cada cuenta y se repite desde ☰ → Tutorial ══ */
+   Se muestra una vez a cada cuenta y se repite desde el menú → Tutorial ══ */
 (function(){
   const TUTORIAL_VERSION = '2026-12-tour';
   const $ = sel => document.querySelector(sel);
@@ -9559,19 +9582,19 @@ else window.addEventListener('load', fmcMejoras2);
   const TAP = t => `<span class="tour-tap">👆 ${t}</span>`;
   const STEPS = [
     { title:'¡Bienvenido a Find My Coffee! ☕', text:'Te enseño la app en un recorrido rápido. Te iré señalando <b>qué tocar</b> en cada pantalla.', before: goMap },
-    { target:'#map', title:'El mapa', text:'<b>Arrástralo</b> con el dedo para moverte y <b>pellizca</b> (o usa + y −) para acercar o alejar.', before: goMap },
+    { target:'#map', title:'El mapa', text:'<b>Arrástralo</b> con el dedo para moverte y <b>pellizca</b> para acercar o alejar.', before: goMap },
     { target:() => visiblePin(), title:'Pines de cafés', text:'📍 <b>Rojo</b>: café que aún no visitas.<br>✅ <b>Verde</b>: ya lo sellaste.', tap:'Toca un pin para ver ese café' },
     { target:() => visiblePin('.dcasa-pin'), title:'Puntos de venta D’Casa', text:'Los pines de 🍫 brownie son lugares donde venden los brownies de D’Casa. Al tocarlos ves sabores, cómo llegar y su WhatsApp.', skipIfMissing:true },
     { target:'#locate-btn', title:'Tu ubicación', text:'Centra el mapa donde estás para ver qué cafés tienes cerca.', tap:'Toca aquí', skipIfMissing:true },
-    { target:'.searchbar', title:'Buscar un café', text:'Escribe el nombre de un café y elígelo de la lista para ir directo a él.' },
+    { target:'.map-top', title:'Buscar un café', text:'Escribe el nombre de un café y elígelo de la lista. Con los filtros ves solo los <b>abiertos ahora</b> o los que te faltan.' },
     { target:'#nearest-cafe-banner.show', title:'El café más cercano', text:'Aquí te sugerimos el café que tienes <b>más cerca</b>.<br>Si no lo quieres, se desactiva en <b>☰ → Configuraciones</b>.', skipIfMissing:true },
-    { target:'#overlay .cafe-sheet', title:'La ficha del café', text:'Al tocar un café se abre su ficha: dirección, horario, si está abierto, menú y botón para buscarlo en Google.', before: openDemoCafe, pad:4 },
+    { target:'#overlay .cafe-sheet', title:'La ficha del café', text:'Al tocar un café se abre su ficha: dirección, horario, si está abierto, especialidades y cómo llegar.', before: openDemoCafe, pad:4 },
     { target:'#checkin-btn', title:'Llena tu pasaporte', text:() => 'Cuando estés en el café toca <b>Registrar visita</b> para ganar su sello. Después puedes guardar una <b>📷 foto de recuerdo</b>.' + ((window.hasPassport && !window.hasPassport()) ? '<br>Primero registra tu pasaporte desde <b>Mi Perfil</b>.' : ''), tap:'Toca aquí cuando estés en el café', before: async () => { if (!$('#overlay.open')) await openDemoCafe(); } },
     { target:'#postcard-open-btn', title:'Mandar una postal', text:'¿Te gustó? Recomiéndalo a un amigo con una postal: calificas sabor, ambiente y precio. Tienes <b>1 al día</b> y cada una te da <b>CoffeePoints</b>.', tap:'Toca aquí para mandar una postal', skipIfMissing:true },
     { target:'#friends-fab', title:'Amigos', text:'Busca a tus amigos por nombre o correo, mándales solicitud y mira sus perfiles y sellos.', tap:'Toca aquí', before: () => { closeOverlay && closeOverlay(); } },
     { target:() => profileTab(), title:'Mi Perfil', text:'Aquí está tu pasaporte con tus sellos, tus números y tu personaje.', tap:'Toca aquí', before: goMap },
     { target:'#coffeepoints-card', title:'Tus CoffeePoints', text:'Los ganas mandando postales y los canjeas en la tienda.', before: goProfile, skipIfMissing:true },
-    { target:() => (window.hasPassport && !window.hasPassport()) ? $('#passport-locked') : $('.passport-cover'), title:() => (window.hasPassport && !window.hasPassport()) ? 'Tu pasaporte' : 'Tus números', text:() => (window.hasPassport && !window.hasPassport()) ? 'Compra tu pasaporte en un café participante y regístralo con el <b>+</b> (folio y foto de la primera hoja). En cuanto se apruebe, empiezas a sellar.' : 'Cuántos cafés llevas, tu progreso y tu ruta cafetera.', before: goProfile },
+    { target:() => (window.hasPassport && !window.hasPassport()) ? $('#passport-locked') : $('.passport-cover'), title:() => (window.hasPassport && !window.hasPassport()) ? 'Tu pasaporte' : 'Tus números', text:() => (window.hasPassport && !window.hasPassport()) ? 'Compra tu pasaporte en un café participante y regístralo con el botón <b>Registrar mi pasaporte</b> (folio y foto de la primera hoja). En cuanto se apruebe, empiezas a sellar.' : 'Cuántos cafés llevas, tu progreso y tu ruta cafetera.', before: goProfile },
     { target:'#passport-character', title:'Tu personaje', text:'Cámbialo y ponle <b>cosméticos</b> y <b>mascota</b>. ¡Tienes <b>regalos gratis</b> para equipar!', tap:'Toca tu personaje', before: goProfile },
     { target:'.passport-effects-btn', title:'Efectos del sello', text:'Elige el estilo y la animación de tus sellos.', tap:'Toca aquí', before: goProfile, skipIfMissing:true },
     { target:'#closed-passports-btn', title:'Pasaportes cerrados', text:'Cada temporada guardamos tus sellos y fotos aquí, para hojearlos como un pasaporte de verdad.', before: goProfile, skipIfMissing:true, visibleOnly:true },
@@ -9650,6 +9673,338 @@ else window.addEventListener('load', fmcMejoras2);
     setTimeout(start, 1200);
     return true;
   };
+})();
+</script>
+
+<!-- ════════════════════════════════════════════════════════════
+     PULIDO VISUAL — capa final de estilo e interacción (dic 2026)
+     Barra de pestañas, mapa a pantalla completa, ficha del café,
+     hojas que se cierran deslizando y filtros del mapa.
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  /* Se escribe con html:root para ganarle a las reglas de cada tema sin usar !important. */
+  html:root { --hair:rgba(var(--esp-rgb),.14); --fill:rgba(var(--esp-rgb),.08); --page:#fbf5ec; --surface:#fffdf9; --bar:rgba(253,248,240,.86);
+    --muted:#7d6152; --tab-h:56px; --top-h:52px; --r:16px; --ease:cubic-bezier(.32,.72,0,1); --font-display:'Playfair Display',serif; --font-body:'DM Sans',sans-serif; }
+  html.theme-p3:root { --hair:rgba(255,214,170,.13); --fill:rgba(255,214,170,.09); --page:#140b06; --surface:#21140c; --bar:rgba(20,11,6,.84); --muted:#cdb196; }
+  html:root body { background:var(--page); -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
+  html:root :focus-visible { outline:2px solid var(--espresso); outline-offset:2px; }
+  .ic { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; display:block; }
+  /* iPhone hace zoom solo al tocar un campo con letra menor a 16px */
+  @media (pointer:coarse) { html:root input:not([type=checkbox]):not([type=radio]), html:root select, html:root textarea { font-size:16px; } }
+
+  /* ── Barra superior ── */
+  html:root .topbar { min-height:var(--top-h); padding:calc(6px + env(safe-area-inset-top)) 16px 6px; background:var(--bar); border-bottom:.5px solid var(--hair);
+    -webkit-backdrop-filter:saturate(1.6) blur(18px); backdrop-filter:saturate(1.6) blur(18px); }
+  html:root .topbar-home { color:var(--dark); font-size:17px; letter-spacing:.01em; font-weight:700; gap:9px; min-height:40px; }
+  html:root .topbar-home-text { display:inline; }
+  html:root .topbar-home-logo { height:28px; filter:none; }
+  html.theme-p3:root .topbar-home-logo { filter:drop-shadow(0 0 1px #f6e6d4) drop-shadow(0 0 1px #f6e6d4); }
+  html:root .menu-toggle { width:40px; height:40px; border:0; border-radius:50%; background:var(--fill); color:var(--dark); }
+  html:root .menu-toggle span { height:1.8px; width:17px; background:currentColor; }
+  html:root .user-btn { padding:0; border:0; background:none; color:var(--dark); }
+  html:root .account-character { width:40px; height:40px; border:0; }
+  html:root .account-character svg { width:44px; height:52px; }
+  html:root #owner-nav-tabs { gap:2px; padding:3px; border-radius:12px; background:var(--fill); }
+  html:root #owner-nav-tabs .nav-tab { border:0; border-radius:9px; padding:7px 11px; background:none; color:var(--muted); font-weight:600; }
+  html:root #owner-nav-tabs .nav-tab.active { background:var(--surface); color:var(--dark); box-shadow:0 1px 3px rgba(62,31,14,.14); }
+  @media (max-width:480px) { html:root .topbar:has(#owner-nav-tabs[style*="flex"]) .topbar-home-text { display:none; } }
+
+  /* ── Barra de pestañas ── */
+  .tabbar { position:fixed; left:0; right:0; bottom:0; z-index:1340; display:flex; justify-content:center; padding:0 max(8px,calc((100vw - 520px) / 2)) env(safe-area-inset-bottom);
+    background:var(--bar); border-top:.5px solid var(--hair); -webkit-backdrop-filter:saturate(1.6) blur(18px); backdrop-filter:saturate(1.6) blur(18px); }
+  html:root .tabbar > button { position:relative; flex:1; min-width:0; height:var(--tab-h); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0;
+    border:0; border-radius:0; background:none; color:var(--muted); font:600 11px 'DM Sans',sans-serif; cursor:pointer; transition:color .2s; }
+  .tabbar .ic { width:24px; height:24px; transition:transform .25s var(--ease); }
+  .tabbar > button:active .ic { transform:scale(.88); }
+  html:root .tabbar > button.active { color:var(--espresso); background:none; }
+  html:root .tabbar > button.active .ic { fill:rgba(var(--esp-rgb),.16); }
+  html:root .tabbar .friends-count { right:calc(50% - 24px); top:3px; min-width:18px; height:18px; border:2px solid var(--page); }
+  html:root .page { padding-bottom:calc(var(--tab-h) + 28px + env(safe-area-inset-bottom)); }
+  html:root .toast { bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom)) !important; border-radius:16px; }
+
+  /* ── Mapa ── */
+  html:root .map-page { position:relative; padding:0 0 calc(var(--tab-h) + 24px + env(safe-area-inset-bottom)); }
+  html:root #map { height:calc(100dvh - var(--top-h) - var(--tab-h) - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height:320px; border:0; border-radius:0; background:#efe8dc; }
+  html:root .leaflet-tile-pane { filter:saturate(.6) sepia(.12); }
+  html.theme-p3:root .leaflet-tile-pane { filter:invert(1) hue-rotate(180deg) saturate(.35) sepia(.35) brightness(.82) contrast(.9); }
+  html.theme-p3:root #map { background:#1b120c; }
+  html:root .leaflet-control-attribution { font-size:9px; background:rgba(255,253,249,.72); color:#7d6152; }
+  html:root .leaflet-control-attribution a { color:inherit; }
+  @media (pointer:coarse) { html:root .leaflet-control-zoom { display:none; } }
+  html:root .leaflet-top { top:112px; }
+  .map-top { position:absolute; z-index:900; top:12px; left:12px; right:12px; max-width:560px; margin:0 auto; }
+  html:root .map-top .searchbar { margin:0; }
+  html:root .searchbar input { height:48px; padding:0 44px; border:0; border-radius:15px; background:var(--surface); color:var(--dark); font-weight:500; box-shadow:0 1px 2px rgba(62,31,14,.1),0 6px 20px rgba(62,31,14,.13); -webkit-appearance:none; appearance:none; }
+  html:root .searchbar input:focus { outline:none; box-shadow:0 0 0 2px var(--espresso),0 6px 20px rgba(62,31,14,.13); }
+  html:root .searchbar input::placeholder { color:var(--muted); opacity:1; }
+  html:root .searchbar input::-webkit-search-cancel-button { display:none; }
+  .searchbar .ic-search { position:absolute; left:14px; top:13px; color:var(--muted); pointer-events:none; }
+  html:root .searchbar #searchBtn { display:none; }
+  html:root .searchbar .search-clear { position:absolute; right:2px; top:2px; width:44px; height:44px; padding:0; background:none; color:var(--muted); display:grid; place-items:center; }
+  html:root .searchbar .search-clear[hidden] { display:none; }
+  .search-clear .ic { width:18px; height:18px; }
+  html:root .suggestions { top:56px; left:0; right:0; max-height:min(52dvh,420px); overflow-y:auto; border:0; border-radius:15px; background:var(--surface); box-shadow:0 10px 34px rgba(62,31,14,.2); overscroll-behavior:contain; }
+  html:root .suggestion { padding:12px 16px; border-bottom:.5px solid var(--hair); color:var(--dark); line-height:1.35; }
+  .sg-row { display:flex; align-items:center; gap:12px; }
+  .sg-row > span { flex:1; min-width:0; }
+  .sg-row strong { display:block; font-weight:600; font-size:15px; }
+  .sg-row small { display:block; color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sg-row .ic { width:18px; height:18px; color:var(--green); stroke-width:2.4; }
+  .map-filters { display:flex; gap:6px; margin:10px -12px 0; padding:0 12px 6px; overflow-x:auto; scrollbar-width:none; }
+  .map-filters::-webkit-scrollbar { display:none; }
+  .map-filters button { flex:none; height:36px; padding:0 12px; border:0; border-radius:99px; background:var(--surface); color:var(--dark); font:600 13px 'DM Sans',sans-serif; box-shadow:0 1px 2px rgba(62,31,14,.1),0 3px 10px rgba(62,31,14,.1); cursor:pointer; transition:background .2s,color .2s; }
+  html:root .map-filters button[aria-pressed=true] { background:var(--espresso); color:var(--cream); }
+  html:root .locate-btn { right:14px; bottom:26px; width:46px; height:46px; display:grid; place-items:center; background:var(--surface); color:var(--espresso); box-shadow:0 1px 2px rgba(62,31,14,.12),0 6px 18px rgba(62,31,14,.16); }
+  html:root .ad-spaces { padding:12px 12px 0; margin:0 auto; max-width:900px; gap:12px; }
+  html:root .ad-space { border:0; border-radius:var(--r); box-shadow:none; }
+  html:root .ad-space:not(.ad-space-sponsored) { background:var(--surface) !important; box-shadow:inset 0 0 0 .5px var(--hair); min-height:0; }
+  html:root .ad-space h3 { font-size:19px; }
+  html:root .ad-space-kicker { color:var(--muted) !important; font-weight:600; font-size:12px; letter-spacing:0; text-transform:none; }
+  html:root .ad-space p { color:var(--muted) !important; opacity:1; }
+  html:root .ad-contact-email { background:none !important; padding:0; font-weight:600; color:var(--espresso) !important; }
+  html:root .ad-space button { background:var(--fill); color:var(--espresso); font-weight:700; font-size:14px; }
+
+  /* ── Hojas: un solo comportamiento en toda la app ── */
+  html:root .overlay { background:rgba(35,18,9,.38); transition:opacity .3s; }
+  html:root .cafe-sheet { background:var(--page); border-radius:24px 24px 0 0; padding:0 20px calc(24px + env(safe-area-inset-bottom)); transition:transform .42s var(--ease); }
+  html:root .cafe-sheet.dragging { transition:none; }
+  html:root .sheet-handle { position:sticky; top:0; z-index:7; width:36px; height:5px; margin:8px auto 0; border-radius:9px; background:rgba(var(--esp-rgb),.24); }
+  html:root .cafe-sheet > .sheet-header { position:sticky; top:0; z-index:6; margin:-13px -20px 0; padding:26px 20px 12px; background:var(--page); align-items:center; }
+  html:root .cafe-sheet > .sheet-header:first-child { margin-top:0; }
+  html:root .sheet-header h2 { font-size:24px; letter-spacing:-.01em; text-wrap:balance; }
+  html:root .sheet-close { position:relative; width:34px; height:34px; background:var(--fill); color:var(--muted); font-size:14px; font-weight:700; }
+  html:root .sheet-close::after { content:''; position:absolute; inset:-7px; }
+  html:root .sheet-section-title { margin:26px 0 10px; font-size:15px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--dark); opacity:1; }
+  html:root .sheet-address, html:root .settings-desc, html:root .store-desc { color:var(--muted); opacity:1; }
+  html:root .checkin-btn { min-height:52px; margin-top:0; padding:14px 16px; border-radius:15px; font-size:16px; letter-spacing:0; }
+  html:root .checkin-btn:active, html:root .store-buy:active, html:root .act:active, html:root .pl-add:active { transform:scale(.98); opacity:.85; }
+  html:root #pr-submit { background:var(--espresso); color:var(--cream); }
+  @media (max-width:600px) {
+    html:root #medals-overlay, html:root #owner-overlay, html:root #request-overlay, html:root #postcard-overlay, html:root #postcard-view-overlay, html:root #friend-passport-overlay, html:root #advertise-overlay { align-items:flex-end; padding:0; -webkit-backdrop-filter:none; backdrop-filter:none; }
+    html:root #medals-overlay .cafe-sheet, html:root #owner-overlay .cafe-sheet, html:root #request-overlay .cafe-sheet, html:root #postcard-overlay .cafe-sheet, html:root #postcard-view-overlay .cafe-sheet, html:root #friend-passport-overlay .cafe-sheet, html:root #advertise-overlay .cafe-sheet
+      { max-width:none; width:100%; border-radius:24px 24px 0 0; padding:0 20px calc(24px + env(safe-area-inset-bottom)); box-shadow:none; opacity:1; transform:translateY(100%); }
+    html:root #medals-overlay.open .cafe-sheet, html:root #owner-overlay.open .cafe-sheet, html:root #request-overlay.open .cafe-sheet, html:root #postcard-overlay.open .cafe-sheet, html:root #postcard-view-overlay.open .cafe-sheet, html:root #friend-passport-overlay.open .cafe-sheet, html:root #advertise-overlay.open .cafe-sheet { transform:none; }
+    html:root #friend-passport-overlay .sheet-handle { display:block; }
+  }
+  html:root .announce-sheet, html:root .admin-confirm { padding-top:26px; }
+
+  /* ── Ficha del café ── */
+  html:root #cafe-sheet { padding-bottom:0; }
+  html:root .sheet-passport-badge { width:24px; height:30px; margin:0 auto 0 -2px; transform:rotate(6deg); filter:none; }
+  html:root .sheet-header:has(.sheet-passport-badge) h2 { flex:0 1 auto; }
+  html:root #cafe-sheet .sheet-address { margin:0 0 10px; font-size:15px; line-height:1.4; }
+  .sheet-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; }
+  html:root .open-status { margin:0; padding:0; background:none; font-weight:700; font-size:14px; }
+  html:root .open-status.open { color:#2f7a48; } html:root .open-status.soon { color:#8a6400; } html:root .open-status.closed { color:#b0392c; }
+  html.theme-p3:root .open-status.open { color:#7fd49a; } html.theme-p3:root .open-status.soon { color:#ffc85a; } html.theme-p3:root .open-status.closed { color:#ff9a8c; }
+  .sheet-stamped { display:inline-flex; align-items:center; gap:6px; color:var(--green); font-weight:700; font-size:14px; }
+  .sheet-stamped[hidden] { display:none; } .sheet-stamped .ic { width:16px; height:16px; stroke-width:2.6; }
+  html:root .sheet-google { margin:10px 0 0; }
+  .sheet-actions { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; margin:18px 0 0; }
+  html:root .act { position:static; display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:6px; width:auto; min-height:66px; margin:0; padding:9px 4px; border:0; border-radius:15px;
+    background:var(--fill); color:var(--espresso); font:600 12px 'DM Sans',sans-serif; text-align:center; text-decoration:none; box-shadow:none; cursor:pointer; transition:transform .15s,opacity .15s; }
+  html:root .act[hidden], html:root .act[style*="none"] { display:none !important; }
+  html:root .act.main { background:var(--espresso); color:var(--cream); }
+  html:root .sheet-my-rating { margin:16px 0 0; padding:12px 14px; border-radius:15px; background:var(--surface); box-shadow:inset 0 0 0 .5px var(--hair); }
+  html:root .menu-tags { gap:6px; margin:0; }
+  html:root .menu-tag { padding:7px 12px; border:0; background:var(--fill); color:var(--dark); font-size:14px; }
+  .hours-box { margin-top:26px; border-radius:15px; background:var(--surface); box-shadow:inset 0 0 0 .5px var(--hair); }
+  .hours-box summary { display:flex; align-items:center; gap:10px; min-height:50px; padding:0 14px; cursor:pointer; list-style:none; font-size:15px; font-weight:700; color:var(--dark); }
+  .hours-box summary::-webkit-details-marker { display:none; }
+  .hours-box summary span { margin-left:auto; font-weight:500; color:var(--muted); }
+  .hours-box summary .ic { width:16px; height:16px; color:var(--muted); transition:transform .25s var(--ease); }
+  .hours-box[open] summary .ic { transform:rotate(180deg); }
+  .hours-box #sheet-hours { padding:0 14px 8px; }
+  html:root .hours-row { padding:9px 0; border:0; border-top:.5px solid var(--hair); font-size:14px; font-variant-numeric:tabular-nums; }
+  html:root .hours-row .hours-open { color:var(--dark); font-weight:500; }
+  html:root .hours-row.today { background:none; padding:9px 0; } html:root .hours-row.today span { color:var(--espresso); font-weight:700; opacity:1; }
+  html:root .md-btn, html:root .md-close { font-family:var(--font-body); }
+  html:root .sheet-memory { margin:14px 0 0; }
+  html:root .memory-add { display:flex; align-items:center; justify-content:center; gap:9px; min-height:50px; border:0; border-radius:15px; background:var(--fill); font-weight:600; }
+  .sheet-cta { position:sticky; bottom:0; z-index:5; margin:18px -20px 0; padding:12px 20px calc(16px + env(safe-area-inset-bottom)); background:var(--bar); border-top:.5px solid var(--hair); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+  .sheet-cta:has(.visited) { position:static; border:0; background:none; margin-top:6px; }
+  html:root .checkin-btn.visited { min-height:44px; padding:8px; background:none; color:var(--muted); font-size:14px; font-weight:600; }
+
+  /* ── Menú ── */
+  html:root .main-menu { position:fixed; top:calc(var(--top-h) + 6px + env(safe-area-inset-top)); right:12px; bottom:auto; width:252px; padding:6px; border:0; border-radius:18px; background:var(--surface);
+    box-shadow:0 0 0 .5px var(--hair),0 18px 50px rgba(35,18,9,.26); display:block; transform:scale(.86); transform-origin:calc(100% - 62px) 0; opacity:0; visibility:hidden; transition:transform .26s var(--ease),opacity .18s,visibility .26s; }
+  html:root .main-menu.open { transform:none; opacity:1; visibility:visible; }
+  html:root .main-menu-item { min-height:46px; padding:0 12px; gap:12px; border-radius:12px; font-weight:500; font-size:15px; color:var(--dark); }
+  html:root .main-menu-item:active { background:var(--fill); }
+  html:root .main-menu-item .ic { width:20px; height:20px; color:var(--espresso); }
+  html:root .main-menu .menu-badge { margin-left:auto; }
+  html:root .main-menu-separator { margin:5px 12px; height:.5px; background:var(--hair); }
+  html:root #ui-shield { background:rgba(35,18,9,.16); }
+  html:root .user-dropdown { top:calc(var(--top-h) + 6px + env(safe-area-inset-top)); right:12px; border:0; border-radius:18px; background:var(--surface); box-shadow:0 0 0 .5px var(--hair),0 18px 50px rgba(35,18,9,.26); }
+
+  /* ── Perfil ── */
+  html:root .passport-page { padding:16px 16px calc(var(--tab-h) + 32px + env(safe-area-inset-bottom)); }
+  html:root .passport-id-card { border:0; border-radius:20px; box-shadow:inset 0 0 0 .5px var(--hair),0 8px 26px rgba(62,31,14,.08); margin-bottom:12px; }
+  html:root .passport-bg-btn, html:root .passport-effects-btn { min-height:34px; border:0; box-shadow:0 1px 4px rgba(62,31,14,.12); font-weight:600; font-size:12px; }
+  html:root .coffeepoints-card, html:root .medals-btn, html:root .open-passport-btn, html:root .closed-passports-btn { width:100%; max-width:none; margin:0 0 12px; padding:14px 16px; border:0; border-radius:var(--r); background:var(--surface); color:var(--dark); box-shadow:inset 0 0 0 .5px var(--hair); }
+  html:root .cp-coin { width:40px; height:40px; background:var(--fill); color:var(--espresso); box-shadow:none; display:grid; place-items:center; }
+  html:root .cp-main { display:grid; grid-template-columns:auto 1fr; align-items:baseline; column-gap:6px; }
+  html:root .cp-value { font-size:22px; color:var(--dark); font-variant-numeric:tabular-nums; }
+  html:root .cp-label { margin:0; font-size:15px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--dark); }
+  html:root .cp-sub { grid-column:1/-1; margin-top:3px; color:var(--muted); font-size:13px; }
+  html:root .cp-btn { min-height:36px; padding:0 15px; border-radius:99px; background:var(--fill); color:var(--espresso); font-weight:700; font-size:14px; }
+  html:root .passport-locked { width:100%; max-width:none; margin:0 0 12px; padding:26px 20px 20px; border:0; border-radius:20px; background:var(--surface); box-shadow:inset 0 0 0 .5px var(--hair); }
+  html:root .pl-title { font:700 22px 'Playfair Display',serif; color:var(--dark); } html:root .pl-sub { color:var(--muted); font-size:15px; margin-bottom:22px; }
+  html:root .pl-book { width:96px; height:132px; opacity:1; box-shadow:inset 6px 0 0 rgba(0,0,0,.3),0 14px 26px rgba(62,31,14,.24); }
+  html:root .pl-book-inner b { font-size:12px; } html:root .pl-book-inner small { font-size:8px; } html:root .pl-sun { width:26px; height:26px; margin:7px 0; }
+  html:root .pl-add { width:100%; height:auto; min-height:52px; margin:26px 0 0; border-radius:15px; background:var(--espresso); color:var(--cream); box-shadow:none; font:700 16px 'DM Sans',sans-serif; }
+  html:root .passport-cover { padding:22px 20px 20px; margin-bottom:12px; border:0; }
+  html:root .passport-cover::before { display:none; }
+  html:root .passport-cover h2 { font-size:22px; letter-spacing:0; } html:root .passport-cover .subtitle { letter-spacing:0; font-size:14px; }
+  html:root .passport-stats { gap:0; margin-top:18px; } html:root .passport-cover .stat-box { background:none; border:0; border-radius:0; padding:2px 6px; }
+  html:root .passport-cover .stat-box + .stat-box { border-left:.5px solid rgba(245,234,216,.28); }
+  html:root .stat-num { font-variant-numeric:tabular-nums; } html:root .stat-label { font-size:13px; letter-spacing:0; }
+  html:root .progress-bar-bg { height:6px; } html:root .progress-label { display:none; }
+  html:root .medals-btn { justify-content:flex-start; gap:12px; min-height:58px; font-weight:600; }
+  html:root .medals-btn .chev, html:root .open-passport-btn .opb-arrow { margin-left:auto; width:16px; height:16px; color:var(--muted); font-size:22px; line-height:12px; }
+  html:root .open-passport-btn b { color:var(--dark); font-weight:600; } html:root .open-passport-btn small { color:var(--muted); font-size:13px; }
+  html:root .closed-passports-btn { text-align:left; font-weight:600; }
+  html:root .passport-actions { margin:0; gap:0; }
+  html:root .stamps-section h3 { font-size:22px; color:var(--dark); }
+  html:root .stamps-grid { grid-template-columns:repeat(auto-fill,minmax(98px,1fr)); gap:10px; }
+  html:root .stamp-item { display:flex; flex-direction:column; align-items:center; min-height:122px; padding:14px 6px 10px; border:0; border-radius:var(--r); background:var(--fill); }
+  html:root .stamp-item.stamped { background:var(--surface); border:0; box-shadow:inset 0 0 0 .5px var(--hair),0 4px 14px rgba(62,31,14,.08); }
+  html:root .stamp-item.stamped::after { display:none; }
+  html:root .stamp-emoji { height:54px; margin-bottom:8px; display:grid; place-items:center; font-size:0; }
+  html:root .stamp-item:not(.stamped) .stamp-emoji::before { content:''; width:42px; height:42px; border-radius:50%; border:1.5px dashed rgba(var(--esp-rgb),.38); }
+  html:root .stamp-emoji .stamp-img { width:54px; height:54px; }
+  html.theme-p3:root .stamp-emoji .stamp-img { background:#f7eddc; border-radius:50%; }
+  html:root .stamp-name { font-size:12px; line-height:1.25; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+  html:root .stamp-item.stamped .stamp-name { color:var(--dark); } html:root .stamp-date { font-size:11px; color:var(--muted); }
+  html:root .stamp-item.stamped .my-rating-chip { color:var(--espresso); background:var(--fill); }
+
+  /* ── Ajustes ── */
+  html:root .settings-card { border:0; border-radius:var(--r); background:var(--surface); box-shadow:inset 0 0 0 .5px var(--hair); }
+  html:root .settings-title { font-size:15px; font-weight:600; } html:root .settings-desc { font-size:13px; }
+  html:root .settings-slider::before { background:#fff; }
+  html:root .theme-option { min-height:50px; border-width:1.5px; background:transparent; font-size:14px; font-weight:600; } html:root .theme-option.selected { box-shadow:none; }
+  html:root .editor-tab, html:root .effects-tab { min-height:36px; border:0; background:var(--fill); font-size:13px; font-weight:600; }
+  html:root .editor-tab.active, html:root .effects-tab.active { background:var(--espresso); color:var(--cream); }
+
+  /* ── Tienda ── */
+  html:root #store-overlay, html.theme-p3:root #store-overlay { background:var(--page) !important; }
+  html:root #store-overlay .cafe-sheet, html:root #discounts-overlay .cafe-sheet, html:root #albums-overlay .cafe-sheet { padding:0 16px calc(40px + env(safe-area-inset-bottom)); border-radius:0; }
+  html:root #discounts-overlay .cafe-sheet, html:root #albums-overlay .cafe-sheet { padding-top:calc(14px + env(safe-area-inset-top)); }
+  html:root #store-overlay .sheet-handle, html:root #discounts-overlay .sheet-handle, html:root #albums-overlay .sheet-handle { display:none; }
+  html:root #store-overlay .store-head { position:sticky; top:0; z-index:20; margin:0 -16px 8px; padding:calc(14px + env(safe-area-inset-top)) 16px 10px; background:var(--page); border-bottom:.5px solid var(--hair); }
+  html:root #store-overlay .sheet-header { position:static; min-height:0; margin:0; padding:0; pointer-events:auto; align-items:center; }
+  html:root #store-overlay .sheet-close { width:34px; height:34px; border:0; background:var(--fill); color:var(--muted); box-shadow:none; font-size:14px; font-weight:700; }
+  html:root .store-balance { margin:0 0 0 auto; padding:7px 12px; background:var(--fill); color:var(--espresso); font-weight:700; font-variant-numeric:tabular-nums; }
+  .store-chips { display:flex; gap:8px; margin:12px -16px 0; padding:0 16px; overflow-x:auto; scrollbar-width:none; } .store-chips::-webkit-scrollbar { display:none; }
+  .store-chips button { flex:none; height:36px; padding:0 14px; border:0; border-radius:99px; background:var(--fill); color:var(--dark); font:600 13px 'DM Sans',sans-serif; cursor:pointer; }
+  .store-intro { margin:14px 0 4px; font-size:14px; line-height:1.45; color:var(--muted); }
+  html:root .store-section { margin:0 auto 26px; padding:14px 0 0; border:0; border-radius:0; background:none; box-shadow:none; scroll-margin-top:118px; }
+  html:root .store-section-title { font-size:20px !important; margin-bottom:10px; padding:0; color:var(--dark); } html:root .store-section-title::after { display:none; }
+  html:root .store-grid { grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px; }
+  html:root .store-card { display:flex; flex-direction:column; padding:10px; border:0; border-radius:18px; background:var(--surface); box-shadow:inset 0 0 0 .5px var(--hair); }
+  html:root .store-card .store-title { font-size:15px; font-weight:600; line-height:1.25; padding:0 2px; } html:root .store-card .store-desc { flex:1; min-height:0; font-size:12.5px; margin:4px 0 10px; padding:0 2px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  html:root .store-buy { min-height:38px; padding:6px 8px; border-radius:11px; font-weight:700; }
+  html:root .store-buy.owned, html:root .store-buy.points-short { background:var(--fill); color:var(--espresso); }
+
+  /* ── Amigos ── */
+  html:root .friends-drawer { background:var(--page); width:min(92vw,390px); transition:transform .42s var(--ease); }
+  html:root .friends-header h2 { font-size:24px; }
+  html:root .friend-slot.filled { min-height:0; padding:0; border:0; background:none; }
+  html:root .friend-mini-passport { border:0; box-shadow:inset 0 0 0 .5px var(--hair),0 6px 18px rgba(62,31,14,.08); }
+  .friends-empty { padding:44px 14px 28px; text-align:center; color:var(--muted); font-size:15px; line-height:1.45; }
+  .friends-empty .ic { width:44px; height:44px; margin:0 auto 14px; color:var(--espresso); stroke-width:1.3; } .friends-empty b { display:block; margin-bottom:4px; font:700 20px 'Playfair Display',serif; color:var(--dark); }
+  .friends-find { width:100%; min-height:50px; border:0; border-radius:15px; background:var(--espresso); color:var(--cream); font:700 15px 'DM Sans',sans-serif; cursor:pointer; }
+
+  @media (prefers-reduced-motion:reduce) { html:root *, html:root *::before, html:root *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+</style>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const icon = id => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+  // ── Buscador: botón para borrar ──
+  const input = $('searchInput'), clear = $('search-clear');
+  if (input && clear) {
+    const sync = () => { clear.hidden = !input.value; };
+    input.addEventListener('input', sync);
+    clear.addEventListener('click', () => { input.value = ''; input.dispatchEvent(new Event('input')); input.focus(); });
+    new MutationObserver(sync).observe($('suggestions'), { attributes:true, attributeFilter:['style'] });
+  }
+
+  // ── Filtros del mapa ──
+  let filter = 'all';
+  const passes = cafe => filter === 'all' ? true
+    : filter === 'todo' ? !stampOf(visited[cafe.name])
+    : filter === 'done' ? !!stampOf(visited[cafe.name])
+    : ['open','soon'].includes((window.cafeOpenStatus && window.cafeOpenStatus(cafe.hours) || {}).cls);
+  function applyFilter(){
+    if (!mapInstance) return 0;
+    let shown = 0;
+    cafeMarkerEntries.forEach(({ cafe, marker }) => {
+      const ok = passes(cafe); if (ok) shown++;
+      if (ok !== mapInstance.hasLayer(marker)) ok ? marker.addTo(mapInstance) : mapInstance.removeLayer(marker);
+    });
+    return shown;
+  }
+  window.setMapFilter = function(id, quiet){
+    filter = id;
+    document.querySelectorAll('.map-filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+    const n = applyFilter();
+    if (!quiet && !n) showToast(id === 'open' ? 'Ningún café está abierto a esta hora.' : id === 'done' ? 'Aún no has sellado ningún café.' : '¡Ya sellaste todos los cafés!');
+  };
+  // Al sellar, o cuando se vuelven a pintar los pines, el filtro se conserva.
+  const origRefresh = refreshMarkers;
+  refreshMarkers = function(){ origRefresh(); applyFilter(); };
+  const wrapRender = () => {
+    const orig = window.renderMapCafeMarkers; if (!orig || orig.filtered) return;
+    window.renderMapCafeMarkers = function(){ orig(); applyFilter(); };
+    window.renderMapCafeMarkers.filtered = true;
+  };
+  const origInit = window.initMap;
+  if (origInit) window.initMap = function(){ origInit.apply(this, arguments); wrapRender(); };
+  wrapRender();
+
+  // ── Hojas: siempre abren desde arriba y se cierran deslizando hacia abajo ──
+  const FULL = '#store-overlay, #discounts-overlay, #albums-overlay';
+  document.querySelectorAll('.overlay').forEach(overlay => {
+    const sheet = overlay.querySelector('.cafe-sheet'); if (!sheet) return;
+    let wasOpen = overlay.classList.contains('open');
+    new MutationObserver(() => {
+      const open = overlay.classList.contains('open');
+      if (open && !wasOpen) { sheet.scrollTop = 0; sheet.style.transform = ''; }
+      wasOpen = open;
+    }).observe(overlay, { attributes:true, attributeFilter:['class'] });
+
+    const close = sheet.querySelector('.sheet-close');
+    if (overlay.matches(FULL) || !close) return;
+    if (!sheet.querySelector('.sheet-handle')) { const h = document.createElement('div'); h.className = 'sheet-handle'; sheet.prepend(h); }
+
+    let y0 = 0, x0 = 0, t0 = 0, dy = 0, state = '';
+    const scrolled = el => { for (; el && el !== sheet.parentElement; el = el.parentElement) if (el.scrollTop > 0) return true; return false; };
+    sheet.addEventListener('touchstart', e => {
+      state = e.touches.length === 1 && !e.target.closest('input, textarea, select, canvas') && !scrolled(e.target) ? 'maybe' : '';
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); dy = 0;
+    }, { passive:true });
+    sheet.addEventListener('touchmove', e => {
+      if (!state) return;
+      dy = e.touches[0].clientY - y0;
+      if (state === 'maybe') {
+        const dx = Math.abs(e.touches[0].clientX - x0);
+        if (Math.abs(dy) < 6 && dx < 6) return;
+        if (dy <= 0 || dx > dy) { state = ''; return; }
+        state = 'drag'; sheet.classList.add('dragging');
+      }
+      if (e.cancelable) e.preventDefault();
+      sheet.style.transform = `translateY(${Math.max(0, dy)}px)`;
+    }, { passive:false });
+    const end = e => {
+      if (state !== 'drag') { state = ''; return; }
+      state = ''; sheet.classList.remove('dragging');
+      sheet.style.transform = '';
+      if (e.type === 'touchend' && (dy > 120 || (dy > 40 && dy / (Date.now() - t0) > .5))) close.click();
+    };
+    sheet.addEventListener('touchend', end); sheet.addEventListener('touchcancel', end);
+  });
 })();
 </script>
 </body>

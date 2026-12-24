@@ -231,9 +231,6 @@
     .passport-id-card.bg-navidad::before, .friend-passport-card.bg-navidad::before, .friend-mini-passport.bg-navidad::before { opacity:.16; background-size:72px 72px; background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2272%22 height=%2272%22 viewBox=%220 0 72 72%22%3E%3Cg stroke=%22%233e1f0e%22 stroke-width=%221.4%22%3E%3Cpath d=%22M18 8 L30 30 H24 L32 44 H4 L12 30 H6 Z%22 fill=%22%234f8a4a%22/%3E%3Crect x=%2215%22 y=%2244%22 width=%226%22 height=%226%22 fill=%22%238a5a3b%22/%3E%3Ccircle cx=%2218%22 cy=%228%22 r=%222.4%22 fill=%22%23f3c44a%22/%3E%3C/g%3E%3Cg stroke=%22%234f86a8%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M54 44 V60 M47 48 L61 56 M61 48 L47 56%22/%3E%3C/g%3E%3Ccircle cx=%2252%22 cy=%2216%22 r=%222.2%22 fill=%22%23c0392b%22/%3E%3C/svg%3E"); }
     .background-preview.navidad { background:linear-gradient(180deg,#f4fbfd,#e3f1f4); }
     .background-preview.navidad::after { opacity:1; background-size:72px 72px; background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2272%22 height=%2272%22 viewBox=%220 0 72 72%22%3E%3Cg stroke=%22%233e1f0e%22 stroke-width=%221.4%22%3E%3Cpath d=%22M18 8 L30 30 H24 L32 44 H4 L12 30 H6 Z%22 fill=%22%234f8a4a%22/%3E%3Crect x=%2215%22 y=%2244%22 width=%226%22 height=%226%22 fill=%22%238a5a3b%22/%3E%3Ccircle cx=%2218%22 cy=%228%22 r=%222.4%22 fill=%22%23f3c44a%22/%3E%3C/g%3E%3Cg stroke=%22%234f86a8%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M54 44 V60 M47 48 L61 56 M61 48 L47 56%22/%3E%3C/g%3E%3Ccircle cx=%2252%22 cy=%2216%22 r=%222.2%22 fill=%22%23c0392b%22/%3E%3C/svg%3E"); }
-    .stamp-svg { display:inline-block; }
-    .stamp-svg svg { width:100%; height:100%; display:block; }
-    .bk-stamp .stamp-svg { width:104px !important; height:104px !important; opacity:.92; }
     .fx-preview { position:relative; display:inline-flex; gap:2px; align-items:center; justify-content:center; width:52px; height:52px; }
     .fx-preview span { width:18px; height:18px; display:inline-block; animation:fxBob 1.6s ease-in-out infinite; animation-delay:calc(var(--i) * .2s); }
     .fx-preview svg { width:100%; height:100%; }
@@ -471,7 +468,7 @@
     .pp-logo-wide { font-family:'DM Sans',system-ui,sans-serif; font-weight:400; font-size:20px; letter-spacing:.32em; text-transform:uppercase; }
     .pp-stamp-box { width:78%; min-height:120px; border:1.5px dashed #cfc6b8; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:11px; color:#a99e90; letter-spacing:.08em; text-transform:uppercase; }
     .pp-stamp { display:flex; flex-direction:column; align-items:center; mix-blend-mode:multiply; }
-    .pp-stamp img, .pp-stamp .stamp-svg { width:92px !important; height:92px !important; opacity:.9; filter:contrast(1.1); }
+    .pp-stamp img { width:92px !important; height:92px !important; opacity:.9; filter:contrast(1.1); }
     .pp-stamp-date { font-family:monospace; font-size:11px; color:#a0332a; border:1.5px solid #a0332a; padding:1px 7px; border-radius:4px; margin-top:3px; text-transform:none; letter-spacing:0; }
     .pp-photo { position:absolute; right:14px; top:46%; padding:4px 4px 14px; }
     .pp-photo img { width:62px; height:62px; }
@@ -5111,7 +5108,7 @@
         }); } catch (e) { window.p3SeasonCheckedFor = null; throw e; }
         if (result && result.count > 0 && window.announceClosedPassport) window.announceClosedPassport(result);
         // Solo si no se archivó nada ahora: así nunca se vuelven a guardar sellos de la edición anterior.
-        if (!result && window.freezeStampStyles) { window.freezeStampStyles(); window.grantCafeRewards(); }
+        if (!result && window.freezeStampStyles) { window.freezeStampStyles(); window.replaceOldStamps(); window.grantCafeRewards(); }
       },
       // Fotos de recuerdo en Firestore (plan gratis): la imagen comprimida va en photos/<id>
       // y el sello guarda solo { id, takenAt }.
@@ -5303,16 +5300,7 @@
       { id:'bean_pin', category:'cosmetics', name:'Broche de Grano', desc:'Un broche de grano de café, regalo de bienvenida.', price:0, gift:true },
       { id:'agape_cap', category:'cosmetics', name:'Gorra Ágape', desc:'La gorra de Ágape Café, ahora de regalo para todos.', price:0, gift:true },
       { id:'desert_night', category:'backgrounds', name:'Noche Sonorense', desc:'Fondo nocturno inspirado en el desierto.', price:39 },
-      { id:'gold_star_stamp', category:'stamps', name:'Sello Estrella (clásico)', desc:'Cambia tus sellos visitados por una estrella dorada.', price:25, retired:true },
-      { id:'coffee_bean_stamp', category:'stamps', name:'Sello Grano de Café (clásico)', desc:'Un sello con forma de grano de café.', price:20, retired:true },
-      { id:'lightning_stamp', category:'stamps', name:'Sello Rayo (clásico)', desc:'Un sello eléctrico para tus visitas.', price:25, retired:true },
       // Más sellos, fondos y animaciones (dic 2026)
-      { id:'heart_stamp', category:'stamps', name:'Sello Corazón (clásico)', desc:'Un sello de corazón para tus cafés favoritos.', price:25, retired:true },
-      { id:'saguaro_stamp', category:'stamps', name:'Sello Saguaro (clásico)', desc:'Un saguaro sonorense en cada sello.', price:30, retired:true },
-      { id:'croissant_stamp', category:'stamps', name:'Sello Croissant (clásico)', desc:'Un croissant recién horneado.', price:25, retired:true },
-      { id:'moon_stamp', category:'stamps', name:'Sello Luna de desierto (clásico)', desc:'Una luna para los cafés de noche.', price:30, retired:true },
-      { id:'paw_stamp', category:'stamps', name:'Sello Huellita (clásico)', desc:'Una huellita, para los cafés pet friendly.', price:25, retired:true },
-      { id:'concha_stamp', category:'stamps', name:'Sello Concha (clásico)', desc:'Una concha, el pan dulce favorito.', price:25, retired:true },
       // Sellos dibujados a línea (dic 2026)
       { id:'abrazo_stamp', category:'stamps', name:'Sello Aletto', desc:'El sello de Aletto Café. Se regala al sellar ese café.', price:0, unlock:{ cafe:'Aletto Café' } },
       { id:'rol_stamp', category:'stamps', name:'Sello Rol de canela', desc:'Un rol con mucho glaseado. De regalo para todos.', price:0, gift:true },
@@ -5325,7 +5313,6 @@
       { id:'gorro_chef_stamp', category:'stamps', name:'Sello Gorro de chef', desc:'Un gorro de chef con corazón.', price:25 },
       { id:'batidor_stamp', category:'stamps', name:'Sello Batidor', desc:'Un batidor para la gente que hornea.', price:25 },
       { id:'rodillo_stamp', category:'stamps', name:'Sello Rodillo', desc:'Un rodillo listo para la masa.', price:25 },
-      { id:'snowflake_stamp', category:'stamps', name:'Sello Copo navideño (clásico)', desc:'Regalo de Navidad 2026 para todos.', price:0, gift:true, retired:true },
       { id:'atardecer', category:'backgrounds', name:'Atardecer Sonorense', desc:'Cielo naranja con saguaros, como las tardes de Hermosillo.', price:39 },
       { id:'kino_waves', category:'backgrounds', name:'Mar de Kino', desc:'Olas del mar de Bahía de Kino.', price:35 },
       { id:'papel_picado', category:'backgrounds', name:'Papel Picado', desc:'Banderitas de fiesta de colores.', price:35 },
@@ -5344,15 +5331,13 @@
       { id:'nova_dog', category:'pets', name:'NOVA', desc:'Perrito tipo husky, de estilo ilustrado y expresión amigable.', price:52 }
     ];
     const storePoints = item => Math.ceil(item.price / 5) * 5;
-const STAMP_SVGS = {
-      heart_stamp: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M95.2,50.0 L94.2,52.2 L91.8,54.1 L89.3,55.8 L88.1,57.6 L88.5,59.7 L90.2,62.2 L91.7,64.9 L91.8,67.3 L90.0,68.9 L87.0,69.8 L84.1,70.4 L82.3,71.6 L81.9,73.7 L82.5,76.6 L82.8,79.7 L82.0,82.0 L79.7,82.8 L76.6,82.5 L73.7,81.9 L71.6,82.3 L70.4,84.1 L69.8,87.0 L68.9,90.0 L67.3,91.8 L64.9,91.7 L62.2,90.2 L59.7,88.5 L57.6,88.1 L55.8,89.3 L54.1,91.8 L52.2,94.2 L50.0,95.2 L47.8,94.2 L45.9,91.8 L44.2,89.3 L42.4,88.1 L40.3,88.5 L37.8,90.2 L35.1,91.7 L32.7,91.8 L31.1,90.0 L30.2,87.0 L29.6,84.1 L28.4,82.3 L26.3,81.9 L23.4,82.5 L20.3,82.8 L18.0,82.0 L17.2,79.7 L17.5,76.6 L18.1,73.7 L17.7,71.6 L15.9,70.4 L13.0,69.8 L10.0,68.9 L8.2,67.3 L8.3,64.9 L9.8,62.2 L11.5,59.7 L11.9,57.6 L10.7,55.8 L8.2,54.1 L5.8,52.2 L4.8,50.0 L5.8,47.8 L8.2,45.9 L10.7,44.2 L11.9,42.4 L11.5,40.3 L9.8,37.8 L8.3,35.1 L8.2,32.7 L10.0,31.1 L13.0,30.2 L15.9,29.6 L17.7,28.4 L18.1,26.3 L17.5,23.4 L17.2,20.3 L18.0,18.0 L20.3,17.2 L23.4,17.5 L26.3,18.1 L28.4,17.7 L29.6,15.9 L30.2,13.0 L31.1,10.0 L32.7,8.2 L35.1,8.3 L37.8,9.8 L40.3,11.5 L42.4,11.9 L44.2,10.7 L45.9,8.2 L47.8,5.8 L50.0,4.8 L52.2,5.8 L54.1,8.2 L55.8,10.7 L57.6,11.9 L59.7,11.5 L62.2,9.8 L64.9,8.3 L67.3,8.2 L68.9,10.0 L69.8,13.0 L70.4,15.9 L71.6,17.7 L73.7,18.1 L76.6,17.5 L79.7,17.2 L82.0,18.0 L82.8,20.3 L82.5,23.4 L81.9,26.3 L82.3,28.4 L84.1,29.6 L87.0,30.2 L90.0,31.1 L91.8,32.7 L91.7,35.1 L90.2,37.8 L88.5,40.3 L88.1,42.4 L89.3,44.2 L91.8,45.9 L94.2,47.8 Z" fill="#f6d8cf" stroke="#3e1f0e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="none" stroke="#c45a4a" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M50 70 C30 56 27 44 33 37 C39 30 47 33 50 40 C53 33 61 30 67 37 C73 44 70 56 50 70 Z" fill="#d1473a" stroke="#3e1f0e" stroke-width="3" stroke-linejoin="round"/><path d="M38 41 Q40 37 44 37" fill="none" stroke="#f6d8cf" stroke-width="2.5" stroke-linecap="round"/></svg>`,
-      saguaro_stamp: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M95.2,50.0 L94.2,52.2 L91.8,54.1 L89.3,55.8 L88.1,57.6 L88.5,59.7 L90.2,62.2 L91.7,64.9 L91.8,67.3 L90.0,68.9 L87.0,69.8 L84.1,70.4 L82.3,71.6 L81.9,73.7 L82.5,76.6 L82.8,79.7 L82.0,82.0 L79.7,82.8 L76.6,82.5 L73.7,81.9 L71.6,82.3 L70.4,84.1 L69.8,87.0 L68.9,90.0 L67.3,91.8 L64.9,91.7 L62.2,90.2 L59.7,88.5 L57.6,88.1 L55.8,89.3 L54.1,91.8 L52.2,94.2 L50.0,95.2 L47.8,94.2 L45.9,91.8 L44.2,89.3 L42.4,88.1 L40.3,88.5 L37.8,90.2 L35.1,91.7 L32.7,91.8 L31.1,90.0 L30.2,87.0 L29.6,84.1 L28.4,82.3 L26.3,81.9 L23.4,82.5 L20.3,82.8 L18.0,82.0 L17.2,79.7 L17.5,76.6 L18.1,73.7 L17.7,71.6 L15.9,70.4 L13.0,69.8 L10.0,68.9 L8.2,67.3 L8.3,64.9 L9.8,62.2 L11.5,59.7 L11.9,57.6 L10.7,55.8 L8.2,54.1 L5.8,52.2 L4.8,50.0 L5.8,47.8 L8.2,45.9 L10.7,44.2 L11.9,42.4 L11.5,40.3 L9.8,37.8 L8.3,35.1 L8.2,32.7 L10.0,31.1 L13.0,30.2 L15.9,29.6 L17.7,28.4 L18.1,26.3 L17.5,23.4 L17.2,20.3 L18.0,18.0 L20.3,17.2 L23.4,17.5 L26.3,18.1 L28.4,17.7 L29.6,15.9 L30.2,13.0 L31.1,10.0 L32.7,8.2 L35.1,8.3 L37.8,9.8 L40.3,11.5 L42.4,11.9 L44.2,10.7 L45.9,8.2 L47.8,5.8 L50.0,4.8 L52.2,5.8 L54.1,8.2 L55.8,10.7 L57.6,11.9 L59.7,11.5 L62.2,9.8 L64.9,8.3 L67.3,8.2 L68.9,10.0 L69.8,13.0 L70.4,15.9 L71.6,17.7 L73.7,18.1 L76.6,17.5 L79.7,17.2 L82.0,18.0 L82.8,20.3 L82.5,23.4 L81.9,26.3 L82.3,28.4 L84.1,29.6 L87.0,30.2 L90.0,31.1 L91.8,32.7 L91.7,35.1 L90.2,37.8 L88.5,40.3 L88.1,42.4 L89.3,44.2 L91.8,45.9 L94.2,47.8 Z" fill="#f3e2c0" stroke="#3e1f0e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="none" stroke="#6f9a4e" stroke-width="2.5" stroke-dasharray="4 4"/><g stroke="#3e1f0e" stroke-width="3" stroke-linejoin="round" fill="#6f9a4e"><rect x="44" y="26" width="12" height="44" rx="6"/><path d="M44 50 H36 Q31 50 31 45 V38 Q31 34 35 34 Q39 34 39 38 V43 H44"/><path d="M56 44 H62 V36 Q62 32 66 32 Q70 32 70 36 V42 Q70 49 63 49 H56"/></g><path d="M30 71 H70" stroke="#3e1f0e" stroke-width="3" stroke-linecap="round"/></svg>`,
-      croissant_stamp: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M95.2,50.0 L94.2,52.2 L91.8,54.1 L89.3,55.8 L88.1,57.6 L88.5,59.7 L90.2,62.2 L91.7,64.9 L91.8,67.3 L90.0,68.9 L87.0,69.8 L84.1,70.4 L82.3,71.6 L81.9,73.7 L82.5,76.6 L82.8,79.7 L82.0,82.0 L79.7,82.8 L76.6,82.5 L73.7,81.9 L71.6,82.3 L70.4,84.1 L69.8,87.0 L68.9,90.0 L67.3,91.8 L64.9,91.7 L62.2,90.2 L59.7,88.5 L57.6,88.1 L55.8,89.3 L54.1,91.8 L52.2,94.2 L50.0,95.2 L47.8,94.2 L45.9,91.8 L44.2,89.3 L42.4,88.1 L40.3,88.5 L37.8,90.2 L35.1,91.7 L32.7,91.8 L31.1,90.0 L30.2,87.0 L29.6,84.1 L28.4,82.3 L26.3,81.9 L23.4,82.5 L20.3,82.8 L18.0,82.0 L17.2,79.7 L17.5,76.6 L18.1,73.7 L17.7,71.6 L15.9,70.4 L13.0,69.8 L10.0,68.9 L8.2,67.3 L8.3,64.9 L9.8,62.2 L11.5,59.7 L11.9,57.6 L10.7,55.8 L8.2,54.1 L5.8,52.2 L4.8,50.0 L5.8,47.8 L8.2,45.9 L10.7,44.2 L11.9,42.4 L11.5,40.3 L9.8,37.8 L8.3,35.1 L8.2,32.7 L10.0,31.1 L13.0,30.2 L15.9,29.6 L17.7,28.4 L18.1,26.3 L17.5,23.4 L17.2,20.3 L18.0,18.0 L20.3,17.2 L23.4,17.5 L26.3,18.1 L28.4,17.7 L29.6,15.9 L30.2,13.0 L31.1,10.0 L32.7,8.2 L35.1,8.3 L37.8,9.8 L40.3,11.5 L42.4,11.9 L44.2,10.7 L45.9,8.2 L47.8,5.8 L50.0,4.8 L52.2,5.8 L54.1,8.2 L55.8,10.7 L57.6,11.9 L59.7,11.5 L62.2,9.8 L64.9,8.3 L67.3,8.2 L68.9,10.0 L69.8,13.0 L70.4,15.9 L71.6,17.7 L73.7,18.1 L76.6,17.5 L79.7,17.2 L82.0,18.0 L82.8,20.3 L82.5,23.4 L81.9,26.3 L82.3,28.4 L84.1,29.6 L87.0,30.2 L90.0,31.1 L91.8,32.7 L91.7,35.1 L90.2,37.8 L88.5,40.3 L88.1,42.4 L89.3,44.2 L91.8,45.9 L94.2,47.8 Z" fill="#f7e6c4" stroke="#3e1f0e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="none" stroke="#c98a3a" stroke-width="2.5" stroke-dasharray="4 4"/><g stroke="#3e1f0e" stroke-width="3" stroke-linejoin="round"><path d="M24 58 Q30 36 50 34 Q70 36 76 58 Q66 52 60 58 Q55 50 50 58 Q45 50 40 58 Q34 52 24 58 Z" fill="#e0a052"/><path d="M40 57 Q42 45 44 40 M50 57 V37 M60 57 Q58 45 56 40" fill="none" stroke-width="2.2"/></g></svg>`,
-      moon_stamp: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M95.2,50.0 L94.2,52.2 L91.8,54.1 L89.3,55.8 L88.1,57.6 L88.5,59.7 L90.2,62.2 L91.7,64.9 L91.8,67.3 L90.0,68.9 L87.0,69.8 L84.1,70.4 L82.3,71.6 L81.9,73.7 L82.5,76.6 L82.8,79.7 L82.0,82.0 L79.7,82.8 L76.6,82.5 L73.7,81.9 L71.6,82.3 L70.4,84.1 L69.8,87.0 L68.9,90.0 L67.3,91.8 L64.9,91.7 L62.2,90.2 L59.7,88.5 L57.6,88.1 L55.8,89.3 L54.1,91.8 L52.2,94.2 L50.0,95.2 L47.8,94.2 L45.9,91.8 L44.2,89.3 L42.4,88.1 L40.3,88.5 L37.8,90.2 L35.1,91.7 L32.7,91.8 L31.1,90.0 L30.2,87.0 L29.6,84.1 L28.4,82.3 L26.3,81.9 L23.4,82.5 L20.3,82.8 L18.0,82.0 L17.2,79.7 L17.5,76.6 L18.1,73.7 L17.7,71.6 L15.9,70.4 L13.0,69.8 L10.0,68.9 L8.2,67.3 L8.3,64.9 L9.8,62.2 L11.5,59.7 L11.9,57.6 L10.7,55.8 L8.2,54.1 L5.8,52.2 L4.8,50.0 L5.8,47.8 L8.2,45.9 L10.7,44.2 L11.9,42.4 L11.5,40.3 L9.8,37.8 L8.3,35.1 L8.2,32.7 L10.0,31.1 L13.0,30.2 L15.9,29.6 L17.7,28.4 L18.1,26.3 L17.5,23.4 L17.2,20.3 L18.0,18.0 L20.3,17.2 L23.4,17.5 L26.3,18.1 L28.4,17.7 L29.6,15.9 L30.2,13.0 L31.1,10.0 L32.7,8.2 L35.1,8.3 L37.8,9.8 L40.3,11.5 L42.4,11.9 L44.2,10.7 L45.9,8.2 L47.8,5.8 L50.0,4.8 L52.2,5.8 L54.1,8.2 L55.8,10.7 L57.6,11.9 L59.7,11.5 L62.2,9.8 L64.9,8.3 L67.3,8.2 L68.9,10.0 L69.8,13.0 L70.4,15.9 L71.6,17.7 L73.7,18.1 L76.6,17.5 L79.7,17.2 L82.0,18.0 L82.8,20.3 L82.5,23.4 L81.9,26.3 L82.3,28.4 L84.1,29.6 L87.0,30.2 L90.0,31.1 L91.8,32.7 L91.7,35.1 L90.2,37.8 L88.5,40.3 L88.1,42.4 L89.3,44.2 L91.8,45.9 L94.2,47.8 Z" fill="#d9d6ee" stroke="#3e1f0e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="none" stroke="#5a5a8a" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M58 28 A22 22 0 1 0 64 66 A17 17 0 1 1 58 28 Z" fill="#f3d27a" stroke="#3e1f0e" stroke-width="3" stroke-linejoin="round"/><circle cx="66" cy="38" r="2.4" fill="#3e1f0e"/><circle cx="72" cy="52" r="1.8" fill="#3e1f0e"/></svg>`,
-      paw_stamp: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M95.2,50.0 L94.2,52.2 L91.8,54.1 L89.3,55.8 L88.1,57.6 L88.5,59.7 L90.2,62.2 L91.7,64.9 L91.8,67.3 L90.0,68.9 L87.0,69.8 L84.1,70.4 L82.3,71.6 L81.9,73.7 L82.5,76.6 L82.8,79.7 L82.0,82.0 L79.7,82.8 L76.6,82.5 L73.7,81.9 L71.6,82.3 L70.4,84.1 L69.8,87.0 L68.9,90.0 L67.3,91.8 L64.9,91.7 L62.2,90.2 L59.7,88.5 L57.6,88.1 L55.8,89.3 L54.1,91.8 L52.2,94.2 L50.0,95.2 L47.8,94.2 L45.9,91.8 L44.2,89.3 L42.4,88.1 L40.3,88.5 L37.8,90.2 L35.1,91.7 L32.7,91.8 L31.1,90.0 L30.2,87.0 L29.6,84.1 L28.4,82.3 L26.3,81.9 L23.4,82.5 L20.3,82.8 L18.0,82.0 L17.2,79.7 L17.5,76.6 L18.1,73.7 L17.7,71.6 L15.9,70.4 L13.0,69.8 L10.0,68.9 L8.2,67.3 L8.3,64.9 L9.8,62.2 L11.5,59.7 L11.9,57.6 L10.7,55.8 L8.2,54.1 L5.8,52.2 L4.8,50.0 L5.8,47.8 L8.2,45.9 L10.7,44.2 L11.9,42.4 L11.5,40.3 L9.8,37.8 L8.3,35.1 L8.2,32.7 L10.0,31.1 L13.0,30.2 L15.9,29.6 L17.7,28.4 L18.1,26.3 L17.5,23.4 L17.2,20.3 L18.0,18.0 L20.3,17.2 L23.4,17.5 L26.3,18.1 L28.4,17.7 L29.6,15.9 L30.2,13.0 L31.1,10.0 L32.7,8.2 L35.1,8.3 L37.8,9.8 L40.3,11.5 L42.4,11.9 L44.2,10.7 L45.9,8.2 L47.8,5.8 L50.0,4.8 L52.2,5.8 L54.1,8.2 L55.8,10.7 L57.6,11.9 L59.7,11.5 L62.2,9.8 L64.9,8.3 L67.3,8.2 L68.9,10.0 L69.8,13.0 L70.4,15.9 L71.6,17.7 L73.7,18.1 L76.6,17.5 L79.7,17.2 L82.0,18.0 L82.8,20.3 L82.5,23.4 L81.9,26.3 L82.3,28.4 L84.1,29.6 L87.0,30.2 L90.0,31.1 L91.8,32.7 L91.7,35.1 L90.2,37.8 L88.5,40.3 L88.1,42.4 L89.3,44.2 L91.8,45.9 L94.2,47.8 Z" fill="#efe0cf" stroke="#3e1f0e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="none" stroke="#8a5a3b" stroke-width="2.5" stroke-dasharray="4 4"/><g fill="#8a5a3b" stroke="#3e1f0e" stroke-width="2.6"><ellipse cx="50" cy="58" rx="13" ry="11"/><ellipse cx="34" cy="44" rx="5.5" ry="7"/><ellipse cx="44" cy="35" rx="5.5" ry="7"/><ellipse cx="56" cy="35" rx="5.5" ry="7"/><ellipse cx="66" cy="44" rx="5.5" ry="7"/></g></svg>`,
-      concha_stamp: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M95.2,50.0 L94.2,52.2 L91.8,54.1 L89.3,55.8 L88.1,57.6 L88.5,59.7 L90.2,62.2 L91.7,64.9 L91.8,67.3 L90.0,68.9 L87.0,69.8 L84.1,70.4 L82.3,71.6 L81.9,73.7 L82.5,76.6 L82.8,79.7 L82.0,82.0 L79.7,82.8 L76.6,82.5 L73.7,81.9 L71.6,82.3 L70.4,84.1 L69.8,87.0 L68.9,90.0 L67.3,91.8 L64.9,91.7 L62.2,90.2 L59.7,88.5 L57.6,88.1 L55.8,89.3 L54.1,91.8 L52.2,94.2 L50.0,95.2 L47.8,94.2 L45.9,91.8 L44.2,89.3 L42.4,88.1 L40.3,88.5 L37.8,90.2 L35.1,91.7 L32.7,91.8 L31.1,90.0 L30.2,87.0 L29.6,84.1 L28.4,82.3 L26.3,81.9 L23.4,82.5 L20.3,82.8 L18.0,82.0 L17.2,79.7 L17.5,76.6 L18.1,73.7 L17.7,71.6 L15.9,70.4 L13.0,69.8 L10.0,68.9 L8.2,67.3 L8.3,64.9 L9.8,62.2 L11.5,59.7 L11.9,57.6 L10.7,55.8 L8.2,54.1 L5.8,52.2 L4.8,50.0 L5.8,47.8 L8.2,45.9 L10.7,44.2 L11.9,42.4 L11.5,40.3 L9.8,37.8 L8.3,35.1 L8.2,32.7 L10.0,31.1 L13.0,30.2 L15.9,29.6 L17.7,28.4 L18.1,26.3 L17.5,23.4 L17.2,20.3 L18.0,18.0 L20.3,17.2 L23.4,17.5 L26.3,18.1 L28.4,17.7 L29.6,15.9 L30.2,13.0 L31.1,10.0 L32.7,8.2 L35.1,8.3 L37.8,9.8 L40.3,11.5 L42.4,11.9 L44.2,10.7 L45.9,8.2 L47.8,5.8 L50.0,4.8 L52.2,5.8 L54.1,8.2 L55.8,10.7 L57.6,11.9 L59.7,11.5 L62.2,9.8 L64.9,8.3 L67.3,8.2 L68.9,10.0 L69.8,13.0 L70.4,15.9 L71.6,17.7 L73.7,18.1 L76.6,17.5 L79.7,17.2 L82.0,18.0 L82.8,20.3 L82.5,23.4 L81.9,26.3 L82.3,28.4 L84.1,29.6 L87.0,30.2 L90.0,31.1 L91.8,32.7 L91.7,35.1 L90.2,37.8 L88.5,40.3 L88.1,42.4 L89.3,44.2 L91.8,45.9 L94.2,47.8 Z" fill="#f8e3d0" stroke="#3e1f0e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="none" stroke="#d98a6a" stroke-width="2.5" stroke-dasharray="4 4"/><g stroke="#3e1f0e" stroke-width="3" stroke-linejoin="round"><path d="M26 58 Q26 30 50 30 Q74 30 74 58 Z" fill="#f0b49a"/><path d="M50 32 V56 M38 34 Q36 46 37 56 M62 34 Q64 46 63 56 M30 44 Q50 40 70 44" fill="none" stroke-width="2"/><rect x="24" y="56" width="52" height="10" rx="4" fill="#e2a24f"/></g></svg>`,
-      snowflake_stamp: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M95.2,50.0 L94.2,52.2 L91.8,54.1 L89.3,55.8 L88.1,57.6 L88.5,59.7 L90.2,62.2 L91.7,64.9 L91.8,67.3 L90.0,68.9 L87.0,69.8 L84.1,70.4 L82.3,71.6 L81.9,73.7 L82.5,76.6 L82.8,79.7 L82.0,82.0 L79.7,82.8 L76.6,82.5 L73.7,81.9 L71.6,82.3 L70.4,84.1 L69.8,87.0 L68.9,90.0 L67.3,91.8 L64.9,91.7 L62.2,90.2 L59.7,88.5 L57.6,88.1 L55.8,89.3 L54.1,91.8 L52.2,94.2 L50.0,95.2 L47.8,94.2 L45.9,91.8 L44.2,89.3 L42.4,88.1 L40.3,88.5 L37.8,90.2 L35.1,91.7 L32.7,91.8 L31.1,90.0 L30.2,87.0 L29.6,84.1 L28.4,82.3 L26.3,81.9 L23.4,82.5 L20.3,82.8 L18.0,82.0 L17.2,79.7 L17.5,76.6 L18.1,73.7 L17.7,71.6 L15.9,70.4 L13.0,69.8 L10.0,68.9 L8.2,67.3 L8.3,64.9 L9.8,62.2 L11.5,59.7 L11.9,57.6 L10.7,55.8 L8.2,54.1 L5.8,52.2 L4.8,50.0 L5.8,47.8 L8.2,45.9 L10.7,44.2 L11.9,42.4 L11.5,40.3 L9.8,37.8 L8.3,35.1 L8.2,32.7 L10.0,31.1 L13.0,30.2 L15.9,29.6 L17.7,28.4 L18.1,26.3 L17.5,23.4 L17.2,20.3 L18.0,18.0 L20.3,17.2 L23.4,17.5 L26.3,18.1 L28.4,17.7 L29.6,15.9 L30.2,13.0 L31.1,10.0 L32.7,8.2 L35.1,8.3 L37.8,9.8 L40.3,11.5 L42.4,11.9 L44.2,10.7 L45.9,8.2 L47.8,5.8 L50.0,4.8 L52.2,5.8 L54.1,8.2 L55.8,10.7 L57.6,11.9 L59.7,11.5 L62.2,9.8 L64.9,8.3 L67.3,8.2 L68.9,10.0 L69.8,13.0 L70.4,15.9 L71.6,17.7 L73.7,18.1 L76.6,17.5 L79.7,17.2 L82.0,18.0 L82.8,20.3 L82.5,23.4 L81.9,26.3 L82.3,28.4 L84.1,29.6 L87.0,30.2 L90.0,31.1 L91.8,32.7 L91.7,35.1 L90.2,37.8 L88.5,40.3 L88.1,42.4 L89.3,44.2 L91.8,45.9 L94.2,47.8 Z" fill="#dcecf2" stroke="#3e1f0e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="none" stroke="#4f86a8" stroke-width="2.5" stroke-dasharray="4 4"/><g stroke="#3e1f0e" stroke-width="3.2" stroke-linecap="round"><path d="M50 26 V74 M29 38 L71 62 M71 38 L29 62"/><path d="M44 30 L50 36 L56 30 M44 70 L50 64 L56 70 M28 45 L36 44 L33 37 M72 55 L64 56 L67 63 M72 45 L64 44 L67 37 M28 55 L36 56 L33 63" fill="none" stroke-width="2.4"/></g><circle cx="50" cy="50" r="5" fill="#fff" stroke="#3e1f0e" stroke-width="2.4"/></svg>`,
+    // Sellos que ya no existen y el nuevo que ocupa su lugar en los cafés ya sellados.
+    const STAMP_REPLACED = {
+      gold_star_stamp:'estrella_linea_stamp', coffee_bean_stamp:'grano_linea_stamp', lightning_stamp:'rayo_linea_stamp', snowflake_stamp:'copo_linea_stamp',
+      moon_stamp:'estrella_linea_stamp', saguaro_stamp:'grano_linea_stamp', croissant_stamp:'rol_stamp', concha_stamp:'rol_stamp',
+      heart_stamp:'chef_taza_stamp', paw_stamp:'chef_taza_stamp'
     };
+    const currentStamp = id => STAMP_REPLACED[id] || id;
     const FX_ANIMS = {
       confetti: { mode:'burst', parts:[`<svg viewBox="0 0 10 16"><rect width="10" height="16" rx="2" fill="#7a3f25"/></svg>`, `<svg viewBox="0 0 10 16"><rect width="10" height="16" rx="2" fill="#f3d9a4"/></svg>`, `<svg viewBox="0 0 10 16"><rect width="10" height="16" rx="2" fill="#e0a052"/></svg>`, `<svg viewBox="0 0 10 16"><rect width="10" height="16" rx="2" fill="#d9826a"/></svg>`] },
       hearts_up: { mode:'rise', parts:[`<svg viewBox="0 0 40 36"><path d="M20 34 C4 22 1 12 6 6 C11 0 18 3 20 9 C22 3 29 0 34 6 C39 12 36 22 20 34 Z" fill="#d1473a" stroke="#3e1f0e" stroke-width="2.5"/></svg>`, `<svg viewBox="0 0 40 36"><path d="M20 34 C4 22 1 12 6 6 C11 0 18 3 20 9 C22 3 29 0 34 6 C39 12 36 22 20 34 Z" fill="#e57aa8" stroke="#3e1f0e" stroke-width="2.5"/></svg>`] },
@@ -5361,8 +5346,6 @@ const STAMP_SVGS = {
       brownie_rain: { mode:'rain', parts:[`<svg viewBox="0 0 40 34"><rect x="2" y="2" width="36" height="30" rx="5" fill="#5a2d17" stroke="#3e1f0e" stroke-width="2.6"/><path d="M2 10 Q10 6 18 10 T38 9" fill="none" stroke="#f3d9a4" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="22" r="2.2" fill="#f3d9a4"/><circle cx="26" cy="20" r="2.2" fill="#f3d9a4"/></svg>`] },
       snowfall: { mode:'rain', parts:[`<svg viewBox="0 0 40 40"><g stroke="#4f86a8" stroke-width="3" stroke-linecap="round"><path d="M20 3 V37 M5 11 L35 29 M35 11 L5 29"/></g><circle cx="20" cy="20" r="4" fill="#fff" stroke="#3e1f0e" stroke-width="2"/></svg>`] },
     };
-    // Retirado: ya no se ofrece. Solo lo sigue viendo quien ya lo canjeó o lo trae puesto; los cafés sellados con él no cambian.
-    const isOffered = item => !item.retired || !!ownedStoreItems[item.id] || selectedStampStyle === item.id;
     const isGiftItem = id => STORE_ITEMS.some(i => i.id === id && i.gift);
     // Con la corona de fundador puesta, todo lo de la tienda se puede usar gratis (no se compra ni se guarda como propio).
     const crownUnlocksAll = () => window.currentUserEmail === FOUNDER_EMAIL && selectedFounderCrown;
@@ -5524,6 +5507,29 @@ const STAMP_SVGS = {
       visited[name] = { ...base, stampCleared: false, timestamp: now.toISOString(), label: now.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'}), style: cafeStampOf(name) || selectedStampStyle || 'coffee' };
     }
     // Cada café conserva el sello con el que se selló. Los que se sellaron antes de guardar ese dato se fijan con el sello actual.
+    // Cambia los sellos borrados por su reemplazo (la fecha y la foto no se tocan) y deja Aletto con el suyo.
+    // Quien canjeó uno borrado recibe el reemplazo; si el reemplazo es gratis o ya lo tenía, se le regresan sus CoffeePoints.
+    function replaceOldStamps() {
+      let stamps = false, store = false;
+      Object.entries(visited || {}).forEach(([name, v]) => {
+        if (!v || typeof v !== 'object' || !isStamped(v)) return;
+        const style = cafeStampOf(name) || currentStamp(v.style);
+        if (style && style !== v.style) { visited[name] = { ...v, style }; stamps = true; }
+      });
+      if (STAMP_REPLACED[selectedStampStyle]) { selectedStampStyle = currentStamp(selectedStampStyle); store = true; }
+      Object.keys(STAMP_REPLACED).forEach(old => {
+        const had = ownedStoreItems[old]; if (!had || had.replaced) return;
+        const next = STAMP_REPLACED[old], paid = Number(had.points) || 0;
+        if (isGiftItem(next) || ownedStoreItems[next]) coffeePoints += paid;
+        else ownedStoreItems[next] = { purchasedAt: had.purchasedAt || new Date().toISOString(), points: paid };
+        ownedStoreItems[old] = { ...had, replaced: true };   // se marca en vez de borrarse: así nunca se compensa dos veces
+        store = true;
+      });
+      if (stamps) Promise.resolve(window.saveVisitedState && window.saveVisitedState()).catch(e => console.warn('Sellos sin cambiar', e));
+      if (store) Promise.resolve(window.saveStoreCustomization && window.saveStoreCustomization()).catch(e => console.warn('Canjes sin cambiar', e));
+      if (stamps || store) { renderPassport(); renderCoffeePointsCard(); }
+    }
+    window.replaceOldStamps = replaceOldStamps;
     function freezeStampStyles() {
       let changed = repairDottedPhotos();
       Object.entries(visited || {}).forEach(([name, v]) => {
@@ -5606,24 +5612,22 @@ const STAMP_SVGS = {
     }
 
     function stampImg(id, size) {
-      if (STAMP_SVGS[id]) return `<span class="stamp-img stamp-svg" style="width:${size}px;height:${size}px">${STAMP_SVGS[id]}</span>`;
+      id = currentStamp(id);
       const file = STORE_ITEMS.some(i => i.id === id && i.category === 'stamps') ? id : 'coffee';   // assets/sellos/<id>.webp
       return `<img class="stamp-img" src="assets/sellos/${file}.webp" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
     }
     function stampStyleInfo(id) {
       const map = {
-        coffee:{name:'Taza de café',icon:'☕',owned:true},
-        gold_star_stamp:{name:'Estrella',icon:'★'},
-        coffee_bean_stamp:{name:'Grano de café',icon:'◒'},
-        lightning_stamp:{name:'Rayo',icon:'⚡'}
+        coffee:{name:'Taza de café',icon:'☕',owned:true}
       };
+      id = currentStamp(id);
       const it = STORE_ITEMS.find(i => i.id === id && i.category === 'stamps');
       if (!map[id] && it) return { name: it.name.replace(/^Sello /, ''), icon: '' };
       return map[id] || map.coffee;
     }
     function renderStampStyleOptions() {
       const wrap=document.getElementById('stamp-style-options'); if(!wrap) return;
-      const ids=['coffee', ...STORE_ITEMS.filter(i=>i.category==='stamps' && isOffered(i)).map(i=>i.id)];
+      const ids=['coffee', ...STORE_ITEMS.filter(i=>i.category==='stamps').map(i=>i.id)];
       wrap.innerHTML=ids.map(id=>{
         const info=stampStyleInfo(id); const owned=id==='coffee'||ownsItem(id);
         return `<button class="stamp-style-option ${selectedStampStyle===id?'selected':''} ${owned?'':'locked'}" onclick="${owned?`selectStampStyle('${id}')`:`openStoreForStamp('${id}')`}"><div class="stamp-style-preview">${stampImg(id,64)}</div>${info.name}${owned?'':' · ' + (unlockText(id) || 'Tienda')}</button>`;
@@ -5973,7 +5977,7 @@ const STAMP_SVGS = {
     function renderStore() {
       const root=document.getElementById('store-all-sections'); if(!root) return;
       root.innerHTML=STORE_CATEGORIES.map(category=>{
-        const items=STORE_ITEMS.filter(i=>i.category===category.id && isOffered(i));
+        const items=STORE_ITEMS.filter(i=>i.category===category.id);
         return `<section class="store-section" id="store-section-${category.id}"><h3 class="store-section-title">${category.id==='cosmetics'?'🧢':category.id==='backgrounds'?'🌵':category.id==='stamps'?'☕':category.id==='animations'?'✨':'🐾'} ${category.name}</h3><div class="store-grid">${items.map(item=>{
           const owned=ownsItem(item.id), equipped=isStoreItemEquipped(item.id);
           const pts=storePoints(item), short=!owned&&(coffeePoints<pts||!!item.unlock);
@@ -8865,10 +8869,7 @@ else window.addEventListener('load', fmcMejoras2);
   const pvLoad = (src, cors) => new Promise((ok, fail) => { const i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => fail(new Error('Imagen no disponible')); i.src = src; });
   async function pvStamp(style){
     const box = document.createElement('div'); box.innerHTML = stampImg(style, 300);
-    const svg = box.querySelector('svg');
-    if (!svg) return pvLoad(box.querySelector('img').getAttribute('src'));
-    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', 300); svg.setAttribute('height', 300);
-    return pvLoad('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg)));
+    return pvLoad(box.querySelector('img').getAttribute('src'));
   }
   function pvCover(ctx, img, w, h){
     const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = Math.max(w / iw, h / ih);

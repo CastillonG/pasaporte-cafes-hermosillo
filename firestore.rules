@@ -1,0 +1,315 @@
+rules_version = '2';
+
+// Reglas de Find My Coffee. Esta es la copia oficial: si cambias algo en Firebase, cámbialo también aquí.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Cuenta fundadora: panel «Usuarios registrados».
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'angelcastillongg@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAgapeOwner() {
+      return signedIn()
+        && request.auth.token.email == 'kelitzkeliton@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // La cuenta fundadora puede leer y borrar cualquier documento.
+    match /{document=**} {
+      allow read, delete: if isAdmin();
+    }
+
+    // Cuentas bloqueadas: cada usuario solo puede ver si la suya lo está.
+    match /bannedUsers/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow write: if isAdmin();
+    }
+
+    // ── Usuarios ──
+    function passportOf(data) {
+      return data.get('passport', null);
+    }
+    // ¿El fundador aprobó este folio para esta persona?
+    function grantMatches(grant, p) {
+      return grant.get('status', '') == 'approved'
+        && grant.folio == p.folio
+        && grant.edition == p.edition;
+    }
+    function passportGranted(userId, p) {
+      return grantMatches(get(/databases/$(database)/documents/medalGrants/$(userId)).data.get('passport', {}), p)
+        // Aprobaciones anteriores, guardadas en los avisos.
+        || grantMatches(get(/databases/$(database)/documents/announcements/passportReviews).data.get(userId, {}), p);
+    }
+    // Nadie se aprueba solo: "approved" solo se acepta si no cambió o si el fundador lo aprobó.
+    function passportAllowed(userId, before) {
+      let p = passportOf(request.resource.data);
+      return p == null
+        || p == before
+        || p.get('status', '') in ['pending', 'rejected']
+        || passportGranted(userId, p);
+    }
+
+    match /users/{userId} {
+      allow read, delete: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn() && request.auth.uid == userId
+        && passportAllowed(userId, null);
+      allow update: if signedIn() && request.auth.uid == userId
+        && passportAllowed(userId, passportOf(resource.data));
+
+      allow update: if isAgapeOwner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visited']);
+    }
+
+    // ── Pasaporte físico ──
+    // Un documento por folio y edición: el primero que lo registra se lo queda.
+    match /passportFolios/{folioId} {
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'folio', 'edition', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.folio is string
+        && request.resource.data.folio.matches('^[A-Z0-9]{1,12}$')
+        && request.resource.data.edition is int
+        && folioId == string(request.resource.data.edition) + '-' + request.resource.data.folio;
+      allow create, update: if isAdmin();
+      // Solo se libera al borrar la cuenta (cuando users/<uid> ya no existe).
+      allow delete: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && !exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    // Medallas y pasaportes que otorga el fundador.
+    match /medalGrants/{userId} {
+      allow read, delete: if signedIn() && request.auth.uid == userId;
+      allow create, update: if isAdmin();
+    }
+
+    // Avisos dentro de la app.
+    match /announcements/{docId} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin();
+    }
+
+    // En línea: cada quien marca la suya; solo el fundador las lee.
+    match /presence/{userId} {
+      allow create, update, delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    // Ideas para el pasaporte.
+    match /founderIdeas/{ideaId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 2000;
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /checkinRequests/{requestId} {
+      allow get: if signedIn()
+        && (
+          requestId.matches(request.auth.uid + '_.*')
+          || (
+            resource != null
+            && (
+              resource.data.requesterUid == request.auth.uid
+              || resource.data.ownerEmail == request.auth.token.email
+            )
+          )
+        );
+
+      allow list: if signedIn()
+        && (
+          resource.data.requesterUid == request.auth.uid
+          || resource.data.ownerEmail == request.auth.token.email
+        );
+
+      allow create: if signedIn()
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.requesterEmail == request.auth.token.email
+        && request.resource.data.status == 'pending';
+
+      allow update: if signedIn()
+        && resource.data.ownerEmail == request.auth.token.email;
+
+      allow delete: if signedIn()
+        && (
+          resource.data.ownerEmail == request.auth.token.email
+          || resource.data.requesterUid == request.auth.uid
+        );
+    }
+
+    match /cafeProfiles/{cafeId} {
+      allow read: if signedIn();
+      allow create, update: if isAgapeOwner()
+        && request.resource.data.ownerEmail == 'kelitzkeliton@gmail.com'
+        && request.resource.data.cafeName == 'Ágape Café';
+    }
+
+    // Lo que ven los demás. No debe llevar el correo.
+    match /publicProfiles/{userId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == request.auth.uid;
+      allow update: if isAdmin();   // para quitar los correos ya guardados
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /friendRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid is string
+        && request.resource.data.status == 'pending';
+
+      allow read: if signedIn()
+        && (
+          resource.data.fromUid == request.auth.uid
+          || resource.data.toUid == request.auth.uid
+        );
+
+      allow update: if signedIn()
+        && resource.data.toUid == request.auth.uid
+        && request.resource.data.fromUid == resource.data.fromUid
+        && request.resource.data.toUid == resource.data.toUid;
+
+      allow delete: if signedIn()
+        && (
+          resource.data.fromUid == request.auth.uid
+          || resource.data.toUid == request.auth.uid
+        );
+    }
+
+    match /friendships/{friendshipId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+
+      allow create: if signedIn()
+        && request.resource.data.members is list
+        && request.resource.data.members.size() == 2
+        && request.auth.uid in request.resource.data.members;
+
+      allow delete: if signedIn() && request.auth.uid in resource.data.members;
+      allow update: if false;
+    }
+
+    // Encuesta de cafeterías.
+    match /loyaltySurveyEvents/{eventId} {
+      allow create: if signedIn()
+        && request.resource.data.userUid == request.auth.uid
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 150;
+
+      allow update: if signedIn()
+        && resource.data.userUid == request.auth.uid
+        && request.resource.data.userUid == request.auth.uid
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 150;
+
+      allow read: if signedIn();
+      allow delete: if signedIn() && resource.data.userUid == request.auth.uid;
+    }
+
+    match /loyaltySurveyUsers/{stateId} {
+      allow create, update: if signedIn()
+        && request.resource.data.userUid == request.auth.uid;
+      allow read: if signedIn();
+      allow delete: if signedIn() && resource.data.userUid == request.auth.uid;
+    }
+
+    match /newsletterSubscriptions/{userId} {
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.userUid == request.auth.uid
+        && request.resource.data.consent == true
+        && request.resource.data.email is string;
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    // Se conserva por compatibilidad: la publicidad actual solo copia el correo.
+    match /advertisingRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.userUid == request.auth.uid
+        && request.resource.data.contactConsent == true
+        && request.resource.data.privacyConsent == true;
+      allow read, delete: if signedIn()
+        && resource.data.userUid == request.auth.uid;
+      allow update: if false;
+    }
+
+    // ── Postales Find My Coffee ──
+    function validRating(v, allowHalf) {
+      return v is number && v >= (allowHalf ? 0.5 : 1) && v <= 5
+        && (allowHalf ? (v * 2) == math.floor(v * 2) : v == math.floor(v));
+    }
+    function validPostcardData(d) {
+      return validRating(d.flavor, true)
+        && validRating(d.ambience, false)
+        && validRating(d.price, false)
+        && d.level in ['Recomendado', 'Muy recomendado', '¡Tienes que probarlo!']
+        && d.cafeName is string && d.cafeName.size() <= 120;
+    }
+    function areFriends(otherUid) {
+      return exists(/databases/$(database)/documents/friendships/$(request.auth.uid + '_' + otherUid))
+        || exists(/databases/$(database)/documents/friendships/$(otherUid + '_' + request.auth.uid));
+    }
+
+    match /postcards/{postcardId} {
+      // Solo puedes mandar postales a tus amigos.
+      allow create: if signedIn()
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid is string
+        && request.resource.data.toUid != request.auth.uid
+        && areFriends(request.resource.data.toUid)
+        && request.resource.data.status == 'pending'
+        && request.resource.data.album == ''
+        && validPostcardData(request.resource.data);
+
+      allow read: if signedIn()
+        && (resource.data.toUid == request.auth.uid
+            || resource.data.fromUid == request.auth.uid);
+
+      // Quien la recibe solo puede aceptarla/rechazarla y moverla de álbum.
+      allow update: if signedIn()
+        && resource.data.toUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'album', 'respondedAt'])
+        && request.resource.data.status in ['pending', 'accepted', 'rejected']
+        && request.resource.data.album is string
+        && request.resource.data.album.size() <= 40;
+
+      allow delete: if signedIn()
+        && (resource.data.toUid == request.auth.uid
+            || resource.data.fromUid == request.auth.uid);
+    }
+
+    // Registro anónimo que ve la cuenta de la cafetería (sin remitente ni destinatario).
+    match /cafeRecommendations/{recId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['cafeName', 'ownerEmail', 'flavor', 'ambience', 'price', 'level', 'createdAt'])
+        && request.resource.data.ownerEmail is string
+        && validPostcardData(request.resource.data);
+
+      allow read: if signedIn()
+        && resource.data.ownerEmail != ''
+        && resource.data.ownerEmail == request.auth.token.email;
+
+      allow update, delete: if false;
+    }
+
+    // Fotos de recuerdo (cada usuario solo ve y borra las suyas).
+    match /photos/{photoId} {
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.dataUrl is string
+        && request.resource.data.dataUrl.size() < 900000;
+    }
+  }
+}

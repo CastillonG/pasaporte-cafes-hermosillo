@@ -2687,7 +2687,7 @@
     .friend-result { display:flex; align-items:center; gap:10px; background:var(--card); border:1.5px solid rgba(var(--esp-rgb),.13); border-radius:14px; padding:10px; }
     .friend-result-avatar { width:46px; height:50px; overflow:hidden; border-radius:10px; background:#ddd4c7; flex-shrink:0; }
     .friend-result-avatar svg{width:100%;height:100%;}
-    .friend-result-info{flex:1;min-width:0}.friend-result-name{font-weight:800;color:var(--dark);font-size:13px}.friend-result-email{font-size:10px;color:var(--espresso);opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .friend-result-info{flex:1;min-width:0}.friend-result-name{font-weight:800;color:var(--dark);font-size:13px}.friend-result-user{font-size:10px;color:var(--espresso);opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .friend-action-btn { border:0; border-radius:10px; background:var(--green); color:white; padding:9px 10px; font-size:11px; font-weight:800; cursor:pointer; }
     .friend-request-card { background:var(--card); border:1.5px solid rgba(var(--esp-rgb),.14); border-radius:14px; padding:12px; margin-bottom:9px; }
     .friend-request-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.friend-request-actions button{border:0;border-radius:10px;padding:9px;font-weight:800;cursor:pointer}.friend-request-actions .accept{background:var(--green);color:white}.friend-request-actions .reject{background:#f3dfdc;color:#9b3028}
@@ -3503,8 +3503,8 @@
   <div class="overlay" id="friend-search-overlay" onclick="closeFriendSearch(event)">
     <div class="cafe-sheet modal-sheet">
       <div class="sheet-handle"></div>
-      <div class="sheet-header"><div><h2>Buscar personas</h2><div class="sheet-address" style="margin:5px 0 0;">Busca por nombre o correo.</div></div><button class="sheet-close" onclick="closeFriendSearch()" aria-label="Cerrar">✕</button></div>
-      <div class="friend-search"><input id="friend-search-input" type="text" placeholder="Nombre o correo"><button onclick="searchPeople()">Buscar</button></div>
+      <div class="sheet-header"><div><h2>Buscar personas</h2><div class="sheet-address" style="margin:5px 0 0;">Busca por nombre o usuario.</div></div><button class="sheet-close" onclick="closeFriendSearch()" aria-label="Cerrar">✕</button></div>
+      <div class="friend-search"><input id="friend-search-input" type="text" placeholder="Nombre o usuario"><button onclick="searchPeople()">Buscar</button></div>
       <div class="friend-results" id="friend-search-results"></div>
     </div>
   </div>
@@ -4581,15 +4581,12 @@
       if (!CONFIGURED || !currentUser) return;
       const displayName=window.currentDisplayName || currentUser.displayName || 'Usuario';
       const username=(profile && profile.username) || displayName;
-      const email=(currentUser.email || '').toLowerCase();
       const publicData = cleanFirestoreValue({
         uid: currentUser.uid,
         displayName,
         username,
-        email,
         displayNameSearch: normalizePublicSearch(displayName),
         usernameSearch: normalizePublicSearch(username),
-        emailSearch: normalizePublicSearch(email),
         profile: profile || {},
         selectedAvatar,
         selectedPassportBackground,
@@ -4602,6 +4599,9 @@
         showcaseMedal: window.showcaseMedal || '',
         updatedAt: new Date().toISOString()
       });
+      // El perfil público no lleva correo; también se borra el que guardaron versiones anteriores.
+      publicData.email = deleteField();
+      publicData.emailSearch = deleteField();
       await setDoc(doc(db,'publicProfiles',currentUser.uid), publicData, {merge:true});
     }
     window.schedulePublicProfileSync = function(){ clearTimeout(publicProfileSyncTimer); publicProfileSyncTimer=setTimeout(()=>upsertPublicProfile().catch(console.error),500); };
@@ -4611,7 +4611,7 @@
         await upsertPublicProfile();
         const search=normalizePublicSearch(term);
         if(search.length<2) throw new Error('Escribe al menos 2 caracteres.');
-        const fields=['displayNameSearch','usernameSearch','emailSearch'];
+        const fields=['displayNameSearch','usernameSearch'];
         const snapshots=await Promise.all(fields.map(field=>getDocs(query(
           collection(db,'publicProfiles'),
           orderBy(field),
@@ -7911,6 +7911,11 @@ window.doCheckin = async function() {
     async function respondFriendRequest(id,accepted,fromUid){ try{await window.friendApi.respondRequest(id,accepted,fromUid);showToast(accepted?'Amistad aceptada ✓':'Solicitud rechazada');}catch(e){console.error(e);showToast('No se pudo procesar la solicitud');} }
     function openFriendSearch(){ closeFriendsDrawer(); document.getElementById('friend-search-overlay').classList.add('open'); document.getElementById('friend-search-results').innerHTML=''; }
     function closeFriendSearch(e){ if(!e||e.target===document.getElementById('friend-search-overlay'))document.getElementById('friend-search-overlay').classList.remove('open'); }
+    function friendResultUser(p){
+      const user=String(p.username||'').trim();
+      if(!user || user===p.displayName || user.includes('@')) return '';
+      return '@'+escHtml(user);
+    }
     async function searchPeople(){
       const input=document.getElementById('friend-search-input');
       const term=input.value.trim();
@@ -7919,7 +7924,7 @@ window.doCheckin = async function() {
       root.innerHTML='<div class="owner-empty">Buscando…</div>';
       try{
         const people=await window.friendApi.searchPeople(term);
-        root.innerHTML=people.length?people.map(p=>`<div class="friend-result"><div class="friend-result-avatar">${avatarSvg(p.selectedAvatar||'classic',true,false,{cosmetic:p.equippedCosmetic||'',pet:p.selectedPet||''})}</div><div class="friend-result-info"><div class="friend-result-name">${p.displayName||'Usuario'}</div><div class="friend-result-email">${p.email||''}</div></div><button class="friend-action-btn" onclick="sendFriendRequest('${p.uid}',this)">Agregar</button></div>`).join(''):'<div class="owner-empty">No hay coincidencias. Para aparecer aquí, la otra persona debe abrir esta versión e iniciar sesión al menos una vez.</div>';
+        root.innerHTML=people.length?people.map(p=>`<div class="friend-result"><div class="friend-result-avatar">${avatarSvg(p.selectedAvatar||'classic',true,false,{cosmetic:p.equippedCosmetic||'',pet:p.selectedPet||''})}</div><div class="friend-result-info"><div class="friend-result-name">${p.displayName||'Usuario'}</div><div class="friend-result-user">${friendResultUser(p)}</div></div><button class="friend-action-btn" onclick="sendFriendRequest('${p.uid}',this)">Agregar</button></div>`).join(''):'<div class="owner-empty">No hay coincidencias. Para aparecer aquí, la otra persona debe abrir esta versión e iniciar sesión al menos una vez.</div>';
       }catch(e){
         console.error('Búsqueda de personas:',e);
         const code=e?.code||e?.message||'error desconocido';
@@ -9511,7 +9516,7 @@ else window.addEventListener('load', fmcMejoras2);
     { target:'#overlay .cafe-sheet', title:'La ficha del café', text:'Al tocar un café se abre su ficha: dirección, horario, si está abierto, especialidades y cómo llegar.', before: openDemoCafe, pad:4 },
     { target:'#checkin-btn', title:'Llena tu pasaporte', text:() => 'Cuando estés en el café toca <b>Registrar visita</b> para ganar su sello. Después puedes guardar una <b>📷 foto de recuerdo</b>.' + ((window.hasPassport && !window.hasPassport()) ? '<br>Primero registra tu pasaporte desde <b>Mi Perfil</b>.' : ''), tap:'Toca aquí cuando estés en el café', before: async () => { if (!$('#overlay.open')) await openDemoCafe(); } },
     { target:'#postcard-open-btn', title:'Mandar una postal', text:'¿Te gustó? Recomiéndalo a un amigo con una postal: calificas sabor, ambiente y precio. Tienes <b>1 al día</b> y cada una te da <b>CoffeePoints</b>.', tap:'Toca aquí para mandar una postal', skipIfMissing:true },
-    { target:'#friends-fab', title:'Amigos', text:'Busca a tus amigos por nombre o correo, mándales solicitud y mira sus perfiles y sellos.', tap:'Toca aquí', before: () => { closeOverlay && closeOverlay(); } },
+    { target:'#friends-fab', title:'Amigos', text:'Busca a tus amigos por nombre o usuario, mándales solicitud y mira sus perfiles y sellos.', tap:'Toca aquí', before: () => { closeOverlay && closeOverlay(); } },
     { target:() => profileTab(), title:'Mi Perfil', text:'Aquí está tu pasaporte con tus sellos, tus números y tu personaje.', tap:'Toca aquí', before: goMap },
     { target:'#coffeepoints-card', title:'Tus CoffeePoints', text:'Los ganas mandando postales y los canjeas en la tienda.', before: goProfile, skipIfMissing:true },
     { target:() => (window.hasPassport && !window.hasPassport()) ? $('#passport-locked') : $('.passport-cover'), title:() => (window.hasPassport && !window.hasPassport()) ? 'Tu pasaporte' : 'Tus números', text:() => (window.hasPassport && !window.hasPassport()) ? 'Compra tu pasaporte en un café participante y regístralo con el <b>+</b> (folio y foto de la primera hoja). En cuanto se apruebe, empiezas a sellar.' : 'Cuántos cafés llevas, tu progreso y tu ruta cafetera.', before: goProfile },

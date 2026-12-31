@@ -3,6 +3,71 @@
 <head>
   <script>try{if(localStorage.getItem("fmcTheme")==="p3")document.documentElement.classList.add("theme-p3")}catch(e){}</script>
   <meta charset="UTF-8" />
+  <script>
+    // Errores: se guardan en el teléfono y se mandan a Firestore (clientErrors) al haber sesión.
+    // Sin nombre, correo ni usuario. Máximo 5 distintos por visita. Se leen en el panel, pestaña «Errores».
+    (function(){
+      var KEY = 'fmcErrorQueue', seen = {}, sent = 0, send = null;
+      var IGNORE = /unavailable|network|offline|failed to fetch|load failed|popup|abort|ResizeObserver|^Script error|data-not-loaded|timeout/i;
+      function clean(v, max){
+        return String(v == null ? '' : v).replace(/[^\s@]+@[^\s@]+/g, '[correo]').replace(/\?[^\s)]*/g, '').slice(0, max);
+      }
+      function read(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+      function write(q){ try { localStorage.setItem(KEY, JSON.stringify(q.slice(-5))); } catch (e) {} }
+      function flush(){
+        if (!send) return;
+        var q = read(); if (!q.length) return;
+        write([]);
+        q.forEach(function(x){ send(x).catch(function(){}); });
+      }
+      function report(message, source){
+        try {
+          message = clean(message, 300).trim();
+          if (!message || IGNORE.test(message) || seen[message] || sent >= 5) return;
+          seen[message] = 1; sent++;
+          var tab = document.querySelector('.nav-tab.active');
+          write(read().concat({ message: message, source: clean(source, 200), screen: clean(tab && tab.textContent, 40).trim(),
+            browser: clean(navigator.userAgent, 200), createdAt: new Date().toISOString() }));
+          flush();
+        } catch (e) {}
+      }
+      window.fmcErrors = { report: report, connect: function(fn){ send = fn; flush(); } };
+      addEventListener('error', function(e){ if (e.message) report(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno); });
+      addEventListener('unhandledrejection', function(e){ var x = e.reason || {}; report([x.code, x.message || x].filter(Boolean).join(' · '), 'promesa'); });
+      var original = console.error;
+      console.error = function(){
+        original.apply(console, arguments);
+        report([].map.call(arguments, function(a){ return a && typeof a === 'object' ? [a.code, a.message].filter(Boolean).join(' · ') : a; }).filter(Boolean).join(' '), 'aviso');
+      };
+
+      // Mensajes para personas, sin códigos técnicos.
+      window.friendlyError = function(e, fallback){
+        var code = String(e && e.code || '');
+        if (code === 'data-not-loaded') return e.message;
+        if (/permission-denied|unauthenticated|auth-required/.test(code)) return 'No se pudo completar. Cierra sesión, vuelve a entrar e inténtalo de nuevo.';
+        if (/unavailable|network|timeout|deadline/.test(code) || !navigator.onLine) return 'No se pudo completar: parece que no hay conexión. Revisa tu internet e inténtalo de nuevo.';
+        if (/resource-exhausted/.test(code)) return 'Hay mucha gente usando la app. Inténtalo de nuevo en unos minutos.';
+        // Los avisos escritos por la app ya vienen en español y sin código.
+        if (!code && e && e.name === 'Error' && /\s/.test(e.message || '')) return e.message;
+        return fallback;
+      };
+
+      // Si Firebase no carga, el botón de Google no se queda sin responder.
+      function notReady(){
+        var card = document.querySelector('#auth-screen .auth-card');
+        if (!card || document.getElementById('auth-failed')) return;
+        var box = document.createElement('div'); box.id = 'auth-failed'; box.className = 'auth-failed'; box.setAttribute('role', 'alert');
+        box.innerHTML = '<p>No se pudo conectar para iniciar sesión. Revisa tu internet.</p><button type="button">Volver a intentar</button>';
+        box.querySelector('button').addEventListener('click', function(){ location.reload(); });
+        card.insertBefore(box, card.querySelector('.legal-links'));
+      }
+      function stub(){ notReady(); }
+      window.signInWithGoogle = stub;
+      function check(){ if (window.signInWithGoogle === stub && !window.__FMC_SHELL) notReady(); }
+      addEventListener('load', check);
+      setTimeout(check, 15000);
+    })();
+  </script>
   <meta name="theme-color" content="#7a3f25" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <script>
@@ -414,6 +479,12 @@
     #idea-text { resize:vertical; font-size:15px; line-height:1.4; }
     .raffle-winner { margin-top:14px; padding:16px; border-radius:16px; text-align:center; background:linear-gradient(135deg,#fff1d6,#f6d27a); color:#3e1f0e; display:grid; gap:4px; }
     .raffle-winner span { font-size:12px; letter-spacing:.14em; text-transform:uppercase; } .raffle-winner b { font-size:20px; }
+    .auth-failed { margin-top:12px; font-size:13px; line-height:1.45; }
+    .auth-failed p { margin:0 0 8px; }
+    .auth-failed button { min-height:44px; padding:8px 16px; border-radius:12px; border:1.5px solid currentColor; background:transparent; color:inherit; font:inherit; font-weight:800; cursor:pointer; }
+    .backup-check { width:100%; margin-top:10px; border-collapse:collapse; font-size:13px; color:var(--dark); }
+    .backup-check th, .backup-check td { padding:6px 4px; text-align:right; border-bottom:1px dotted rgba(var(--esp-rgb),.25); }
+    .backup-check th:first-child, .backup-check td:first-child { text-align:left; }
     .idea-item { padding:10px 0; border-bottom:1px solid rgba(122,63,37,.15); font-size:13px; color:var(--dark); }
     .idea-meta { font-size:11.5px; opacity:.75; margin-bottom:4px; overflow-wrap:anywhere; } .idea-text { white-space:pre-wrap; line-height:1.4; }
     .bk-page.pp-cover.pp-gold { background:#1c1a14; color:#e9c25a; background-image:radial-gradient(circle at 30% 20%,rgba(255,230,160,.14),transparent 55%),repeating-linear-gradient(45deg,rgba(255,215,120,.025) 0 2px,transparent 2px 4px); box-shadow:inset 8px 0 14px rgba(0,0,0,.5),inset 0 0 0 6px #1c1a14,inset 0 0 0 8px rgba(233,194,90,.7); }
@@ -3297,6 +3368,7 @@
         <button data-t="passports" onclick="adminTab('passports')">🛂 Pasaportes</button>
         <button data-t="raffle" onclick="adminTab('raffle')">🎁 Sorteo</button>
         <button data-t="ideas" onclick="adminTab('ideas')">💡 Ideas</button>
+        <button data-t="errors" onclick="adminTab('errors')">🛠️ Errores</button>
       </div>
       <div class="admin-pane" id="admin-pane-notice" hidden>
         <p class="admin-help">Aparece como ventana a cada usuario la próxima vez que abra la app (una sola vez por aviso).</p>
@@ -3314,6 +3386,10 @@
         <hr style="border:0;border-top:1px solid rgba(122,63,37,.2);margin:18px 0">
         <p class="admin-help"><b>Medalla Pionero:</b> se la da a tu cuenta y a los primeros 100 usuarios registrados. Se puede volver a correr; no la duplica.</p>
         <div class="admin-actions"><button onclick="grantPioneers()">🥇 Otorgar Pionero a los primeros 100</button></div>
+      </div>
+      <div class="admin-pane" id="admin-pane-errors" hidden>
+        <p class="admin-help">Fallas que le aparecieron a la gente, sin nombre ni correo. Si una se repite, mándasela a quien te ayuda con la app.</p>
+        <div id="errors-box">Cargando…</div>
       </div>
       <div class="admin-pane" id="admin-pane-ideas" hidden>
         <p class="admin-help">Ideas que mandan quienes llenaron su pasaporte al 100%. También te llegan por correo.</p>
@@ -3345,7 +3421,9 @@
       </div>
       <div class="admin-users-list" id="admin-users-list"></div>
       <p class="admin-help" style="margin-top:18px"><b>Respaldo:</b> descarga los datos de la app en un archivo. Trae datos personales, así que guárdalo en un lugar privado. Hazlo una vez al mes, de preferencia en computadora.</p>
-      <div class="admin-actions"><button type="button" onclick="downloadBackup(false,this)">Datos</button><button type="button" onclick="downloadBackup(true,this)">Datos y fotos</button></div>
+      <div class="admin-actions"><button type="button" onclick="downloadBackup(false,this)">Datos</button><button type="button" onclick="downloadBackup(true,this)">Datos y fotos</button><button type="button" onclick="document.getElementById('backup-file').click()">Revisar un respaldo</button></div>
+      <input type="file" id="backup-file" accept="application/json,.json" hidden onchange="checkBackup(this)">
+      <div id="backup-check"></div>
       </div>
     </div>
   </div>
@@ -3616,6 +3694,7 @@
           <li>De tu uso: cafés sellados, fotos, calificaciones, postales, amigos, medallas y cuándo te conectaste.</li>
           <li>De tu pasaporte físico: folio, café donde lo compraste y foto de la hoja. La foto se borra cuando revisamos tu registro y vuelves a entrar.</li>
           <li>Lo que nos escribes en encuestas, ideas o solicitudes.</li>
+          <li>Si la app falla: el error, la pantalla, la fecha y el tipo de navegador, sin tu nombre ni tu correo.</li>
         </ul>
         <p>Tu ubicación se usa en tu teléfono para mostrarte cafés cercanos. No la guardamos.</p>
         <h3>Quién puede verlo</h3>
@@ -3837,6 +3916,7 @@
                                                   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     let app, auth, db, provider, currentUser = null, unsubscribeSnapshot = null, unsubscribeOwnerRequests = null, unsubscribeCafeProfiles = null, unsubscribeFriendRequests = null, unsubscribeFriendships = null;
+    let userDataLoaded = false;   // sin esto no se guarda: evitaría escribir un pasaporte vacío encima del real
     let deletingAccount = false;   // mientras se borra la cuenta no se vuelve a guardar nada
     const activeUnsubscribers = new Set();
     function trackUnsubscribe(fn) {
@@ -3857,12 +3937,17 @@
       auth     = getAuth(app);
       db       = getFirestore(app);
       provider = new GoogleAuthProvider();
-      getRedirectResult(auth).catch(e => { console.error(e); if (e && e.code) showToast('No se pudo iniciar sesión (' + e.code + ').'); });
+      getRedirectResult(auth).catch(e => { console.error(e); if (e && e.code) showToast('No se pudo iniciar sesión. Inténtalo de nuevo.'); });
     } else if (!window.__FMC_SHELL) {
       // Not configured — show notice and fallback to localStorage
       document.getElementById('config-notice').classList.add('show');
       document.getElementById('auth-screen').classList.add('hidden');
       setupUIWithLocalStorage();
+    }
+
+    function requireLoaded() {
+      if (!CONFIGURED || !currentUser || userDataLoaded) return;
+      throw Object.assign(new Error('Tus datos todavía no cargan. Espera un momento e inténtalo de nuevo.'), { code: 'data-not-loaded' });
     }
 
     function resetAuthScreenState() {
@@ -3894,22 +3979,24 @@
         if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
           showToast('Se cerró la ventana de Google antes de terminar. Intenta de nuevo.');
         } else if (code === 'auth/unauthorized-domain') {
-          showToast('Este dominio no está autorizado en Firebase (Authentication → Settings → Authorized domains).');
+          showToast('Aquí no se puede iniciar sesión. Abre la app desde su enlace oficial.');
         } else if (code === 'auth/network-request-failed') {
           showToast('Sin conexión con Google. Revisa tu internet e intenta de nuevo.');
         } else {
-          showToast('No se pudo iniciar sesión (' + (code || 'error desconocido') + '). Intenta de nuevo.');
+          showToast('No se pudo iniciar sesión. Inténtalo de nuevo.');
         }
       }
     };
 
     // ── Sign out ──
+    window.retryLoadUserData = () => { if (currentUser) loadUserData(currentUser.uid); };
     window.signOut = async function() {
       closeSettings();
       resetAuthScreenState();
       document.querySelectorAll('.overlay.open').forEach(el => el.classList.remove('open'));
       document.getElementById('friends-drawer-backdrop')?.classList.remove('open');
       document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('load-banner').classList.remove('show');
       stopAllTrackedUnsubscribers();
       window.postcardsState = []; window.postcardsReady = false;
       unsubscribeSnapshot = unsubscribeCafeProfiles = unsubscribeOwnerRequests = unsubscribeFriendRequests = unsubscribeFriendships = null;
@@ -3930,7 +4017,7 @@
       selectedPet = '';
       selectedStampStyle = 'coffee';
       ownerRequests = [];
-      currentUser = null;
+      currentUser = null; userDataLoaded = false;
       nearestCafeOfferAttempted = false;
       updateUserUI(null);
       if (window.resetVisitedAnimationState) window.resetVisitedAnimationState();
@@ -3973,7 +4060,8 @@
       onAuthStateChanged(auth, async user => {
         if (user) {
           resetAuthScreenState();
-          currentUser = user;
+          currentUser = user; userDataLoaded = false;
+          window.fmcErrors.connect(x => addDoc(collection(db, 'clientErrors'), x));
           updateUserUI(user);
           document.getElementById('auth-screen').classList.add('hidden');
           await loadUserData(user.uid);
@@ -3981,7 +4069,7 @@
           startPresence();
           setupCafeProfilesSync();
           setupOwnerInbox();
-          await upsertPublicProfile();
+          upsertPublicProfile().catch(e => console.error('Perfil público:', e));   // no detiene el mapa
           setupFriendsSystem();
           setupPostcardsSync();
           initMap();
@@ -4019,6 +4107,7 @@
           selectedStampStyle = snap.data().selectedStampStyle || 'coffee';
           nearestCafeEnabled = snap.data().nearestCafeEnabled !== false;
           applyCoffeeData(snap.data());
+          userDataLoaded = true;
           if (window.applyPassportMode) window.applyPassportMode();
         } else {
           // New user — always start at zero
@@ -4027,6 +4116,7 @@
               selectedAvatar = 'classic';
           selectedPassportBackground = 'empty';
           await setDoc(ref, { visited: {}, profile: null, selectedAvatar: 'classic', selectedPassportBackground: 'empty', selectedFounderCrown: false, selectedStampAnimation: 'cup_fill', ownedStoreItems: {}, equippedCosmetic: '', selectedPet: '', selectedStampStyle: 'coffee', nearestCafeEnabled: true, currentSeason: window.currentSeasonNumber ? window.currentSeasonNumber() : 2, email: currentUser.email, name: currentUser.displayName });
+          userDataLoaded = true;
         }
         if (window.setSyncDot) window.setSyncDot('synced');
         if (window.handleVisitedUpdateForAnimation) window.handleVisitedUpdateForAnimation({}, visited, true);
@@ -4044,6 +4134,7 @@
         console.error(e);
         setSyncDot('');
       }
+      document.getElementById('load-banner').classList.toggle('show', !userDataLoaded && !!currentUser);
     }
 
     // ── Firestore: real-time listener ──
@@ -4052,6 +4143,8 @@
       stopTrackedUnsubscribe(unsubscribeCafeProfiles);
       const ref = doc(db, 'users', uid);
       unsubscribeSnapshot = trackUnsubscribe(onSnapshot(ref, snap => {
+        // Si la primera carga falló, se repite completa en cuanto responde el servidor.
+        if (!userDataLoaded) { if (!snap.metadata.fromCache) loadUserData(uid); return; }
         if (snap.exists()) {
           const previousVisited = { ...visited };
           visited = snap.data().visited || {};
@@ -4081,11 +4174,12 @@
           const activePage = document.querySelector('.nav-tab.active');
           if (activePage && activePage.textContent === 'Mi Perfil') renderPassport();
         }
-      }));
+      }, err => console.error('Pasaporte en vivo:', err)));
     }
 
     // ── Firestore: save check-in ──
     window.saveCheckin = async function(cafeName, dateStr) {
+      requireLoaded();
       setSyncDot('syncing');
       try {
         if (CONFIGURED && currentUser) {
@@ -4099,12 +4193,13 @@
         // If doc doesn't exist yet, create it
         try {
           const ref = doc(db, 'users', currentUser.uid);
-          await setDoc(ref, { visited, email: currentUser.email, name: currentUser.displayName });
+          await setDoc(ref, { visited, email: currentUser.email, name: currentUser.displayName }, { merge: true });
           setSyncDot('synced');
         } catch (e2) { console.error(e2); setSyncDot(''); }
       }
     };
     window.saveVisitedState = async function() {
+      requireLoaded();
       setSyncDot('syncing');
       try {
         if (CONFIGURED && currentUser) {
@@ -4128,6 +4223,7 @@
 
     // ── Firestore: save profile ──
     window.saveProfile = async function(profileData) {
+      requireLoaded();
       setSyncDot('syncing');
       try {
         if (CONFIGURED && currentUser) {
@@ -4439,8 +4535,7 @@
         showToast(msg);
       } catch (e) {
         console.error('Error al procesar solicitud:', e);
-        const code = e && (e.code || e.message) ? String(e.code || e.message) : '';
-        showToast(code ? `No se pudo procesar: ${code}` : 'No se pudo procesar la solicitud');
+        showToast(window.friendlyError(e, 'No se pudo procesar la solicitud'));
       }
     };
 
@@ -4461,6 +4556,7 @@
 
     // ── Firestore: store purchases and equipped items ──
     window.saveStoreCustomization = async function() {
+      requireLoaded();
       setSyncDot('syncing');
       try {
         const data = { ownedStoreItems, equippedCosmetic, selectedPet, selectedStampStyle, selectedPassportBackground, coffeePoints };
@@ -4617,6 +4713,7 @@
 
     // ── Firestore: preferencias y CoffeePoints ──
     window.saveUserPrefs = async function(data) {
+      requireLoaded();
       if (CONFIGURED && currentUser) await setDoc(doc(db, 'users', currentUser.uid), data, { merge:true });
     };
 
@@ -4654,7 +4751,7 @@
       return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
     }
     async function upsertPublicProfile() {
-      if (!CONFIGURED || !currentUser || deletingAccount) return;
+      if (!CONFIGURED || !currentUser || !userDataLoaded || deletingAccount) return;
       const displayName=window.currentDisplayName || currentUser.displayName || 'Usuario';
       const username=(profile && profile.username) || displayName;
       const publicData = cleanFirestoreValue({
@@ -4682,7 +4779,6 @@
     window.friendApi = {
       searchPeople: async (term) => {
         if (!CONFIGURED || !currentUser) throw new Error('Debes iniciar sesión.');
-        await upsertPublicProfile();
         const search=normalizePublicSearch(term).replace(/^@/,'');
         if(search.length<2) throw new Error('Escribe al menos 2 caracteres.');
         const fields=['displayNameSearch','usernameSearch'];
@@ -4716,12 +4812,12 @@
       stopTrackedUnsubscribe(unsubscribeFriendRequests);
       stopTrackedUnsubscribe(unsubscribeFriendships);
       unsubscribeFriendRequests=trackUnsubscribe(onSnapshot(query(collection(db,'friendRequests'),where('toUid','==',currentUser.uid),where('status','==','pending')),snap=>{
-        Promise.all(snap.docs.map(async d=>({id:d.id,...d.data(),profile:await window.friendApi.getPublicProfile(d.data().fromUid)}))).then(list=>{window.friendRequestsState=list;if(window.renderFriendsDrawer)window.renderFriendsDrawer();});
-      }));
+        Promise.all(snap.docs.map(async d=>({id:d.id,...d.data(),profile:await window.friendApi.getPublicProfile(d.data().fromUid)}))).then(list=>{window.friendRequestsState=list;if(window.renderFriendsDrawer)window.renderFriendsDrawer();}).catch(e=>console.error('Amigos:',e));
+      },err=>console.error('Amigos:',err)));
       unsubscribeFriendships=trackUnsubscribe(onSnapshot(query(collection(db,'friendships'),where('members','array-contains',currentUser.uid)),snap=>{
         const ids=snap.docs.map(d=>d.data().members.find(x=>x!==currentUser.uid)).filter(Boolean);
-        Promise.all(ids.map(uid=>window.friendApi.getPublicProfile(uid))).then(list=>{window.friendsState=list.filter(Boolean);if(window.renderFriendsDrawer)window.renderFriendsDrawer();});
-      }));
+        Promise.all(ids.map(uid=>window.friendApi.getPublicProfile(uid))).then(list=>{window.friendsState=list.filter(Boolean);if(window.renderFriendsDrawer)window.renderFriendsDrawer();}).catch(e=>console.error('Amigos:',e));
+      },err=>console.error('Amigos:',err)));
     }
 
     // ── Firestore: save passport background ──
@@ -5043,6 +5139,22 @@
         }
         return out;
       },
+      // Cuántos documentos hay hoy en cada colección, para compararlos con un respaldo.
+      countDocs: async cols => {
+        if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        const out = {};
+        await Promise.all(cols.map(async c => { try { out[c] = (await getCountFromServer(collection(db, c))).data().count; } catch (e) { out[c] = null; } }));
+        return out;
+      },
+      listErrors: async () => {
+        if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        const snap = await getDocs(query(collection(db, 'clientErrors'), orderBy('createdAt', 'desc'), limit(200)));
+        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      },
+      deleteErrors: async ids => {
+        if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
+        for (const id of ids) await deleteDoc(doc(db, 'clientErrors', id));
+      },
       grantMedalToMany: async (uids, medalId) => {
         if (!window.adminApi.isAdmin()) throw new Error('Sin permiso');
         const rec = { grantedAt: new Date().toISOString(), by: currentUser.email };
@@ -5285,7 +5397,7 @@
       }
       if (status && button && button.closest('.page.active')) {
         status.className = 'owner-save-status show error';
-        status.textContent = '✕ Error del código: ' + (event.message || 'error desconocido');
+        status.textContent = '✕ Algo falló. Vuelve a intentarlo; si sigue igual, recarga la app.';
       }
     });
     window.addEventListener('unhandledrejection', function(event) {
@@ -5296,9 +5408,8 @@
         button.textContent = 'Guardar cambios';
       }
       if (status && button && button.closest('.page.active')) {
-        const reason = event.reason && (event.reason.code || event.reason.message) || 'error desconocido';
         status.className = 'owner-save-status show error';
-        status.textContent = '✕ Error al guardar: ' + reason;
+        status.textContent = '✕ ' + window.friendlyError(event.reason, 'No se pudo guardar. Inténtalo de nuevo.');
       }
     });
   </script>
@@ -5986,7 +6097,7 @@
       if(!data.contactConsent||!data.privacyConsent)return;
       button.disabled=true;button.textContent='Enviando…';status.className='ad-submit-status show saving';status.textContent='Guardando y enviando tu solicitud…';
       try{if(!window.advertisingRequestApi)throw new Error('El servicio de solicitudes no está disponible.');await window.advertisingRequestApi.submit(data);localStorage.setItem('lastAdvertisingRequestAt',String(Date.now()));status.className='ad-submit-status show success';status.textContent='Tu solicitud fue enviada correctamente. Nos comunicaremos contigo pronto.';event.target.reset();setTimeout(()=>closeAdvertiseModal(),1800);}
-      catch(e){console.error('Solicitud publicitaria:',e);status.className='ad-submit-status show error';status.textContent=e.message||'No pudimos enviar tu solicitud. Revisa tus datos e inténtalo nuevamente.';}
+      catch(e){console.error('Solicitud publicitaria:',e);status.className='ad-submit-status show error';status.textContent=window.friendlyError(e,'No pudimos enviar tu solicitud. Revisa tus datos e inténtalo nuevamente.');}
       finally{button.disabled=false;button.textContent='Enviar solicitud';}
     }
     window.openAdvertiseModal=openAdvertiseModal;window.closeAdvertiseModal=closeAdvertiseModal;window.submitAdvertisingRequest=submitAdvertisingRequest;
@@ -6956,7 +7067,7 @@
       } catch (e) {
         console.error(e);
         status.className = 'owner-save-status show error';
-        status.textContent = e.message || 'No se pudo guardar la sucursal.';
+        status.textContent = window.friendlyError(e, 'No se pudo guardar la sucursal.');
       } finally {
         saveBtn.disabled = false;
       }
@@ -7129,7 +7240,7 @@
       }
 
       profile = { gender, birthYear, age: calculateAgeFromBirthYear(birthYear), funFact };
-      if (window.saveProfile) window.saveProfile(profile);
+      if (window.saveProfile) Promise.resolve(window.saveProfile(profile)).catch(e => { console.error(e); showToast(window.friendlyError(e, 'No se pudo guardar tu perfil.'), { error:true }); });
       document.getElementById('profile-screen').classList.remove('show');
       updatePassportIdCard();
       showToast('¡Perfil guardado! 🛂');
@@ -7163,9 +7274,13 @@
     }
     function openDiscounts(){ if (isOwnerAccount()) { closeSettings(); return; } closeSettings(); renderDiscounts(); document.getElementById('discounts-overlay').classList.add('open'); }
     function closeDiscounts(e){ if(!e||e.target===document.getElementById('discounts-overlay')) document.getElementById('discounts-overlay').classList.remove('open'); }
+    let requestingDiscount=false;
     async function requestDiscountRedemption(id){
+      if(requestingDiscount) return;
+      requestingDiscount=true;
       try{ await window.createDiscountRequest(id); renderDiscounts(); showToast('Solicitud de canje enviada ✓'); }
-      catch(e){ console.error(e); showToast(e.message||'No se pudo solicitar el canje'); }
+      catch(e){ console.error(e); showToast(window.friendlyError(e,'No se pudo solicitar el canje'),{error:true}); }
+      finally{ requestingDiscount=false; }
     }
     window.openDiscounts=openDiscounts; window.closeDiscounts=closeDiscounts; window.requestDiscountRedemption=requestDiscountRedemption;
 
@@ -7668,8 +7783,10 @@ window.doCheckin = async function() {
     }
     window.closeRequestModal = closeRequestModal;
 
+    let sendingCheckinRequest = false;
     async function sendCheckinRequest() {
-      if (!currentCafe) return;
+      if (!currentCafe || sendingCheckinRequest) return;
+      sendingCheckinRequest = true;
       try {
         const result = await window.createCheckinRequest(currentCafe);
         closeRequestModal();
@@ -7677,8 +7794,8 @@ window.doCheckin = async function() {
         showToast(result === 'pending' ? 'Ya tienes una solicitud pendiente ☕' : 'Solicitud enviada al owner ✓');
       } catch (e) {
         console.error(e);
-        showToast(e.message || 'No se pudo enviar la solicitud');
-      }
+        showToast(window.friendlyError(e, 'No se pudo enviar la solicitud'), { error:true });
+      } finally { sendingCheckinRequest = false; }
     }
     window.sendCheckinRequest = sendCheckinRequest;
 
@@ -8061,8 +8178,7 @@ window.doCheckin = async function() {
         root.innerHTML=people.length?people.map(p=>`<div class="friend-result"><div class="friend-result-avatar">${avatarSvg(p.selectedAvatar||'classic',true,false,{cosmetic:p.equippedCosmetic||'',pet:p.selectedPet||''})}</div><div class="friend-result-info"><div class="friend-result-name">${escHtml(p.displayName||'Usuario')}</div><div class="friend-result-email">${p.username&&p.username!==p.displayName?'@'+escHtml(p.username):''}</div></div><button class="friend-action-btn" onclick="sendFriendRequest('${p.uid}',this)">Agregar</button></div>`).join(''):'<div class="owner-empty">No hay coincidencias. Para aparecer aquí, la otra persona debe abrir esta versión e iniciar sesión al menos una vez.</div>';
       }catch(e){
         console.error('Búsqueda de personas:',e);
-        const code=e?.code||e?.message||'error desconocido';
-        root.innerHTML=`<div class="owner-empty">No se pudo buscar.<br><small>${code}</small></div>`;
+        root.innerHTML=`<div class="owner-empty">${escHtml(window.friendlyError(e,'No se pudo buscar. Inténtalo de nuevo.'))}</div>`;
       }
     }
     document.addEventListener('keydown',e=>{
@@ -8141,6 +8257,7 @@ window.doCheckin = async function() {
     background:#3e1f0e;color:#f5ead8;font:700 13px 'DM Sans',sans-serif;text-align:center;
     transform:translateY(-110%);transition:transform .25s ease;}
   .net-banner.show{transform:none;}
+  .net-banner button{min-height:36px;margin-left:6px;padding:4px 12px;border:1.5px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;}
   .net-banner.ok{background:var(--green);}
 
   /* Búsqueda sin resultados */
@@ -8165,6 +8282,7 @@ window.doCheckin = async function() {
 </style>
 
 <div class="net-banner" id="net-banner" role="status" aria-live="polite"></div>
+<div class="net-banner" id="load-banner" role="alert">No pudimos cargar tu pasaporte. Tus sellos están a salvo. <button type="button" onclick="retryLoadUserData()">Reintentar</button></div>
 
 <script>
 function fmcMejoras(){
@@ -9526,13 +9644,47 @@ else window.addEventListener('load', fmcMejoras2);
     finally { btn.disabled = false; btn.textContent = label; }
   };
 
+  // Revisa que un respaldo se pueda leer y lo compara con lo que hay hoy. No cambia nada.
+  const BACKUP_NAMES = { users:'Usuarios', publicProfiles:'Perfiles públicos', medalGrants:'Medallas otorgadas', passportFolios:'Folios', friendRequests:'Solicitudes de amistad', friendships:'Amistades', postcards:'Postales', cafeProfiles:'Cafés', cafeRecommendations:'Recomendaciones', checkinRequests:'Solicitudes a cafés', loyaltySurveyEvents:'Encuestas', loyaltySurveyUsers:'Encuestas por persona', newsletterSubscriptions:'Novedades por correo', founderIdeas:'Ideas', advertisingRequests:'Publicidad', bannedUsers:'Cuentas bloqueadas', announcements:'Avisos', photos:'Fotos' };
+  window.checkBackup = async function(input){
+    const file = input.files[0], box = byId('backup-check'); input.value = '';
+    if (!file) return;
+    box.innerHTML = '<p class="admin-help">Revisando…</p>';
+    let data = null;
+    try { data = JSON.parse(await file.text()); } catch (e) {}
+    const cols = data && data.app === 'Find My Coffee' && data.collections;
+    if (!cols || typeof cols !== 'object' || !cols.users || !Object.keys(cols.users).length) { box.innerHTML = '<p class="admin-help"><b>Este archivo no sirve como respaldo.</b> Descarga uno nuevo.</p>'; return; }
+    try {
+      const names = Object.keys(cols).filter(c => BACKUP_NAMES[c]), now = await window.adminApi.countDocs(names);
+      const failed = Array.isArray(data.failed) ? data.failed : [];
+      box.innerHTML = `<p class="admin-help"><b>${failed.length ? 'El respaldo se lee, pero está incompleto.' : 'El respaldo se lee bien.'}</b> Es del ${esc(new Date(data.createdAt).toLocaleString('es-MX'))}.${failed.length ? ' Faltó: ' + esc(failed.map(c => BACKUP_NAMES[c] || c).join(', ')) + '.' : ''}</p>
+        <table class="backup-check"><tr><th>Datos</th><th>Respaldo</th><th>Hoy</th></tr>${names.map(c => `<tr><td>${BACKUP_NAMES[c]}</td><td>${Object.keys(cols[c] || {}).length}</td><td>${now[c] == null ? '—' : now[c]}</td></tr>`).join('')}</table>`;
+    } catch (e) { console.error(e); box.innerHTML = '<p class="admin-help">El archivo se lee, pero no se pudo comparar con los datos de hoy.</p>'; }
+  };
+  let errorIds = [];
+  async function loadErrors(){
+    const box = byId('errors-box'); box.innerHTML = '<div class="owner-empty">Cargando…</div>';
+    try {
+      const list = await window.adminApi.listErrors(), groups = new Map();
+      errorIds = list.map(x => x.id);
+      list.forEach(x => { const g = groups.get(x.message) || { ...x, times: 0 }; g.times++; groups.set(x.message, g); });
+      box.innerHTML = groups.size ? [...groups.values()].map(g => `<div class="idea-item"><div class="idea-meta"><b>${g.times} ${g.times === 1 ? 'vez' : 'veces'}</b> · última: ${esc(new Date(g.createdAt).toLocaleString('es-MX'))}${g.screen ? ' · ' + esc(g.screen) : ''}</div><div class="idea-text">${esc(g.message)}</div><div class="idea-meta">${esc(g.source || '')}</div></div>`).join('') + '<div class="admin-actions"><button type="button" onclick="clearErrors(this)">Vaciar lista</button></div>' : '<div class="owner-empty">Sin errores registrados 🎉</div>';
+    } catch (e) { console.error(e); box.innerHTML = `<div class="owner-empty">${e && e.code === 'permission-denied' ? 'Falta pegar en Firebase las reglas nuevas de Firestore.' : 'No se pudo cargar la lista.'}</div>`; }
+  }
+  window.clearErrors = async function(btn){
+    btn.disabled = true;
+    try { await window.adminApi.deleteErrors(errorIds); } catch (e) { console.error(e); showToast('No se pudo vaciar la lista', { error: true }); }
+    loadErrors();
+  };
+
   // ── Panel del fundador ──
   window.adminTab = function(t){
     document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-    ['users','notice','emails','passports','raffle','ideas'].forEach(x => document.getElementById('admin-pane-' + x).hidden = x !== t);
+    ['users','notice','emails','passports','raffle','ideas','errors'].forEach(x => document.getElementById('admin-pane-' + x).hidden = x !== t);
     if (t === 'passports') loadPassportRequests();
     if (t === 'raffle') loadRaffle();
     if (t === 'ideas') loadIdeas();
+    if (t === 'errors') loadErrors();
     if (t === 'notice') loadNotice();
     if (t === 'emails') loadEmails();
   };

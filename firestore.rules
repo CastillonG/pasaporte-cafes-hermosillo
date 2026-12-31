@@ -92,6 +92,17 @@ service cloud.firestore {
       allow create, update: if isAdmin();
     }
 
+    // Fallas de la app, sin datos de la persona. Solo las lee y borra el fundador.
+    match /clientErrors/{errorId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['message', 'source', 'screen', 'browser', 'createdAt'])
+        && request.resource.data.message is string && request.resource.data.message.size() <= 300
+        && request.resource.data.source is string && request.resource.data.source.size() <= 200
+        && request.resource.data.screen is string && request.resource.data.screen.size() <= 40
+        && request.resource.data.browser is string && request.resource.data.browser.size() <= 200
+        && request.resource.data.createdAt is string && request.resource.data.createdAt.size() <= 40;
+    }
+
     // Avisos dentro de la app.
     match /announcements/{docId} {
       allow read: if signedIn();
@@ -167,6 +178,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.fromUid == request.auth.uid
         && request.resource.data.toUid is string
+        && requestId == request.auth.uid + '_' + request.resource.data.toUid
         && request.resource.data.status == 'pending';
 
       allow read: if signedIn()
@@ -177,8 +189,8 @@ service cloud.firestore {
 
       allow update: if signedIn()
         && resource.data.toUid == request.auth.uid
-        && request.resource.data.fromUid == resource.data.fromUid
-        && request.resource.data.toUid == resource.data.toUid;
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'resolvedAt'])
+        && request.resource.data.status in ['accepted', 'rejected'];
 
       allow delete: if signedIn()
         && (
@@ -187,13 +199,21 @@ service cloud.firestore {
         );
     }
 
+    // Una amistad solo nace de una solicitud que la otra persona mandó y tú aceptaste.
+    function acceptedRequestFrom(otherUid) {
+      let req = get(/databases/$(database)/documents/friendRequests/$(otherUid + '_' + request.auth.uid)).data;
+      return req.fromUid == otherUid && req.toUid == request.auth.uid && req.status == 'accepted';
+    }
+
     match /friendships/{friendshipId} {
       allow read: if signedIn() && request.auth.uid in resource.data.members;
 
       allow create: if signedIn()
         && request.resource.data.members is list
         && request.resource.data.members.size() == 2
-        && request.auth.uid in request.resource.data.members;
+        && friendshipId == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+        && ((request.resource.data.members[0] == request.auth.uid && acceptedRequestFrom(request.resource.data.members[1]))
+          || (request.resource.data.members[1] == request.auth.uid && acceptedRequestFrom(request.resource.data.members[0])));
 
       allow delete: if signedIn() && request.auth.uid in resource.data.members;
       allow update: if false;
@@ -212,14 +232,20 @@ service cloud.firestore {
         && request.resource.data.comment is string
         && request.resource.data.comment.size() <= 150;
 
-      allow read: if signedIn();
+      // Cada quien ve las suyas; la cafetería ve las respuestas de su encuesta.
+      allow get: if signedIn() && (resource == null || resource.data.userUid == request.auth.uid);
+      allow list: if signedIn() && resource.data.userUid == request.auth.uid;
+      allow read: if isAgapeOwner();
       allow delete: if signedIn() && resource.data.userUid == request.auth.uid;
     }
 
     match /loyaltySurveyUsers/{stateId} {
       allow create, update: if signedIn()
         && request.resource.data.userUid == request.auth.uid;
-      allow read: if signedIn();
+      // Cada quien ve las suyas; la cafetería ve las respuestas de su encuesta.
+      allow get: if signedIn() && (resource == null || resource.data.userUid == request.auth.uid);
+      allow list: if signedIn() && resource.data.userUid == request.auth.uid;
+      allow read: if isAgapeOwner();
       allow delete: if signedIn() && resource.data.userUid == request.auth.uid;
     }
 

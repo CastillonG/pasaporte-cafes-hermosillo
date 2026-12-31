@@ -495,11 +495,26 @@
     .pc-ghost-note { text-align:center; margin-top:10px; font-size:13px; color:var(--espresso); }
 
   </style>
-  <title>Find My Coffee — Hermosillo</title>
+  <title>Find My Coffee — Mapa y pasaporte de cafés en Hermosillo, Sonora</title>
+  <meta name="description" content="Encuentra cafés en Hermosillo y otras ciudades de Sonora, revisa cuáles están abiertos, registra tus visitas y manda postales a tus amigos.">
+  <link rel="canonical" href="https://pasaporte-cafes-hermosillo.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Find My Coffee">
+  <meta property="og:title" content="Find My Coffee">
+  <meta property="og:description" content="Encuentra cafés en Sonora, junta sus sellos y manda postales a tus amigos.">
+  <meta property="og:url" content="https://pasaporte-cafes-hermosillo.vercel.app/">
+  <meta property="og:image" content="https://pasaporte-cafes-hermosillo.vercel.app/assets/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Find My Coffee: encuentra cafés en Sonora y junta sus sellos">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/logo-180.png">
   <link rel="apple-touch-icon" href="assets/logo-180.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 
@@ -2886,7 +2901,7 @@
         <div class="spinner"></div>
         <span>Iniciando sesión…</span>
       </div>
-      <button type="button" class="privacy-link" onclick="openPrivacy()">Aviso de privacidad</button>
+      <div class="legal-links"><button type="button" class="privacy-link" onclick="openPrivacy()">Aviso de privacidad</button><button type="button" class="privacy-link" onclick="openTerms()">Términos</button></div>
     </div>
   </div>
 
@@ -3580,6 +3595,7 @@
         <button class="account-item" id="menu-item-tutorial" onclick="openTutorial()"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg> Ver tutorial</button>
         <button class="account-item" id="menu-item-admin-users" onclick="openAdminUsers()" style="display:none"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg> Usuarios registrados</button>
         <button class="account-item" id="menu-item-privacy" onclick="openPrivacy()"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Aviso de privacidad</button>
+        <button class="account-item" id="menu-item-terms" onclick="openTerms()"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Términos y condiciones</button>
         <button class="account-item danger" id="menu-item-signout" onclick="signOut()"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg> Cerrar sesión</button>
       </div>
       <button type="button" class="privacy-link" id="menu-item-delete" onclick="openDeleteAccount()">Borrar mi cuenta</button>
@@ -3590,7 +3606,7 @@
   <div class="overlay" id="privacy-overlay" onclick="closePrivacy(event)">
     <div class="cafe-sheet modal-sheet">
       <div class="sheet-handle"></div>
-      <div class="sheet-header"><div><h2>Aviso de privacidad</h2><div class="sheet-address" style="margin:5px 0 0;">Última actualización: 26 de diciembre de 2026</div></div><button class="sheet-close" onclick="closePrivacy()" aria-label="Cerrar">✕</button></div>
+      <div class="sheet-header"><div><h2>Aviso de privacidad</h2><div class="sheet-address" style="margin:5px 0 0;">Última actualización: 30 de diciembre de 2026</div></div><button class="sheet-close" onclick="closePrivacy()" aria-label="Cerrar">✕</button></div>
       <div class="privacy-text">
         <p>Find My Coffee es responsable de los datos que nos das al usar la app. Los usamos para que tu pasaporte funcione y no los vendemos.</p>
         <h3>Qué guardamos</h3>
@@ -3610,9 +3626,35 @@
           <li>Google Firebase guarda los datos de la app, y FormSubmit nos manda por correo tu nombre, correo y folio cuando registras un pasaporte, o tu idea cuando nos la envías.</li>
           <li>El mapa se carga de OpenStreetMap, que recibe la zona que estás viendo.</li>
         </ul>
+        <h3>Cookies</h3>
+        <p>No usamos cookies de publicidad ni de seguimiento. Tu teléfono solo guarda lo necesario para mantener tu sesión abierta y recordar tus preferencias.</p>
         <h3>Tus opciones</h3>
         <p>Puedes corregir tu perfil cuando quieras y activar o quitar las novedades por correo en Configuraciones. Ahí mismo puedes borrar tu cuenta y tus datos. Los correos que ya recibimos y los respaldos se borran si nos lo pides.</p>
         <p>Para consultar, corregir o borrar tus datos, u oponerte a su uso, escribe a <a href="mailto:angelcastillongg@gmail.com">angelcastillongg@gmail.com</a>. Si este aviso cambia, lo verás aquí con su nueva fecha.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TÉRMINOS Y CONDICIONES -->
+  <div class="overlay" id="terms-overlay" onclick="closeTerms(event)">
+    <div class="cafe-sheet modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header"><div><h2>Términos y condiciones</h2><div class="sheet-address" style="margin:5px 0 0;">Última actualización: 30 de diciembre de 2026</div></div><button class="sheet-close" onclick="closeTerms()" aria-label="Cerrar">✕</button></div>
+      <div class="privacy-text">
+        <p>Al usar Find My Coffee aceptas estas reglas. Si no estás de acuerdo, no uses la app.</p>
+        <h3>Qué es la app</h3>
+        <p>Es un proyecto independiente para descubrir cafés y llevar el registro de tus visitas. No vende el pasaporte impreso ni representa a quienes lo hacen.</p>
+        <h3>Tu cuenta</h3>
+        <p>Entras con tu cuenta de Google. Usa información verdadera y registra solo un pasaporte que sea tuyo. Tú respondes por lo que se hace desde tu cuenta.</p>
+        <h3>Sellos, medallas y CoffeePoints</h3>
+        <p>Son parte del juego. No son dinero, no se venden ni se cambian por efectivo. Podemos corregirlos si hubo un error o trampa.</p>
+        <h3>Cafés y descuentos</h3>
+        <p>Los horarios, precios y direcciones pueden cambiar sin aviso, así que confírmalos con el café. Cada negocio responde por sus productos, descuentos y anuncios.</p>
+        <h3>Lo que publicas</h3>
+        <p>Tus fotos y textos siguen siendo tuyos. Nos permites guardarlos y mostrarlos dentro de la app para que funcione. No subas nada ofensivo, ilegal o de otra persona sin su permiso.</p>
+        <h3>Cambios y cierre de cuentas</h3>
+        <p>Podemos cambiar la app o suspender cuentas que incumplan estas reglas. Tú puedes borrar tu cuenta cuando quieras desde Configuraciones.</p>
+        <p>¿Dudas? El contacto está en el <button type="button" class="privacy-link inline" onclick="closeTerms();openPrivacy()">aviso de privacidad</button>. Si estas reglas cambian, lo verás aquí con su nueva fecha.</p>
       </div>
     </div>
   </div>
@@ -9443,6 +9485,8 @@ else window.addEventListener('load', fmcMejoras2);
 
   // ── Privacidad y cuenta ──
   const byId = id => document.getElementById(id);
+  window.openTerms = () => byId('terms-overlay').classList.add('open');
+  window.closeTerms = e => { if (!e || e.target === byId('terms-overlay')) byId('terms-overlay').classList.remove('open'); };
   window.openPrivacy = () => byId('privacy-overlay').classList.add('open');
   window.closePrivacy = e => { if (!e || e.target === byId('privacy-overlay')) byId('privacy-overlay').classList.remove('open'); };
   let deleting = false;
@@ -9880,7 +9924,7 @@ else window.addEventListener('load', fmcMejoras2);
   .privacy-text { color:var(--dark); font-size:14px; line-height:1.55; overflow-wrap:anywhere; }
   .privacy-text h3 { margin:18px 0 6px; font-size:15px; } .privacy-text p { margin:0 0 10px; } .privacy-text ul { margin:0 0 10px; padding-left:18px; } .privacy-text li { margin-bottom:5px; } .privacy-text a { color:inherit; }
   #delete-account-btn { border-color:#b0392c; background:#b0392c; color:#fff; } .admin-actions button:disabled { opacity:.55; }
-  html:root #privacy-overlay, html:root #delete-account-overlay { z-index:100000; }
+  html:root #privacy-overlay, html:root #terms-overlay, html:root #delete-account-overlay { z-index:100000; }
   .account-item.confirming { border-radius:12px; background:rgba(192,57,43,.12); font-weight:800; }
 
   /* ── Perfil: conserva su estilo de siempre ── */
@@ -10080,13 +10124,17 @@ else window.addEventListener('load', fmcMejoras2);
   }
 
   /* ── Jerarquía, espacios y letra ── */
+  .legal-links { display:flex; flex-wrap:wrap; justify-content:center; } .legal-links .privacy-link { margin:10px 0 0; padding:0 var(--s1); }
   html:root .topbar-home { font-size:var(--t-lg); gap:var(--s1); }
   html:root .tabbar > button { font-size:var(--t-xs); gap:4px; }
   html:root .sheet-header h2, html:root .profile-head h2, html:root .friends-header h2 { font-size:var(--t-xl); line-height:1.15; }
   html:root .cafe-sheet { padding-left:var(--s3); padding-right:var(--s3); }
   html:root .cafe-sheet > .sheet-header { margin-left:calc(-1 * var(--s3)); margin-right:calc(-1 * var(--s3)); padding:24px var(--s3) var(--s1); }
   html:root .sheet-cta { margin:var(--s3) calc(-1 * var(--s3)) 0; padding:var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom)); }
-  html:root .sheet-close { width:32px; height:32px; }
+  html:root .sheet-close { width:32px; height:32px; color:var(--espresso); }
+  /* Contraste legible en la línea de Google */
+  html:root .g-rating { color:#946200; } html:root .g-muted, html:root .g-attr { color:var(--muted); opacity:1; } html.theme-p3:root .g-rating { color:#ffb52e; }
+  html:root #store-overlay .sheet-close { color:inherit; }
   html:root #cafe-sheet .sheet-address { margin:0 0 var(--s2); font-size:var(--t-sm); }
   html:root .open-status { font-size:var(--t-md); }
   html:root .sheet-google { margin-top:var(--s1); }

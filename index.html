@@ -10016,5 +10016,109 @@ else window.addEventListener('load', fmcMejoras2);
   });
 })();
 </script>
+<!-- ════════════════════════════════════════════════════════════
+     PROFUNDIDAD Y ORDEN — jerarquía, cuadrícula de 8, escala de letra,
+     mapa a pantalla completa, vidrio en capas y luz ambiental (dic 2026).
+     Solo estilo: quitar este bloque deja la app como estaba.
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  html:root {
+    /* Cuadrícula de 8 (4 solo para detalles) */
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px;
+    /* Escala de letra */
+    --t-xs:12px; --t-sm:14px; --t-md:16px; --t-lg:20px; --t-xl:28px;
+    --tab-h:64px; --top-h:64px;
+    /* Vidrio y luz */
+    --glass:rgba(253,246,237,.8); --glass-top:rgba(122,63,37,.92); --glass-edge:rgba(255,255,255,.6);
+    --blur:blur(18px) saturate(1.5);
+    --lift-1:0 1px 2px rgba(62,31,14,.08),0 4px 12px rgba(62,31,14,.08);
+    --lift-2:0 2px 4px rgba(62,31,14,.08),0 8px 24px rgba(62,31,14,.16);
+    --glow:rgba(255,214,150,.5);
+  }
+  html.theme-p3:root {
+    --glass:rgba(33,20,12,.76); --glass-top:rgba(14,7,3,.8); --glass-edge:rgba(255,214,170,.12);
+    --lift-1:0 1px 2px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.25);
+    --lift-2:0 2px 4px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.45);
+    --glow:rgba(255,138,31,.16);
+  }
+  /* Sin desenfoque disponible, o si la persona pidió menos transparencia: colores sólidos */
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    html:root { --glass:#fdf6ed; --glass-top:#7a3f25; } html.theme-p3:root { --glass:#21140c; --glass-top:#0e0703; }
+  }
+  @media (prefers-reduced-transparency:reduce) {
+    html:root { --glass:#fdf6ed; --glass-top:#7a3f25; --blur:none; } html.theme-p3:root { --glass:#21140c; --glass-top:#0e0703; }
+  }
+
+  /* ── Luz ambiental: una sola luz cálida que cae desde arriba ── */
+  html:root .passport-page::before, html:root .owner-page::before { content:''; position:fixed; z-index:-1; inset:0 0 auto; height:60vh; pointer-events:none; background:radial-gradient(120% 100% at 50% 0,var(--glow),transparent 70%); }
+  html:root .cafe-sheet > .sheet-header { background:radial-gradient(90% 160% at 20% 0,var(--glow),transparent 70%),var(--foam); }
+
+  /* ── Vidrio en capas ── */
+  html:root .topbar { background:var(--glass-top); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); }
+  html:root .tabbar { background:var(--glass); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); border-top:1px solid var(--glass-edge); box-shadow:0 -4px 24px rgba(62,31,14,.12); }
+  html:root .searchbar input { height:48px; background:var(--glass); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); border:1px solid var(--glass-edge); border-radius:var(--s2); box-shadow:var(--lift-2); }
+  html:root .searchbar .ic-search, html:root .searchbar .search-clear { z-index:1; }
+  html:root .map-filters button { height:40px; padding:0 12px; background:var(--glass); border:1px solid var(--glass-edge); box-shadow:var(--lift-1); font-size:var(--t-xs); }
+  html:root .locate-btn { width:48px; height:48px; border:1px solid var(--glass-edge); background:var(--glass); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); box-shadow:var(--lift-2); }
+  html:root .sheet-cta { background:var(--glass); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); border-top:1px solid var(--hair); }
+  html:root .sheet-cta:has(.visited) { background:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+
+  /* ── Mapa a pantalla completa: pasa por debajo de las barras ── */
+  html:root .map-page { margin-top:calc(-1 * (var(--top-h) + env(safe-area-inset-top))); }
+  html:root .map-top { top:calc(var(--top-h) + var(--s2) + env(safe-area-inset-top)); left:var(--s2); right:var(--s2); }
+  html:root .map-filters { gap:var(--s1); margin:var(--s1) calc(-1 * var(--s2)) 0; padding:0 var(--s2) var(--s1); }
+  html:root .leaflet-top { top:calc(var(--top-h) + 128px + env(safe-area-inset-top)); }
+  html:root #map { height:calc(100dvh - var(--tab-h) - 112px - env(safe-area-inset-bottom)); }
+  @media (max-width:620px) {
+    /* El anuncio flota sobre el mapa; al deslizar aparece el resto */
+    html:root { --ad-h:calc((100vw - 32px) * 222 / 939); --map-foot:calc(var(--tab-h) + var(--ad-h) + 16px + env(safe-area-inset-bottom)); }
+    html:root #map { height:100dvh; }
+    html:root .ad-spaces { position:relative; z-index:850; margin-top:calc(-1 * var(--map-foot)); padding:0 var(--s2); gap:calc(var(--tab-h) + 32px + env(safe-area-inset-bottom)); }
+    html:root #page-map .ad-space-sponsored { border-radius:var(--s2); box-shadow:var(--lift-2); }
+    html:root .leaflet-bottom { bottom:calc(var(--map-foot) + 4px); }
+    html:root .locate-btn { right:var(--s2); bottom:auto; top:calc(100dvh - var(--map-foot) - 80px); }
+  }
+
+  /* ── Jerarquía, espacios y letra ── */
+  html:root .topbar-home { font-size:var(--t-lg); gap:var(--s1); }
+  html:root .tabbar > button { font-size:var(--t-xs); gap:4px; }
+  html:root .sheet-header h2, html:root .profile-head h2, html:root .friends-header h2 { font-size:var(--t-xl); line-height:1.15; }
+  html:root .cafe-sheet { padding-left:var(--s3); padding-right:var(--s3); }
+  html:root .cafe-sheet > .sheet-header { margin-left:calc(-1 * var(--s3)); margin-right:calc(-1 * var(--s3)); padding:24px var(--s3) var(--s1); }
+  html:root .sheet-cta { margin:var(--s3) calc(-1 * var(--s3)) 0; padding:var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom)); }
+  html:root .sheet-close { width:32px; height:32px; }
+  html:root #cafe-sheet .sheet-address { margin:0 0 var(--s2); font-size:var(--t-sm); }
+  html:root .open-status { font-size:var(--t-md); }
+  html:root .sheet-google { margin-top:var(--s1); }
+  html:root .sheet-actions { gap:var(--s1); margin-top:var(--s3); }
+  html:root .act { min-height:64px; padding:8px 4px; gap:4px; border-width:1px; border-radius:var(--s2); }
+  /* Un solo botón lleno por pantalla: "Registrar visita". "Cómo llegar" resalta con contorno. */
+  html:root .act.main { background:transparent; color:var(--espresso); border:2px solid var(--espresso); }
+  html:root .sheet-section-title { margin:var(--s4) 0 var(--s1); font-size:var(--t-md); }
+  html:root .menu-tags { gap:var(--s1); }
+  html:root .menu-tag { padding:6px 12px; font-size:var(--t-sm); }
+  html:root .hours-box { margin-top:var(--s3); border-width:1px; border-radius:var(--s2); }
+  html:root .hours-box summary { min-height:56px; padding:0 var(--s2); font-size:var(--t-md); }
+  html:root .hours-box summary span { font-size:var(--t-sm); }
+  html:root .hours-box #sheet-hours { padding:0 var(--s2) var(--s1); }
+  html:root .hours-row { padding:8px 0; }
+  html:root .checkin-btn { min-height:56px; border-radius:var(--s2); }
+  html:root .checkin-btn:not(.visited) { box-shadow:var(--lift-2); }
+  html:root .settings-title { font-size:var(--t-md); }
+  html:root .theme-option { padding:12px 8px; justify-content:center; font-size:var(--t-sm); white-space:nowrap; }
+  html:root .settings-desc, html:root .store-intro { font-size:var(--t-sm); }
+  html:root .store-card .store-desc { font-size:var(--t-xs); margin:4px 0 var(--s2); }
+  html:root .store-card { padding:var(--s1); box-shadow:var(--lift-1); }
+  html:root .store-grid { gap:var(--s2); }
+  html:root .store-buy { min-height:40px; }
+  html:root .store-chips button { height:40px; font-size:var(--t-sm); padding:0 var(--s2); }
+  html:root .store-section { margin-bottom:var(--s4); }
+  html:root .friends-find { min-height:56px; border-radius:var(--s2); font-size:var(--t-md); }
+  /* Mi perfil: las tarjetas no cambian, solo el ritmo entre ellas */
+  html:root .passport-page { padding:var(--s3) var(--s2) calc(var(--tab-h) + var(--s4) + env(safe-area-inset-bottom)); }
+  html:root .profile-head { margin:0 0 var(--s2); }
+  html:root .passport-id-card, html:root .coffeepoints-card { margin-bottom:var(--s3); }
+  html:root .passport-actions { margin-top:var(--s3); gap:var(--s2); }
+</style>
 </body>
 </html>

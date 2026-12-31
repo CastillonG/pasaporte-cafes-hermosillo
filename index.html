@@ -481,7 +481,7 @@
     .raffle-winner span { font-size:12px; letter-spacing:.14em; text-transform:uppercase; } .raffle-winner b { font-size:20px; }
     .auth-failed { margin-top:12px; font-size:13px; line-height:1.45; }
     .auth-failed p { margin:0 0 8px; }
-    .auth-failed button { min-height:44px; padding:8px 16px; border-radius:12px; border:1.5px solid currentColor; background:transparent; color:inherit; font:inherit; font-weight:800; cursor:pointer; }
+    .auth-failed button { min-height:44px; padding:8px 16px; border-radius:12px; border:1.5px solid currentColor; background:transparent; color:#fff5e8; font:inherit; font-weight:800; cursor:pointer; }
     .backup-check { width:100%; margin-top:10px; border-collapse:collapse; font-size:13px; color:var(--dark); }
     .backup-check th, .backup-check td { padding:6px 4px; text-align:right; border-bottom:1px dotted rgba(var(--esp-rgb),.25); }
     .backup-check th:first-child, .backup-check td:first-child { text-align:left; }
@@ -3421,7 +3421,7 @@
       </div>
       <div class="admin-users-list" id="admin-users-list"></div>
       <p class="admin-help" style="margin-top:18px"><b>Respaldo:</b> descarga los datos de la app en un archivo. Trae datos personales, así que guárdalo en un lugar privado. Hazlo una vez al mes, de preferencia en computadora.</p>
-      <div class="admin-actions"><button type="button" onclick="downloadBackup(false,this)">Datos</button><button type="button" onclick="downloadBackup(true,this)">Datos y fotos</button><button type="button" onclick="document.getElementById('backup-file').click()">Revisar un respaldo</button></div>
+      <div class="admin-actions"><button type="button" onclick="downloadBackup(false,this)">Datos</button><button type="button" onclick="downloadBackup(true,this)">Datos y fotos</button><button type="button" onclick="document.getElementById('backup-file').click()">Revisar respaldo</button></div>
       <input type="file" id="backup-file" accept="application/json,.json" hidden onchange="checkBackup(this)">
       <div id="backup-check"></div>
       </div>
